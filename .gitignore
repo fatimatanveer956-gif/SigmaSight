@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+venv/
+env/
+.venv/
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project outputs (regenerated)
+parsed_rules.json
+mapped_rules.json
+coverage_report.json
+reports/coverage_report.html
+
+# Sigma dataset (huge, not needed in git)
+sigma-master/

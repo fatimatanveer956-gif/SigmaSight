@@ -1,0 +1,944 @@
+{
+  "T1003": {
+    "name": "OS Credential Dumping",
+    "tactic": "Credential Access"
+  },
+  "T1003.001": {
+    "name": "LSASS Memory",
+    "tactic": "Credential Access",
+    "priority": "high"
+  },
+  "T1003.002": {
+    "name": "Security Account Manager",
+    "tactic": "Credential Access"
+  },
+  "T1003.003": {
+    "name": "NTDS",
+    "tactic": "Credential Access"
+  },
+  "T1003.004": {
+    "name": "LSA Secrets",
+    "tactic": "Credential Access"
+  },
+  "T1003.005": {
+    "name": "Cached Domain Credentials",
+    "tactic": "Credential Access"
+  },
+  "T1003.006": {
+    "name": "DCSync",
+    "tactic": "Credential Access"
+  },
+  "T1005": {
+    "name": "Data from Local System",
+    "tactic": "Collection"
+  },
+  "T1007": {
+    "name": "System Service Discovery",
+    "tactic": "Discovery"
+  },
+  "T1012": {
+    "name": "Query Registry",
+    "tactic": "Discovery"
+  },
+  "T1016": {
+    "name": "System Network Configuration Discovery",
+    "tactic": "Discovery"
+  },
+  "T1018": {
+    "name": "Remote System Discovery",
+    "tactic": "Discovery"
+  },
+  "T1021": {
+    "name": "Remote Services",
+    "tactic": "Lateral Movement"
+  },
+  "T1021.001": {
+    "name": "Remote Desktop Protocol",
+    "tactic": "Lateral Movement",
+    "priority": "high"
+  },
+  "T1021.002": {
+    "name": "SMB/Windows Admin Shares",
+    "tactic": "Lateral Movement"
+  },
+  "T1021.003": {
+    "name": "Distributed Component Object Model",
+    "tactic": "Lateral Movement"
+  },
+  "T1021.004": {
+    "name": "SSH",
+    "tactic": "Lateral Movement"
+  },
+  "T1021.005": {
+    "name": "VNC",
+    "tactic": "Lateral Movement"
+  },
+  "T1021.006": {
+    "name": "Windows Remote Management",
+    "tactic": "Lateral Movement"
+  },
+  "T1027": {
+    "name": "Obfuscated Files or Information",
+    "tactic": "Defense Evasion",
+    "priority": "high"
+  },
+  "T1027.003": {
+    "name": "Steganography",
+    "tactic": "Defense Evasion"
+  },
+  "T1027.004": {
+    "name": "Compile After Delivery",
+    "tactic": "Defense Evasion"
+  },
+  "T1027.005": {
+    "name": "Indicator Removal from Tools",
+    "tactic": "Defense Evasion"
+  },
+  "T1027.009": {
+    "name": "Embedded Payloads",
+    "tactic": "Defense Evasion"
+  },
+  "T1027.010": {
+    "name": "Command Obfuscation",
+    "tactic": "Defense Evasion"
+  },
+  "T1033": {
+    "name": "System Owner/User Discovery",
+    "tactic": "Discovery"
+  },
+  "T1036": {
+    "name": "Masquerading",
+    "tactic": "Defense Evasion"
+  },
+  "T1036.002": {
+    "name": "Right-to-Left Override",
+    "tactic": "Defense Evasion"
+  },
+  "T1036.003": {
+    "name": "Rename System Utilities",
+    "tactic": "Defense Evasion"
+  },
+  "T1036.004": {
+    "name": "Masquerade Task or Service",
+    "tactic": "Defense Evasion"
+  },
+  "T1036.005": {
+    "name": "Match Legitimate Name or Location",
+    "tactic": "Defense Evasion"
+  },
+  "T1036.007": {
+    "name": "Double File Extension",
+    "tactic": "Defense Evasion"
+  },
+  "T1037.001": {
+    "name": "Logon Script (Windows)",
+    "tactic": "Persistence"
+  },
+  "T1039": {
+    "name": "Data from Network Shared Drive",
+    "tactic": "Collection"
+  },
+  "T1040": {
+    "name": "Network Sniffing",
+    "tactic": "Credential Access"
+  },
+  "T1046": {
+    "name": "Network Service Discovery",
+    "tactic": "Discovery"
+  },
+  "T1047": {
+    "name": "Windows Management Instrumentation",
+    "tactic": "Execution"
+  },
+  "T1048": {
+    "name": "Exfiltration Over Alternative Protocol",
+    "tactic": "Exfiltration"
+  },
+  "T1048.001": {
+    "name": "Exfiltration Over Symmetric Encrypted Non-C2 Protocol",
+    "tactic": "Exfiltration"
+  },
+  "T1048.003": {
+    "name": "Exfiltration Over Unencrypted Non-C2 Protocol",
+    "tactic": "Exfiltration"
+  },
+  "T1049": {
+    "name": "System Network Connections Discovery",
+    "tactic": "Discovery"
+  },
+  "T1053": {
+    "name": "Scheduled Task/Job",
+    "tactic": "Persistence"
+  },
+  "T1053.002": {
+    "name": "At",
+    "tactic": "Persistence"
+  },
+  "T1053.005": {
+    "name": "Scheduled Task",
+    "tactic": "Persistence",
+    "priority": "high"
+  },
+  "T1055": {
+    "name": "Process Injection",
+    "tactic": "Defense Evasion"
+  },
+  "T1055.001": {
+    "name": "Dynamic-link Library Injection",
+    "tactic": "Defense Evasion",
+    "priority": "high"
+  },
+  "T1055.012": {
+    "name": "Process Hollowing",
+    "tactic": "Defense Evasion"
+  },
+  "T1056.002": {
+    "name": "GUI Input Capture",
+    "tactic": "Collection"
+  },
+  "T1057": {
+    "name": "Process Discovery",
+    "tactic": "Discovery"
+  },
+  "T1059": {
+    "name": "Command and Scripting Interpreter",
+    "tactic": "Execution"
+  },
+  "T1059.001": {
+    "name": "PowerShell",
+    "tactic": "Execution",
+    "priority": "high"
+  },
+  "T1059.003": {
+    "name": "Windows Command Shell",
+    "tactic": "Execution"
+  },
+  "T1059.005": {
+    "name": "Visual Basic",
+    "tactic": "Execution"
+  },
+  "T1059.006": {
+    "name": "Python",
+    "tactic": "Execution"
+  },
+  "T1059.007": {
+    "name": "JavaScript",
+    "tactic": "Execution"
+  },
+  "T1068": {
+    "name": "Exploitation for Privilege Escalation",
+    "tactic": "Privilege Escalation"
+  },
+  "T1069": {
+    "name": "Permission Groups Discovery",
+    "tactic": "Discovery"
+  },
+  "T1069.001": {
+    "name": "Local Groups",
+    "tactic": "Discovery"
+  },
+  "T1069.002": {
+    "name": "Domain Groups",
+    "tactic": "Discovery"
+  },
+  "T1070": {
+    "name": "Indicator Removal",
+    "tactic": "Defense Evasion"
+  },
+  "T1070.003": {
+    "name": "Clear Command History",
+    "tactic": "Defense Evasion"
+  },
+  "T1070.004": {
+    "name": "File Deletion",
+    "tactic": "Defense Evasion"
+  },
+  "T1070.005": {
+    "name": "Network Share Connection Removal",
+    "tactic": "Defense Evasion"
+  },
+  "T1071": {
+    "name": "Application Layer Protocol",
+    "tactic": "Command and Control"
+  },
+  "T1071.001": {
+    "name": "Web Protocols",
+    "tactic": "Command and Control"
+  },
+  "T1071.004": {
+    "name": "DNS",
+    "tactic": "Command and Control"
+  },
+  "T1072": {
+    "name": "Software Deployment Tools",
+    "tactic": "Lateral Movement"
+  },
+  "T1074.001": {
+    "name": "Local Data Staging",
+    "tactic": "Collection"
+  },
+  "T1078": {
+    "name": "Valid Accounts",
+    "tactic": "Defense Evasion",
+    "priority": "high"
+  },
+  "T1078.002": {
+    "name": "Domain Accounts",
+    "tactic": "Persistence"
+  },
+  "T1082": {
+    "name": "System Information Discovery",
+    "tactic": "Discovery"
+  },
+  "T1083": {
+    "name": "File and Directory Discovery",
+    "tactic": "Discovery"
+  },
+  "T1087": {
+    "name": "Account Discovery",
+    "tactic": "Discovery"
+  },
+  "T1087.001": {
+    "name": "Local Account",
+    "tactic": "Discovery"
+  },
+  "T1087.002": {
+    "name": "Domain Account",
+    "tactic": "Discovery"
+  },
+  "T1090": {
+    "name": "Proxy",
+    "tactic": "Command and Control"
+  },
+  "T1090.001": {
+    "name": "Internal Proxy",
+    "tactic": "Command and Control"
+  },
+  "T1090.003": {
+    "name": "Multi-hop Proxy",
+    "tactic": "Command and Control"
+  },
+  "T1095": {
+    "name": "Non-Application Layer Protocol",
+    "tactic": "Command and Control"
+  },
+  "T1098": {
+    "name": "Account Manipulation",
+    "tactic": "Persistence"
+  },
+  "T1102": {
+    "name": "Web Service",
+    "tactic": "Command and Control"
+  },
+  "T1102.002": {
+    "name": "Bidirectional Communication",
+    "tactic": "Command and Control"
+  },
+  "T1105": {
+    "name": "Ingress Tool Transfer",
+    "tactic": "Command and Control",
+    "priority": "high"
+  },
+  "T1106": {
+    "name": "Native API",
+    "tactic": "Execution"
+  },
+  "T1110": {
+    "name": "Brute Force",
+    "tactic": "Credential Access"
+  },
+  "T1110.001": {
+    "name": "Password Guessing",
+    "tactic": "Credential Access"
+  },
+  "T1110.002": {
+    "name": "Password Cracking",
+    "tactic": "Credential Access"
+  },
+  "T1112": {
+    "name": "Modify Registry",
+    "tactic": "Defense Evasion"
+  },
+  "T1113": {
+    "name": "Screen Capture",
+    "tactic": "Collection"
+  },
+  "T1114": {
+    "name": "Email Collection",
+    "tactic": "Collection"
+  },
+  "T1115": {
+    "name": "Clipboard Data",
+    "tactic": "Collection"
+  },
+  "T1119": {
+    "name": "Automated Collection",
+    "tactic": "Collection"
+  },
+  "T1120": {
+    "name": "Peripheral Device Discovery",
+    "tactic": "Discovery"
+  },
+  "T1123": {
+    "name": "Audio Capture",
+    "tactic": "Collection"
+  },
+  "T1124": {
+    "name": "System Time Discovery",
+    "tactic": "Discovery"
+  },
+  "T1127": {
+    "name": "Trusted Developer Utilities Proxy Execution",
+    "tactic": "Defense Evasion"
+  },
+  "T1132.001": {
+    "name": "Standard Encoding",
+    "tactic": "Command and Control"
+  },
+  "T1133": {
+    "name": "External Remote Services",
+    "tactic": "Initial Access"
+  },
+  "T1134": {
+    "name": "Access Token Manipulation",
+    "tactic": "Defense Evasion"
+  },
+  "T1134.001": {
+    "name": "Token Impersonation/Theft",
+    "tactic": "Defense Evasion"
+  },
+  "T1134.002": {
+    "name": "Create Process with Token",
+    "tactic": "Defense Evasion"
+  },
+  "T1134.003": {
+    "name": "Make and Impersonate Token",
+    "tactic": "Defense Evasion"
+  },
+  "T1134.004": {
+    "name": "Parent PID Spoofing",
+    "tactic": "Defense Evasion"
+  },
+  "T1135": {
+    "name": "Network Share Discovery",
+    "tactic": "Discovery"
+  },
+  "T1136.001": {
+    "name": "Local Account",
+    "tactic": "Persistence"
+  },
+  "T1140": {
+    "name": "Deobfuscate/Decode Files or Information",
+    "tactic": "Defense Evasion"
+  },
+  "T1176.001": {
+    "name": "Browser Extensions",
+    "tactic": "Persistence"
+  },
+  "T1185": {
+    "name": "Browser Session Hijacking",
+    "tactic": "Collection"
+  },
+  "T1187": {
+    "name": "Forced Authentication",
+    "tactic": "Credential Access"
+  },
+  "T1190": {
+    "name": "Exploit Public-Facing Application",
+    "tactic": "Initial Access"
+  },
+  "T1195.002": {
+    "name": "Compromise Software Supply Chain",
+    "tactic": "Initial Access"
+  },
+  "T1197": {
+    "name": "BITS Jobs",
+    "tactic": "Defense Evasion"
+  },
+  "T1201": {
+    "name": "Password Policy Discovery",
+    "tactic": "Discovery"
+  },
+  "T1202": {
+    "name": "Indirect Command Execution",
+    "tactic": "Defense Evasion"
+  },
+  "T1203": {
+    "name": "Exploitation for Client Execution",
+    "tactic": "Execution"
+  },
+  "T1204": {
+    "name": "User Execution",
+    "tactic": "Execution"
+  },
+  "T1204.001": {
+    "name": "Malicious Link",
+    "tactic": "Execution"
+  },
+  "T1204.002": {
+    "name": "Malicious File",
+    "tactic": "Execution"
+  },
+  "T1204.004": {
+    "name": "Malicious Copy and Paste",
+    "tactic": "Execution"
+  },
+  "T1210": {
+    "name": "Exploitation of Remote Services",
+    "tactic": "Lateral Movement"
+  },
+  "T1211": {
+    "name": "Exploitation for Defense Evasion",
+    "tactic": "Defense Evasion"
+  },
+  "T1212": {
+    "name": "Exploitation for Credential Access",
+    "tactic": "Credential Access"
+  },
+  "T1216": {
+    "name": "System Script Proxy Execution",
+    "tactic": "Defense Evasion"
+  },
+  "T1216.001": {
+    "name": "PubPrn",
+    "tactic": "Defense Evasion"
+  },
+  "T1217": {
+    "name": "Browser Information Discovery",
+    "tactic": "Discovery"
+  },
+  "T1218": {
+    "name": "System Binary Proxy Execution",
+    "tactic": "Defense Evasion"
+  },
+  "T1218.001": {
+    "name": "Compiled HTML File",
+    "tactic": "Defense Evasion"
+  },
+  "T1218.002": {
+    "name": "Control Panel",
+    "tactic": "Defense Evasion"
+  },
+  "T1218.003": {
+    "name": "CMSTP",
+    "tactic": "Defense Evasion"
+  },
+  "T1218.005": {
+    "name": "Mshta",
+    "tactic": "Defense Evasion"
+  },
+  "T1218.007": {
+    "name": "Msiexec",
+    "tactic": "Defense Evasion"
+  },
+  "T1218.008": {
+    "name": "Odbcconf",
+    "tactic": "Defense Evasion"
+  },
+  "T1218.009": {
+    "name": "Regsvcs/Regasm",
+    "tactic": "Defense Evasion"
+  },
+  "T1218.010": {
+    "name": "Regsvr32",
+    "tactic": "Defense Evasion"
+  },
+  "T1218.011": {
+    "name": "Rundll32",
+    "tactic": "Defense Evasion",
+    "priority": "high"
+  },
+  "T1218.013": {
+    "name": "Mavinject",
+    "tactic": "Defense Evasion"
+  },
+  "T1218.014": {
+    "name": "MMC",
+    "tactic": "Defense Evasion"
+  },
+  "T1219": {
+    "name": "Remote Access Software",
+    "tactic": "Command and Control"
+  },
+  "T1219.002": {
+    "name": "Remote Desktop Software",
+    "tactic": "Command and Control"
+  },
+  "T1220": {
+    "name": "XSL Script Processing",
+    "tactic": "Defense Evasion"
+  },
+  "T1222.001": {
+    "name": "Windows File and Directory Permissions Modification",
+    "tactic": "Defense Evasion"
+  },
+  "T1482": {
+    "name": "Domain Trust Discovery",
+    "tactic": "Discovery"
+  },
+  "T1484.001": {
+    "name": "Group Policy Modification",
+    "tactic": "Defense Evasion"
+  },
+  "T1485": {
+    "name": "Data Destruction",
+    "tactic": "Impact"
+  },
+  "T1486": {
+    "name": "Data Encrypted for Impact",
+    "tactic": "Impact"
+  },
+  "T1489": {
+    "name": "Service Stop",
+    "tactic": "Impact"
+  },
+  "T1490": {
+    "name": "Inhibit System Recovery",
+    "tactic": "Impact"
+  },
+  "T1491.001": {
+    "name": "Internal Defacement",
+    "tactic": "Impact"
+  },
+  "T1496": {
+    "name": "Resource Hijacking",
+    "tactic": "Impact"
+  },
+  "T1505.002": {
+    "name": "Transport Agent",
+    "tactic": "Persistence"
+  },
+  "T1505.003": {
+    "name": "Web Shell",
+    "tactic": "Persistence"
+  },
+  "T1505.004": {
+    "name": "IIS Components",
+    "tactic": "Persistence"
+  },
+  "T1505.005": {
+    "name": "Terminal Services DLL",
+    "tactic": "Persistence"
+  },
+  "T1518": {
+    "name": "Software Discovery",
+    "tactic": "Discovery"
+  },
+  "T1518.001": {
+    "name": "Security Software Discovery",
+    "tactic": "Discovery"
+  },
+  "T1526": {
+    "name": "Cloud Service Discovery",
+    "tactic": "Discovery"
+  },
+  "T1528": {
+    "name": "Steal Application Access Token",
+    "tactic": "Credential Access"
+  },
+  "T1529": {
+    "name": "System Shutdown/Reboot",
+    "tactic": "Impact"
+  },
+  "T1539": {
+    "name": "Steal Web Session Cookie",
+    "tactic": "Credential Access"
+  },
+  "T1542.001": {
+    "name": "System Firmware",
+    "tactic": "Persistence"
+  },
+  "T1542.003": {
+    "name": "Bootkit",
+    "tactic": "Persistence"
+  },
+  "T1543": {
+    "name": "Create or Modify System Process",
+    "tactic": "Persistence"
+  },
+  "T1543.003": {
+    "name": "Windows Service",
+    "tactic": "Persistence"
+  },
+  "T1546": {
+    "name": "Event Triggered Execution",
+    "tactic": "Privilege Escalation"
+  },
+  "T1546.001": {
+    "name": "Change Default File Association",
+    "tactic": "Persistence"
+  },
+  "T1546.002": {
+    "name": "Screensaver",
+    "tactic": "Persistence"
+  },
+  "T1546.003": {
+    "name": "Windows Management Instrumentation Event Subscription",
+    "tactic": "Persistence"
+  },
+  "T1546.007": {
+    "name": "Netsh Helper DLL",
+    "tactic": "Persistence"
+  },
+  "T1546.008": {
+    "name": "Accessibility Features",
+    "tactic": "Persistence"
+  },
+  "T1546.011": {
+    "name": "Application Shimming",
+    "tactic": "Persistence"
+  },
+  "T1546.015": {
+    "name": "Component Object Model Hijacking",
+    "tactic": "Persistence"
+  },
+  "T1547": {
+    "name": "Boot or Logon Autostart Execution",
+    "tactic": "Persistence"
+  },
+  "T1547.001": {
+    "name": "Registry Run Keys / Startup Folder",
+    "tactic": "Persistence"
+  },
+  "T1547.002": {
+    "name": "Authentication Package",
+    "tactic": "Persistence"
+  },
+  "T1547.010": {
+    "name": "Port Monitors",
+    "tactic": "Persistence"
+  },
+  "T1547.014": {
+    "name": "Active Setup",
+    "tactic": "Persistence"
+  },
+  "T1548": {
+    "name": "Abuse Elevation Control Mechanism",
+    "tactic": "Privilege Escalation"
+  },
+  "T1548.002": {
+    "name": "Bypass User Account Control",
+    "tactic": "Privilege Escalation"
+  },
+  "T1550.003": {
+    "name": "Pass the Ticket",
+    "tactic": "Defense Evasion"
+  },
+  "T1552": {
+    "name": "Unsecured Credentials",
+    "tactic": "Credential Access"
+  },
+  "T1552.001": {
+    "name": "Credentials In Files",
+    "tactic": "Credential Access"
+  },
+  "T1552.002": {
+    "name": "Credentials in Registry",
+    "tactic": "Credential Access"
+  },
+  "T1552.004": {
+    "name": "Private Keys",
+    "tactic": "Credential Access"
+  },
+  "T1552.006": {
+    "name": "Group Policy Preferences",
+    "tactic": "Credential Access"
+  },
+  "T1553": {
+    "name": "Subvert Trust Controls",
+    "tactic": "Defense Evasion"
+  },
+  "T1553.004": {
+    "name": "Install Root Certificate",
+    "tactic": "Defense Evasion"
+  },
+  "T1553.005": {
+    "name": "Mark-of-the-Web Bypass",
+    "tactic": "Defense Evasion"
+  },
+  "T1555": {
+    "name": "Credentials from Password Stores",
+    "tactic": "Credential Access"
+  },
+  "T1555.003": {
+    "name": "Credentials from Web Browsers",
+    "tactic": "Credential Access"
+  },
+  "T1555.004": {
+    "name": "Windows Credential Manager",
+    "tactic": "Credential Access"
+  },
+  "T1556.002": {
+    "name": "Password Filter DLL",
+    "tactic": "Credential Access"
+  },
+  "T1557": {
+    "name": "Adversary-in-the-Middle",
+    "tactic": "Credential Access"
+  },
+  "T1557.001": {
+    "name": "LLMNR/NBT-NS Poisoning and SMB Relay",
+    "tactic": "Credential Access"
+  },
+  "T1558.003": {
+    "name": "Kerberoasting",
+    "tactic": "Credential Access"
+  },
+  "T1560": {
+    "name": "Archive Collected Data",
+    "tactic": "Collection"
+  },
+  "T1560.001": {
+    "name": "Archive via Utility",
+    "tactic": "Collection"
+  },
+  "T1563.002": {
+    "name": "RDP Hijacking",
+    "tactic": "Lateral Movement"
+  },
+  "T1564": {
+    "name": "Hide Artifacts",
+    "tactic": "Defense Evasion"
+  },
+  "T1564.001": {
+    "name": "Hidden Files and Directories",
+    "tactic": "Defense Evasion"
+  },
+  "T1564.002": {
+    "name": "Hidden Users",
+    "tactic": "Defense Evasion"
+  },
+  "T1564.003": {
+    "name": "Hidden Window",
+    "tactic": "Defense Evasion"
+  },
+  "T1564.004": {
+    "name": "NTFS File Attributes",
+    "tactic": "Defense Evasion"
+  },
+  "T1564.006": {
+    "name": "Run Virtual Instance",
+    "tactic": "Defense Evasion"
+  },
+  "T1566": {
+    "name": "Phishing",
+    "tactic": "Initial Access"
+  },
+  "T1566.001": {
+    "name": "Spearphishing Attachment",
+    "tactic": "Initial Access",
+    "priority": "high"
+  },
+  "T1567": {
+    "name": "Exfiltration Over Web Service",
+    "tactic": "Exfiltration"
+  },
+  "T1567.002": {
+    "name": "Exfiltration to Cloud Storage",
+    "tactic": "Exfiltration"
+  },
+  "T1569": {
+    "name": "System Services",
+    "tactic": "Execution"
+  },
+  "T1569.002": {
+    "name": "Service Execution",
+    "tactic": "Execution"
+  },
+  "T1570": {
+    "name": "Lateral Tool Transfer",
+    "tactic": "Lateral Movement"
+  },
+  "T1572": {
+    "name": "Protocol Tunneling",
+    "tactic": "Command and Control"
+  },
+  "T1574": {
+    "name": "Hijack Execution Flow",
+    "tactic": "Persistence"
+  },
+  "T1574.001": {
+    "name": "DLL Search Order Hijacking",
+    "tactic": "Persistence"
+  },
+  "T1574.005": {
+    "name": "Executable Installer File Permissions Weakness",
+    "tactic": "Privilege Escalation"
+  },
+  "T1574.007": {
+    "name": "Path Interception by PATH Environment Variable",
+    "tactic": "Persistence"
+  },
+  "T1574.008": {
+    "name": "Path Interception by Search Order Hijacking",
+    "tactic": "Persistence"
+  },
+  "T1574.011": {
+    "name": "Services Registry Permissions Weakness",
+    "tactic": "Persistence"
+  },
+  "T1583": {
+    "name": "Acquire Infrastructure",
+    "tactic": "Resource Development"
+  },
+  "T1587": {
+    "name": "Develop Capabilities",
+    "tactic": "Resource Development"
+  },
+  "T1587.001": {
+    "name": "Malware",
+    "tactic": "Resource Development"
+  },
+  "T1588.002": {
+    "name": "Tool",
+    "tactic": "Resource Development"
+  },
+  "T1590.001": {
+    "name": "Domain Properties",
+    "tactic": "Reconnaissance"
+  },
+  "T1593.003": {
+    "name": "Code Repositories",
+    "tactic": "Reconnaissance"
+  },
+  "T1595": {
+    "name": "Active Scanning",
+    "tactic": "Reconnaissance"
+  },
+  "T1608": {
+    "name": "Stage Capabilities",
+    "tactic": "Resource Development"
+  },
+  "T1614.001": {
+    "name": "System Language Discovery",
+    "tactic": "Discovery"
+  },
+  "T1615": {
+    "name": "Group Policy Discovery",
+    "tactic": "Discovery"
+  },
+  "T1620": {
+    "name": "Reflective Code Loading",
+    "tactic": "Defense Evasion"
+  },
+  "T1622": {
+    "name": "Debugger Evasion",
+    "tactic": "Defense Evasion"
+  },
+  "T1649": {
+    "name": "Steal or Forge Authentication Certificates",
+    "tactic": "Credential Access"
+  },
+  "T1685": {
+    "name": "Hide Artifacts",
+    "tactic": "Defense Evasion"
+  },
+  "T1686.003": {
+    "name": "Firewall Rule Modification",
+    "tactic": "Defense Evasion"
+  },
+  "T1689": {
+    "name": "Abuse Elevation Control Mechanism",
+    "tactic": "Privilege Escalation"
+  }
+}

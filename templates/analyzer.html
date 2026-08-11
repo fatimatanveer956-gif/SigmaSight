@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SigmaSight — Detection Intelligence Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+:root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #0f1420;
+    --bg-card: #141b2d;
+    --bg-card-hover: #1a2238;
+    --border: #1f2937;
+    --border-glow: #2a3548;
+    --accent-cyan: #00d4ff;
+    --accent-green: #00ff88;
+    --accent-red: #ff3860;
+    --accent-yellow: #ffb800;
+    --accent-purple: #a855f7;
+    --text-primary: #e8edf5;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%);
+    --gradient-danger: linear-gradient(135deg, #ff3860 0%, #ffb800 100%);
+    --gradient-success: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 20% 0%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 100%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
+}
+
+.app-container { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+.sidebar {
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; padding: 0 10px; }
+
+.logo-icon {
+    width: 42px; height: 42px;
+    background: var(--gradient-primary);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.logo-text h1 {
+    font-size: 18px; font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo-text p {
+    font-size: 10px; color: var(--text-muted);
+    letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px;
+}
+
+.nav-section { margin-bottom: 25px; }
+
+.nav-title {
+    font-size: 11px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 12px; padding: 0 10px;
+}
+
+.nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; color: var(--text-secondary);
+    text-decoration: none; border-radius: 8px;
+    margin-bottom: 4px; transition: all 0.2s;
+    font-size: 13px; cursor: pointer;
+}
+
+.nav-item:hover { background: var(--bg-card); color: var(--accent-cyan); }
+
+.nav-item.active {
+    background: linear-gradient(90deg, rgba(0, 212, 255, 0.1) 0%, transparent 100%);
+    border-left: 3px solid var(--accent-cyan);
+    padding-left: 11px;
+    color: var(--accent-cyan);
+}
+
+.nav-item i { width: 18px; text-align: center; }
+
+.sidebar-footer {
+    margin-top: auto; padding: 15px;
+    background: var(--bg-card); border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.status-indicator {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;
+}
+
+.status-dot {
+    width: 8px; height: 8px;
+    background: var(--accent-green); border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-green);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.tech-count { font-size: 11px; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border); }
+.tech-count strong { color: var(--accent-cyan); }
+
+.main-content { padding: 30px 40px; max-width: 1400px; }
+
+.page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px; flex-wrap: wrap; gap: 15px;
+}
+
+.page-title h2 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+.page-title p { color: var(--text-secondary); font-size: 14px; }
+
+.header-badges { display: flex; gap: 10px; }
+
+.header-badge {
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 20px;
+    font-size: 12px; color: var(--text-secondary);
+    display: flex; align-items: center; gap: 8px;
+}
+
+.header-badge i { color: var(--accent-cyan); }
+
+.input-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+}
+
+.input-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--gradient-primary);
+}
+
+.input-label {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 14px; font-size: 14px; font-weight: 600;
+}
+
+.input-label i { color: var(--accent-cyan); }
+
+textarea {
+    width: 100%;
+    min-height: 240px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+    color: var(--text-primary);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: vertical;
+    transition: all 0.2s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+}
+
+textarea::placeholder { color: var(--text-muted); }
+
+.analyze-btn {
+    margin-top: 16px;
+    background: var(--gradient-primary);
+    border: none;
+    padding: 14px 32px;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.3);
+}
+
+.analyze-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 30px rgba(0, 212, 255, 0.5);
+}
+
+.error-box {
+    background: rgba(255, 56, 96, 0.1);
+    border: 1px solid rgba(255, 56, 96, 0.3);
+    border-left: 4px solid var(--accent-red);
+    padding: 16px 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--accent-red);
+}
+
+.rule-title-card {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 22px 26px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 8px 32px rgba(0, 212, 255, 0.2);
+}
+
+.rule-title-icon {
+    width: 48px; height: 48px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+}
+
+.rule-title-text h3 { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+.rule-title-text p { font-size: 13px; opacity: 0.9; }
+
+.rule-meta { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+.rule-meta-item {
+    background: rgba(255, 255, 255, 0.15);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.result-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+.result-card:hover {
+    border-color: var(--border-glow);
+    transform: translateY(-2px);
+}
+
+.card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+.card-title i { color: var(--accent-cyan); font-size: 16px; }
+
+.card-full { grid-column: 1 / -1; }
+
+.score-container { display: flex; align-items: center; gap: 30px; }
+
+.score-ring { position: relative; width: 130px; height: 130px; flex-shrink: 0; }
+
+.score-ring svg { transform: rotate(-90deg); width: 100%; height: 100%; }
+
+.score-ring circle { fill: none; stroke-width: 10; stroke-linecap: round; }
+
+.score-ring .bg-ring { stroke: var(--border); }
+
+.score-ring .progress-ring {
+    stroke-dasharray: 377;
+    transition: stroke-dashoffset 1.5s ease-out;
+}
+
+.score-value {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.score-number { font-size: 32px; font-weight: 700; line-height: 1; }
+
+.score-label {
+    font-size: 10px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px; margin-top: 4px;
+}
+
+.score-details { flex: 1; }
+
+.severity-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+.severity-low {
+    background: rgba(0, 255, 136, 0.1);
+    color: var(--accent-green);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+}
+
+.severity-medium {
+    background: rgba(255, 184, 0, 0.1);
+    color: var(--accent-yellow);
+    border: 1px solid rgba(255, 184, 0, 0.3);
+}
+
+.severity-high {
+    background: rgba(255, 56, 96, 0.1);
+    color: var(--accent-red);
+    border: 1px solid rgba(255, 56, 96, 0.3);
+}
+
+.score-note { color: var(--text-secondary); font-size: 13px; line-height: 1.7; }
+.score-note div { padding: 3px 0; }
+
+.mitre-card {
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(0, 212, 255, 0.03) 100%);
+}
+
+.technique-item {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: all 0.2s;
+}
+
+.technique-item:hover {
+    border-color: var(--accent-cyan);
+    background: var(--bg-card-hover);
+}
+
+.technique-item.invalid {
+    border-color: rgba(255, 56, 96, 0.3);
+    background: rgba(255, 56, 96, 0.03);
+}
+
+.technique-id {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    font-size: 12px;
+    min-width: 90px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.technique-id.invalid {
+    background: linear-gradient(135deg, #ff3860 0%, #ffb800 100%);
+}
+
+.technique-info { flex: 1; }
+
+.technique-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+
+.technique-tactic {
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.technique-priority {
+    background: rgba(168, 85, 247, 0.15);
+    color: var(--accent-purple);
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-left: 8px;
+}
+
+.no-mapping {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-muted);
+}
+
+.no-mapping i { font-size: 32px; margin-bottom: 10px; opacity: 0.3; }
+
+.health-list { display: flex; flex-direction: column; gap: 8px; }
+
+.health-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+    border-left: 3px solid var(--accent-green);
+    font-size: 13px;
+}
+
+.health-item.warning { border-left-color: var(--accent-yellow); }
+.health-item.error { border-left-color: var(--accent-red); }
+
+.health-item i { color: var(--accent-green); }
+.health-item.warning i { color: var(--accent-yellow); }
+.health-item.error i { color: var(--accent-red); }
+
+.ai-card {
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(168, 85, 247, 0.05) 100%);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.ai-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(168, 85, 247, 0.1);
+    color: var(--accent-purple);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+.ai-section {
+    margin-bottom: 14px;
+    padding: 14px 16px;
+    background: var(--bg-primary);
+    border-radius: 10px;
+    border-left: 3px solid var(--accent-purple);
+}
+
+.ai-section:last-child { margin-bottom: 0; }
+
+.ai-section-title {
+    color: var(--accent-cyan);
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ai-section-content { color: var(--text-secondary); font-size: 13px; line-height: 1.7; }
+
+.recommendation-box {
+    background: linear-gradient(135deg, rgba(0, 255, 136, 0.05) 0%, rgba(0, 212, 255, 0.05) 100%);
+    border: 1px solid rgba(0, 255, 136, 0.2);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.rec-icon {
+    width: 44px; height: 44px;
+    background: var(--gradient-success);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white; flex-shrink: 0;
+}
+
+.rec-content h4 { font-size: 14px; margin-bottom: 4px; color: var(--accent-green); }
+.rec-content p { font-size: 13px; color: var(--text-secondary); }
+
+@media (max-width: 968px) {
+    .app-container { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .results-grid { grid-template-columns: 1fr; }
+    .main-content { padding: 20px; }
+    .score-container { flex-direction: column; text-align: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-shield-halved"></i></div>
+            <div class="logo-text">
+                <h1>SigmaSight</h1>
+                <p>Detection Intel</p>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Analysis</div>
+            <a class="nav-item active" href="/"><i class="fas fa-microscope"></i> Rule Analyzer</a>
+            <a class="nav-item" href="/dashboard" target="_blank"><i class="fas fa-chart-line"></i> Coverage Dashboard</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Intelligence</div>
+            <a class="nav-item"><i class="fas fa-brain"></i> AI Insights</a>
+            <a class="nav-item"><i class="fas fa-file-export"></i> Reports</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Resources</div>
+            <a class="nav-item" href="https://attack.mitre.org" target="_blank"><i class="fas fa-external-link-alt"></i> MITRE ATT&CK</a>
+            <a class="nav-item" href="https://github.com/SigmaHQ/sigma" target="_blank"><i class="fab fa-github"></i> SigmaHQ</a>
+        </div>
+
+        <div class="sidebar-footer">
+           <div class="status-indicator">
+    <div class="status-dot"></div>
+    <span>{% if ai_online %}AI Engine Online{% else %}Template Mode{% endif %}</span>
+</div> 
+            <div class="tech-count">
+                <strong>{{ total_techniques }}</strong> techniques loaded
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div class="page-title">
+                <h2>Detection Analyzer</h2>
+                <p>Analyze Sigma rules for risk, ATT&CK mapping, and quality</p>
+            </div>
+            <div class="header-badges">
+                <div class="header-badge">
+                    <i class="fas fa-database"></i>
+                    <span>{{ total_techniques }} Techniques</span>
+                </div>
+                <div class="header-badge">
+    {% if ai_online %}
+        <i class="fas fa-bolt" style="color: var(--accent-purple);"></i>
+        <span>AI Powered</span>
+    {% else %}
+        <i class="fas fa-circle-check" style="color: var(--accent-green);"></i>
+        <span>Ready</span>
+    {% endif %}
+</div>
+            </div>
+        </div>
+
+        <div class="input-card">
+            <div class="input-label">
+                <i class="fas fa-code"></i>
+                <span>Paste Sigma YAML Rule</span>
+            </div>
+            <form method="POST">
+                <textarea name="yaml_input" placeholder="title: My Detection Rule&#10;description: What this rule detects&#10;logsource:&#10;    category: process_creation&#10;    product: windows&#10;detection:&#10;    selection:&#10;        CommandLine|contains: 'example'&#10;    condition: selection&#10;level: medium&#10;falsepositives:&#10;    - Legitimate activity&#10;tags:&#10;    - attack.execution&#10;    - attack.t1059.001">{{ yaml_input or '' }}</textarea>
+                <button type="submit" class="analyze-btn">
+                    <i class="fas fa-bolt"></i>
+                    Analyze Detection
+                </button>
+            </form>
+        </div>
+
+        {% if error %}
+        <div class="error-box">
+            <i class="fas fa-triangle-exclamation" style="font-size: 20px;"></i>
+            <div><strong>Analysis Failed:</strong> {{ error }}</div>
+        </div>
+        {% endif %}
+
+        {% if result %}
+
+        <div class="rule-title-card">
+            <div class="rule-title-icon"><i class="fas fa-file-shield"></i></div>
+            <div class="rule-title-text">
+                <h3>{{ result.title }}</h3>
+                <p>Analysis complete • {{ result.mapped_techniques|length }} technique(s) mapped</p>
+                <div class="rule-meta">
+                    {% if result.level %}<span class="rule-meta-item"><i class="fas fa-signal"></i> {{ result.level|upper }}</span>{% endif %}
+                    {% if result.status %}<span class="rule-meta-item"><i class="fas fa-flag"></i> {{ result.status }}</span>{% endif %}
+                    {% if result.author %}<span class="rule-meta-item"><i class="fas fa-user"></i> {{ result.author }}</span>{% endif %}
+                    {% if result.logsource.product %}<span class="rule-meta-item"><i class="fas fa-desktop"></i> {{ result.logsource.product }}</span>{% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="results-grid">
+
+            <div class="result-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-triangle-exclamation"></i>
+                        Detection Risk Score
+                    </div>
+                </div>
+                <div class="score-container">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 140 140">
+                            <circle class="bg-ring" cx="70" cy="70" r="60"></circle>
+                            <circle class="progress-ring" cx="70" cy="70" r="60"
+                                stroke="{% if result.risk.band == 'Low' %}#00ff88{% elif result.risk.band == 'Medium' %}#ffb800{% else %}#ff3860{% endif %}"
+                                style="stroke-dashoffset: {{ (377 - (377 * result.risk.score / 100))|round(1) }}"></circle>
+                        </svg>
+                        <div class="score-value">
+                            <div class="score-number" style="color: {% if result.risk.band == 'Low' %}#00ff88{% elif result.risk.band == 'Medium' %}#ffb800{% else %}#ff3860{% endif %};">{{ result.risk.score }}</div>
+                            <div class="score-label">of 100</div>
+                        </div>
+                    </div>
+                    <div class="score-details">
+                        <div class="severity-badge severity-{{ result.risk.band|lower }}">
+                            <i class="fas fa-circle"></i>
+                            {{ result.risk.band }} Risk
+                        </div>
+                        <div class="score-note">
+                            {% for reason in result.risk.reasons %}
+                                <div>• {{ reason }}</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-award"></i>
+                        Detection Quality Score
+                    </div>
+                </div>
+                <div class="score-container">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 140 140">
+                            <circle class="bg-ring" cx="70" cy="70" r="60"></circle>
+                            <circle class="progress-ring" cx="70" cy="70" r="60"
+                                stroke="{% if result.quality.score >= 80 %}#00ff88{% elif result.quality.score >= 50 %}#ffb800{% else %}#ff3860{% endif %}"
+                                style="stroke-dashoffset: {{ (377 - (377 * result.quality.score / 100))|round(1) }}"></circle>
+                        </svg>
+                        <div class="score-value">
+                            <div class="score-number" style="color: {% if result.quality.score >= 80 %}#00ff88{% elif result.quality.score >= 50 %}#ffb800{% else %}#ff3860{% endif %};">{{ result.quality.score }}</div>
+                            <div class="score-label">of 100</div>
+                        </div>
+                    </div>
+                    <div class="score-details">
+                        <div class="severity-badge severity-{% if result.quality.score >= 80 %}low{% elif result.quality.score >= 50 %}medium{% else %}high{% endif %}">
+                            <i class="fas fa-star"></i>
+                            {% if result.quality.score >= 80 %}Excellent{% elif result.quality.score >= 50 %}Fair{% else %}Poor{% endif %}
+                        </div>
+                        <div class="score-note">
+                            {% if result.quality.deductions %}
+                                {% for d in result.quality.deductions %}<div>• {{ d }}</div>{% endfor %}
+                            {% else %}
+                                <div style="color: var(--accent-green);">✓ Full marks — all key fields present</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="result-card mitre-card card-full">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-crosshairs"></i>
+                        MITRE ATT&CK Mapping
+                    </div>
+                </div>
+                {% if result.mapped_techniques %}
+                    {% for tech in result.mapped_techniques %}
+                    <div class="technique-item {% if not tech.valid %}invalid{% endif %}">
+                        <div class="technique-id {% if not tech.valid %}invalid{% endif %}">{{ tech.id }}</div>
+                        <div class="technique-info">
+                            <h4>
+                                {{ tech.name }}
+                                {% if tech.priority == 'high' %}<span class="technique-priority">🔥 High Priority</span>{% endif %}
+                            </h4>
+                            <div class="technique-tactic">
+                                <i class="fas fa-tag"></i>
+                                {{ tech.tactic }}
+                                {% if not tech.valid %}<span style="color: var(--accent-red); margin-left: 8px;">⚠ Invalid MITRE ID</span>{% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="no-mapping">
+                        <i class="fas fa-circle-question"></i>
+                        <p>No ATT&CK technique tags found in this rule</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="result-card card-full">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-heart-pulse"></i>
+                        Rule Health & Weaknesses
+                    </div>
+                </div>
+                <div class="health-list">
+                    {% if result.health_issues %}
+                        {% for w in result.health_issues %}
+                        <div class="health-item warning">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>{{ w }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="health-item">
+                            <i class="fas fa-circle-check"></i>
+                            <span>No structural issues detected. Rule is well-formed.</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="result-card ai-card card-full">
+                <div class="card-header">
+                    <div class="card-title">
+                        <i class="fas fa-brain"></i>
+                        Intelligent Analysis
+                        {% if result.ai_powered %}
+    <span class="ai-badge" style="background: rgba(168, 85, 247, 0.2); color: var(--accent-purple);">
+        <i class="fas fa-bolt"></i> Powered by Groq
+    </span>
+{% else %}
+    <span class="ai-badge">
+        <i class="fas fa-sparkles"></i> AI (Fallback)
+    </span>
+{% endif %}
+                    </div>
+                </div>
+                <div class="ai-section">
+                    <div class="ai-section-title"><i class="fas fa-eye"></i> What It Detects</div>
+                    <div class="ai-section-content">{{ result.explanation.what_it_detects }}</div>
+                </div>
+                <div class="ai-section">
+                    <div class="ai-section-title"><i class="fas fa-fire"></i> Why It Matters</div>
+                    <div class="ai-section-content">{{ result.explanation.why_it_matters }}</div>
+                </div>
+                <div class="ai-section">
+                    <div class="ai-section-title"><i class="fas fa-map"></i> ATT&CK Mapping Context</div>
+                    <div class="ai-section-content">{{ result.explanation.technique_summary }}</div>
+                </div>
+                <div class="ai-section">
+                    <div class="ai-section-title"><i class="fas fa-clipboard-list"></i> Gap Analysis</div>
+                    <div class="ai-section-content">{{ result.explanation.gap_summary }}</div>
+                </div>
+            </div>
+
+            <div class="card-full">
+                <div class="recommendation-box">
+                    <div class="rec-icon"><i class="fas fa-lightbulb"></i></div>
+                    <div class="rec-content">
+                        <h4>Recommended Action</h4>
+                        <p>{{ result.recommended_action }}</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+</div>
+
+</body>
+</html>
