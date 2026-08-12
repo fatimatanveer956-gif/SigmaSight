@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SigmaSight — Reports & Exports</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+:root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #0f1420;
+    --bg-card: #141b2d;
+    --bg-card-hover: #1a2238;
+    --border: #1f2937;
+    --border-glow: #2a3548;
+    --accent-cyan: #00d4ff;
+    --accent-green: #00ff88;
+    --accent-red: #ff3860;
+    --accent-yellow: #ffb800;
+    --accent-purple: #a855f7;
+    --accent-orange: #ff7b39;
+    --text-primary: #e8edf5;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%);
+    --gradient-success: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 20% 0%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 100%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
+}
+
+.app-container { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+.sidebar {
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.logo { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; padding: 0 10px; }
+.logo-icon {
+    width: 42px; height: 42px;
+    background: var(--gradient-primary);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+.logo-text h1 {
+    font-size: 18px; font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.logo-text p {
+    font-size: 10px; color: var(--text-muted);
+    letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px;
+}
+.nav-section { margin-bottom: 25px; }
+.nav-title {
+    font-size: 11px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 12px; padding: 0 10px;
+}
+.nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; color: var(--text-secondary);
+    text-decoration: none; border-radius: 8px;
+    margin-bottom: 4px; transition: all 0.2s;
+    font-size: 13px; cursor: pointer;
+}
+.nav-item:hover { background: var(--bg-card); color: var(--accent-cyan); }
+.nav-item.active {
+    background: linear-gradient(90deg, rgba(0, 212, 255, 0.1) 0%, transparent 100%);
+    border-left: 3px solid var(--accent-cyan);
+    padding-left: 11px;
+    color: var(--accent-cyan);
+}
+.nav-item i { width: 18px; text-align: center; }
+.sidebar-footer {
+    margin-top: auto; padding: 15px;
+    background: var(--bg-card); border-radius: 10px;
+    border: 1px solid var(--border);
+}
+.status-indicator {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;
+}
+.status-dot {
+    width: 8px; height: 8px;
+    background: var(--accent-green); border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-green);
+    animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.tech-count { font-size: 11px; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border); }
+.tech-count strong { color: var(--accent-cyan); }
+
+.main-content { padding: 30px 40px; max-width: 1400px; }
+
+.page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px; flex-wrap: wrap; gap: 15px;
+}
+.page-title h2 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+.page-title p { color: var(--text-secondary); font-size: 14px; }
+
+.header-badges { display: flex; gap: 10px; }
+.header-badge {
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 20px;
+    font-size: 12px; color: var(--text-secondary);
+    display: flex; align-items: center; gap: 8px;
+}
+.header-badge i { color: var(--accent-cyan); }
+
+/* SUMMARY STATS */
+.summary-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin-bottom: 30px;
+}
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+}
+.stat-value {
+    font-size: 26px; font-weight: 700;
+    color: var(--accent-cyan);
+    margin-bottom: 4px;
+}
+.stat-label {
+    font-size: 11px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* SECTION */
+.section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 24px;
+}
+.section-header {
+    margin-bottom: 24px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+.section-title {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 16px; font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+.section-title i { color: var(--accent-cyan); font-size: 20px; }
+.section-subtitle {
+    font-size: 12px; color: var(--text-muted); margin-top: 4px;
+    text-transform: none; letter-spacing: 0; font-weight: normal;
+}
+
+/* EXPORT CARDS GRID */
+.export-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+.export-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+.export-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+}
+.export-card.pdf::before { background: linear-gradient(90deg, #ff3860, #ff7b39); }
+.export-card.json::before { background: linear-gradient(90deg, #00d4ff, #a855f7); }
+.export-card.csv::before { background: linear-gradient(90deg, #00ff88, #00d4ff); }
+.export-card.txt::before { background: linear-gradient(90deg, #ffb800, #ff7b39); }
+
+.export-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-glow);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+}
+
+.export-icon {
+    width: 60px; height: 60px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    color: white;
+    margin-bottom: 16px;
+}
+.export-card.pdf .export-icon { background: linear-gradient(135deg, #ff3860, #ff7b39); }
+.export-card.json .export-icon { background: linear-gradient(135deg, #00d4ff, #a855f7); }
+.export-card.csv .export-icon { background: linear-gradient(135deg, #00ff88, #00d4ff); }
+.export-card.txt .export-icon { background: linear-gradient(135deg, #ffb800, #ff7b39); }
+
+.export-title {
+    font-size: 17px; font-weight: 700; color: var(--text-primary);
+    margin-bottom: 6px;
+}
+.export-format {
+    display: inline-block;
+    background: var(--bg-card);
+    color: var(--text-muted);
+    padding: 3px 10px;
+    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+.export-description {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+.export-features {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 20px;
+}
+.export-features li {
+    font-size: 12px; color: var(--text-secondary);
+    padding: 4px 0;
+    display: flex; align-items: center; gap: 8px;
+}
+.export-features li i {
+    color: var(--accent-green);
+    font-size: 11px;
+}
+.export-btn {
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.3);
+}
+.export-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 212, 255, 0.5);
+}
+.export-btn i { font-size: 13px; }
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+.empty-state-icon {
+    font-size: 64px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+.empty-state h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+.empty-state p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+.empty-state pre {
+    display: inline-block;
+    background: var(--bg-primary);
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: var(--accent-cyan);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    border: 1px solid var(--border);
+}
+
+/* INFO BANNER */
+.info-banner {
+    background: linear-gradient(135deg, rgba(0, 212, 255, 0.08) 0%, rgba(168, 85, 247, 0.05) 100%);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-left: 4px solid var(--accent-cyan);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+.info-banner i {
+    color: var(--accent-cyan);
+    font-size: 20px;
+}
+.info-banner-text {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+}
+.info-banner-text strong { color: var(--text-primary); }
+
+@media (max-width: 968px) {
+    .app-container { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main-content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-shield-halved"></i></div>
+            <div class="logo-text">
+                <h1>SigmaSight</h1>
+                <p>Detection Intel</p>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Analysis</div>
+            <a class="nav-item" href="/"><i class="fas fa-microscope"></i> Rule Analyzer</a>
+            <a class="nav-item" href="/dashboard" target="_blank"><i class="fas fa-chart-line"></i> Coverage Dashboard</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Intelligence</div>
+            <a class="nav-item" href="/insights"><i class="fas fa-brain"></i> AI Insights</a>
+            <a class="nav-item active" href="/reports"><i class="fas fa-file-export"></i> Reports</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Resources</div>
+            <a class="nav-item" href="https://attack.mitre.org" target="_blank"><i class="fas fa-external-link-alt"></i> MITRE ATT&CK</a>
+            <a class="nav-item" href="https://github.com/SigmaHQ/sigma" target="_blank"><i class="fab fa-github"></i> SigmaHQ</a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>{% if ai_online %}AI Engine Online{% else %}Template Mode{% endif %}</span>
+            </div>
+            <div class="tech-count">
+                <strong>{{ total_techniques }}</strong> techniques loaded
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div class="page-title">
+                <h2>Reports & Exports</h2>
+                <p>Download coverage reports in multiple formats for sharing and analysis</p>
+            </div>
+            {% if stats %}
+            <div class="header-badges">
+                <div class="header-badge">
+                    <i class="fas fa-file-code"></i>
+                    <span>{{ stats.total_rules }} Rules</span>
+                </div>
+                <div class="header-badge">
+                    <i class="fas fa-percent"></i>
+                    <span>{{ stats.coverage_percent }}% Coverage</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        {% if not available %}
+        <div class="section">
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="fas fa-file-export"></i></div>
+                <h3>Reports Not Available Yet</h3>
+                <p>Generate analysis data first before you can export reports.</p>
+                <pre>python parser.py</pre>
+            </div>
+        </div>
+        {% else %}
+
+        <!-- INFO BANNER -->
+        <div class="info-banner">
+            <i class="fas fa-info-circle"></i>
+            <div class="info-banner-text">
+                All exports contain data from your most recent analysis run on 
+                <strong>{{ stats.generated_at }}</strong>. Re-run <code>python parser.py</code> 
+                on your local instance to refresh the dataset.
+            </div>
+        </div>
+
+        <!-- SUMMARY STATS -->
+        <div class="summary-stats">
+            <div class="stat-card">
+                <div class="stat-value">{{ stats.total_rules }}</div>
+                <div class="stat-label">Rules Analyzed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--accent-green);">{{ stats.covered_techniques }}</div>
+                <div class="stat-label">Techniques Covered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--accent-yellow);">{{ stats.total_techniques }}</div>
+                <div class="stat-label">Reference Techniques</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" style="color: var(--accent-red);">{{ stats.invalid_ids_count }}</div>
+                <div class="stat-label">Invalid IDs Found</div>
+            </div>
+        </div>
+
+        <!-- EXPORT OPTIONS -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">
+                    <i class="fas fa-download"></i> Download Reports
+                </div>
+                <div class="section-subtitle">Choose your preferred format below</div>
+            </div>
+
+            <div class="export-grid">
+
+                <!-- PDF REPORT -->
+                <div class="export-card pdf">
+                    <div class="export-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="export-title">Full Coverage Report</div>
+                    <div class="export-format">PDF Document</div>
+                    <div class="export-description">
+                        Professional PDF report with executive summary, key metrics, coverage by tactic, and uncovered techniques table.
+                    </div>
+                    <ul class="export-features">
+                        <li><i class="fas fa-check"></i> Executive summary</li>
+                        <li><i class="fas fa-check"></i> Coverage metrics tables</li>
+                        <li><i class="fas fa-check"></i> Uncovered techniques list</li>
+                        <li><i class="fas fa-check"></i> Print-ready formatting</li>
+                    </ul>
+                    <a href="/export/pdf" class="export-btn">
+                        <i class="fas fa-download"></i>
+                        Download PDF
+                    </a>
+                </div>
+
+                <!-- JSON EXPORT -->
+                <div class="export-card json">
+                    <div class="export-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <div class="export-title">Raw Analysis Data</div>
+                    <div class="export-format">JSON File</div>
+                    <div class="export-description">
+                        Complete analysis data in structured JSON format, perfect for integrating with other tools or custom analysis.
+                    </div>
+                    <ul class="export-features">
+                        <li><i class="fas fa-check"></i> All coverage statistics</li>
+                        <li><i class="fas fa-check"></i> Full rules with mappings</li>
+                        <li><i class="fas fa-check"></i> API-ready format</li>
+                        <li><i class="fas fa-check"></i> Timestamped export</li>
+                    </ul>
+                    <a href="/export/json" class="export-btn">
+                        <i class="fas fa-download"></i>
+                        Download JSON
+                    </a>
+                </div>
+
+                <!-- CSV EXPORT -->
+                <div class="export-card csv">
+                    <div class="export-icon">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <div class="export-title">Rule → MITRE Mapping</div>
+                    <div class="export-format">CSV Spreadsheet</div>
+                    <div class="export-description">
+                        Rule-to-technique mapping in spreadsheet format. Perfect for Excel analysis or importing into other SIEM tools.
+                    </div>
+                    <ul class="export-features">
+                        <li><i class="fas fa-check"></i> Rule title & severity</li>
+                        <li><i class="fas fa-check"></i> Technique IDs & names</li>
+                        <li><i class="fas fa-check"></i> Tactic mappings</li>
+                        <li><i class="fas fa-check"></i> Excel-compatible</li>
+                    </ul>
+                    <a href="/export/csv" class="export-btn">
+                        <i class="fas fa-download"></i>
+                        Download CSV
+                    </a>
+                </div>
+
+                <!-- EXECUTIVE SUMMARY TXT -->
+                <div class="export-card txt">
+                    <div class="export-icon">
+                        <i class="fas fa-file-lines"></i>
+                    </div>
+                    <div class="export-title">Executive Summary</div>
+                    <div class="export-format">Text File</div>
+                    <div class="export-description">
+                        One-page text summary designed for management. Easy to email, paste into reports, or share with stakeholders.
+                    </div>
+                    <ul class="export-features">
+                        <li><i class="fas fa-check"></i> Detection posture overview</li>
+                        <li><i class="fas fa-check"></i> Strategic assessment</li>
+                        <li><i class="fas fa-check"></i> Recommended next steps</li>
+                        <li><i class="fas fa-check"></i> Plain text - universal</li>
+                    </ul>
+                    <a href="/export/summary" class="export-btn">
+                        <i class="fas fa-download"></i>
+                        Download TXT
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        {% endif %}
+
+    </main>
+</div>
+
+</body>
+</html>

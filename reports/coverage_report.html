@@ -3092,19 +3092,19 @@ body {
                 <div class="priority-details">
                     <div class="priority-detail">
                         <div class="priority-detail-label"><i class="fas fa-eye"></i> What it is:</div>
-                        <div class="priority-detail-content">Acquiring infrastructure refers to the process of obtaining resources such as servers, domains, or IP addresses to support malicious activities, often by purchasing or renting them from cloud service providers or domain registrars. This can include setting up command and control servers, hosting malware, or creating fake websites for phishing campaigns.</div>
+                        <div class="priority-detail-content">Acquiring infrastructure refers to the process of obtaining resources such as servers, domains, or IP addresses to support malicious activities, often by purchasing or renting them from cloud or web hosting providers. This can include setting up command and control servers, hosting malware, or creating fake websites for phishing.</div>
                     </div>
                     <div class="priority-detail">
                         <div class="priority-detail-label"><i class="fas fa-fire"></i> Why it matters:</div>
-                        <div class="priority-detail-content">Attackers can use acquired infrastructure to host malware, conduct phishing campaigns, or establish command and control channels, allowing them to maintain persistence and evade detection. If undetected, this can lead to a significant increase in the attacker's ability to carry out malicious activities, making it harder for the SOC team to track and respond to threats.</div>
+                        <div class="priority-detail-content">Attackers can use acquired infrastructure to host their command and control servers, making it easier to manage and coordinate their attacks, and also to create fake websites or email accounts for phishing or spear phishing campaigns, allowing them to steal sensitive information or gain unauthorized access to systems. If left undetected, this can lead to significant financial losses or damage to an organization's reputation.</div>
                     </div>
                     <div class="priority-detail">
                         <div class="priority-detail-label"><i class="fas fa-triangle-exclamation"></i> Detection gap:</div>
-                        <div class="priority-detail-content">The lack of detection coverage for this technique creates a blind spot for the SOC team, as they may not be able to identify when an attacker is setting up new infrastructure to support their malicious activities. This can make it difficult to detect and respond to attacks in a timely manner.</div>
+                        <div class="priority-detail-content">The lack of detection coverage for this technique creates a blind spot for the SOC, as it may not be able to identify when an attacker is setting up infrastructure for use in future attacks, making it difficult to anticipate and prepare for potential threats. This can leave the organization vulnerable to attacks that could have been prevented with earlier detection.</div>
                     </div>
                     <div class="priority-detail">
                         <div class="priority-detail-label"><i class="fas fa-lightbulb"></i> Recommended:</div>
-                        <div class="priority-detail-content">To address this coverage gap, the SOC team should develop and implement detection rules and analytics focused on identifying suspicious infrastructure acquisition activities, such as unusual domain registration or cloud service usage patterns. The team should also consider integrating threat intelligence feeds and monitoring for known indicators of compromise associated with infrastructure acquisition to improve detection capabilities.</div>
+                        <div class="priority-detail-content">The SOC team should develop and implement detection rules and alerts to identify potential infrastructure acquisition activities, such as monitoring for suspicious domain registrations or unusual server setup activities, and also integrate threat intelligence feeds to stay informed about known attacker infrastructure and tactics. By doing so, the team can improve its ability to detect and respond to potential threats in a timely and effective manner.</div>
                     </div>
                 </div>
             </div>

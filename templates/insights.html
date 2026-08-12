@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SigmaSight — AI Insights</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+:root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #0f1420;
+    --bg-card: #141b2d;
+    --bg-card-hover: #1a2238;
+    --border: #1f2937;
+    --border-glow: #2a3548;
+    --accent-cyan: #00d4ff;
+    --accent-green: #00ff88;
+    --accent-red: #ff3860;
+    --accent-yellow: #ffb800;
+    --accent-purple: #a855f7;
+    --accent-orange: #ff7b39;
+    --text-primary: #e8edf5;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%);
+    --gradient-purple: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+    --gradient-success: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+    --gradient-danger: linear-gradient(135deg, #ff3860 0%, #ffb800 100%);
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 20% 0%, rgba(168, 85, 247, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 100%, rgba(0, 212, 255, 0.08) 0%, transparent 50%);
+}
+
+.app-container { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+/* SIDEBAR (same as other pages) */
+.sidebar {
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.logo { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; padding: 0 10px; }
+.logo-icon {
+    width: 42px; height: 42px;
+    background: var(--gradient-primary);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+.logo-text h1 {
+    font-size: 18px; font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.logo-text p {
+    font-size: 10px; color: var(--text-muted);
+    letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px;
+}
+.nav-section { margin-bottom: 25px; }
+.nav-title {
+    font-size: 11px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 12px; padding: 0 10px;
+}
+.nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; color: var(--text-secondary);
+    text-decoration: none; border-radius: 8px;
+    margin-bottom: 4px; transition: all 0.2s;
+    font-size: 13px; cursor: pointer;
+}
+.nav-item:hover { background: var(--bg-card); color: var(--accent-cyan); }
+.nav-item.active {
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.15) 0%, transparent 100%);
+    border-left: 3px solid var(--accent-purple);
+    padding-left: 11px;
+    color: var(--accent-purple);
+}
+.nav-item i { width: 18px; text-align: center; }
+.sidebar-footer {
+    margin-top: auto; padding: 15px;
+    background: var(--bg-card); border-radius: 10px;
+    border: 1px solid var(--border);
+}
+.status-indicator {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;
+}
+.status-dot {
+    width: 8px; height: 8px;
+    background: var(--accent-green); border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-green);
+    animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+.tech-count { font-size: 11px; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border); }
+.tech-count strong { color: var(--accent-cyan); }
+
+/* MAIN CONTENT */
+.main-content { padding: 30px 40px; max-width: 1400px; }
+
+.page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px; flex-wrap: wrap; gap: 15px;
+}
+.page-title h2 {
+    font-size: 28px; font-weight: 700; margin-bottom: 6px;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: inline-block;
+}
+.page-title p { color: var(--text-secondary); font-size: 14px; }
+
+.header-badges { display: flex; gap: 10px; }
+.header-badge {
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 20px;
+    font-size: 12px; color: var(--text-secondary);
+    display: flex; align-items: center; gap: 8px;
+}
+.header-badge i { color: var(--accent-purple); }
+
+/* HERO EXECUTIVE SUMMARY */
+.hero-summary {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(0, 212, 255, 0.05) 100%);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 20px;
+    padding: 30px 32px;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+.hero-summary::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--gradient-purple);
+}
+
+.hero-header {
+    display: flex; align-items: center; gap: 16px;
+    margin-bottom: 20px;
+}
+.hero-icon {
+    width: 56px; height: 56px;
+    background: var(--gradient-purple);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; color: white;
+    box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
+    flex-shrink: 0;
+}
+.hero-title h3 {
+    font-size: 22px; font-weight: 700; margin-bottom: 4px;
+}
+.hero-title p {
+    font-size: 13px; color: var(--text-secondary);
+    display: flex; align-items: center; gap: 8px;
+}
+.ai-live-badge {
+    background: rgba(168, 85, 247, 0.2);
+    color: var(--accent-purple);
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+.hero-body {
+    font-size: 15px; line-height: 1.8;
+    color: var(--text-primary);
+    padding: 20px 24px;
+    background: var(--bg-primary);
+    border-radius: 12px;
+    border-left: 4px solid var(--accent-purple);
+    white-space: pre-line;
+}
+
+/* METRICS ROW */
+.quick-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 30px;
+}
+.metric-mini {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+    transition: all 0.2s;
+}
+.metric-mini:hover {
+    border-color: var(--accent-purple);
+    transform: translateY(-2px);
+}
+.metric-mini-icon {
+    font-size: 20px; margin-bottom: 8px;
+    color: var(--accent-purple);
+}
+.metric-mini-value {
+    font-size: 24px; font-weight: 700; color: var(--text-primary);
+    margin-bottom: 4px;
+}
+.metric-mini-label {
+    font-size: 10px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px;
+}
+
+/* SECTION HEADER */
+.insight-section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 24px;
+}
+.section-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 24px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+.section-title {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 16px; font-weight: 700;
+    color: var(--text-primary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+.section-title i { font-size: 20px; }
+.section-title.strengths i { color: var(--accent-green); }
+.section-title.blindspots i { color: var(--accent-red); }
+.section-title.suggestions i { color: var(--accent-yellow); }
+.section-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 4px; text-transform: none; letter-spacing: 0; font-weight: normal; }
+
+/* STRENGTH & BLINDSPOT CARDS */
+.insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 16px;
+}
+.insight-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+.insight-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; bottom: 0;
+    width: 4px;
+}
+.insight-card.strength::before { background: var(--gradient-success); }
+.insight-card.blindspot::before { background: var(--gradient-danger); }
+
+.insight-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-glow);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+}
+
+.insight-card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 12px;
+}
+.insight-tactic-name {
+    font-size: 15px; font-weight: 700; color: var(--text-primary);
+    display: flex; align-items: center; gap: 8px;
+}
+.insight-badge {
+    padding: 4px 10px; border-radius: 12px;
+    font-size: 11px; font-weight: 700;
+}
+.insight-badge.strength {
+    background: rgba(0, 255, 136, 0.15);
+    color: var(--accent-green);
+}
+.insight-badge.blindspot {
+    background: rgba(255, 56, 96, 0.15);
+    color: var(--accent-red);
+}
+.insight-text {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.7;
+}
+
+/* SUGGESTED RULES */
+.suggested-rule {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent-yellow);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+}
+.suggested-rule:hover {
+    background: var(--bg-card-hover);
+    border-left-color: var(--accent-orange);
+}
+.suggested-rule-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 10px;
+}
+.suggested-rule-tech {
+    background: var(--gradient-primary);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 11px;
+}
+.suggested-rule-title {
+    font-size: 15px; font-weight: 600; color: var(--text-primary);
+}
+.suggested-rule-desc {
+    font-size: 13px; color: var(--text-secondary); line-height: 1.6;
+    margin-bottom: 8px;
+}
+.suggested-rule-approach {
+    font-size: 12px; color: var(--text-muted);
+    padding: 8px 12px;
+    background: rgba(255, 184, 0, 0.05);
+    border-radius: 6px;
+    border-left: 3px solid var(--accent-yellow);
+}
+.suggested-rule-approach strong { color: var(--accent-yellow); }
+
+/* EMPTY STATE */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+}
+.empty-state-icon {
+    font-size: 64px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    opacity: 0.3;
+}
+.empty-state h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--text-primary);
+}
+.empty-state p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+.empty-state pre {
+    display: inline-block;
+    background: var(--bg-primary);
+    padding: 12px 20px;
+    border-radius: 8px;
+    color: var(--accent-cyan);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    border: 1px solid var(--border);
+}
+
+/* FOOTER META */
+.footer-meta {
+    text-align: center; color: var(--text-muted); font-size: 12px;
+    padding: 20px; margin-top: 10px;
+}
+.footer-meta i { color: var(--accent-purple); margin-right: 6px; }
+
+@media (max-width: 968px) {
+    .app-container { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main-content { padding: 20px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-shield-halved"></i></div>
+            <div class="logo-text">
+                <h1>SigmaSight</h1>
+                <p>Detection Intel</p>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Analysis</div>
+            <a class="nav-item" href="/"><i class="fas fa-microscope"></i> Rule Analyzer</a>
+            <a class="nav-item" href="/dashboard" target="_blank"><i class="fas fa-chart-line"></i> Coverage Dashboard</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Intelligence</div>
+            <a class="nav-item active" href="/insights"><i class="fas fa-brain"></i> AI Insights</a>
+            <a class="nav-item" href="/reports"><i class="fas fa-file-export"></i> Reports</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Resources</div>
+            <a class="nav-item" href="https://attack.mitre.org" target="_blank"><i class="fas fa-external-link-alt"></i> MITRE ATT&CK</a>
+            <a class="nav-item" href="https://github.com/SigmaHQ/sigma" target="_blank"><i class="fab fa-github"></i> SigmaHQ</a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>{% if ai_online %}AI Engine Online{% else %}Template Mode{% endif %}</span>
+            </div>
+            <div class="tech-count">
+                <strong>{{ total_techniques }}</strong> techniques loaded
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div class="page-title">
+                <h2><i class="fas fa-brain"></i> AI Strategic Insights</h2>
+                <p>Intelligent analysis of your detection posture powered by Groq Llama 3.3</p>
+            </div>
+            <div class="header-badges">
+                {% if insights.ai_powered %}
+                <div class="header-badge">
+                    <i class="fas fa-bolt" style="color: var(--accent-purple);"></i>
+                    <span>Powered by Groq AI</span>
+                </div>
+                {% endif %}
+                {% if insights.available %}
+                <div class="header-badge">
+                    <i class="fas fa-clock"></i>
+                    <span>Updated: {{ insights.generated_at }}</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        {% if not insights.available %}
+        <div class="insight-section">
+            <div class="empty-state">
+                <div class="empty-state-icon"><i class="fas fa-chart-bar"></i></div>
+                <h3>Analysis Data Not Available</h3>
+                <p>{{ insights.error }}</p>
+                <pre>python parser.py</pre>
+            </div>
+        </div>
+        {% else %}
+
+        <!-- EXECUTIVE SUMMARY -->
+        <div class="hero-summary">
+            <div class="hero-header">
+                <div class="hero-icon"><i class="fas fa-brain"></i></div>
+                <div class="hero-title">
+                    <h3>Executive Summary</h3>
+                    <p>
+                        Strategic assessment of your detection posture
+                        {% if insights.ai_powered %}
+                        <span class="ai-live-badge"><i class="fas fa-bolt"></i> LIVE AI</span>
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            <div class="hero-body">{{ insights.executive_summary }}</div>
+        </div>
+
+        <!-- QUICK METRICS -->
+        <div class="quick-metrics">
+            <div class="metric-mini">
+                <div class="metric-mini-icon"><i class="fas fa-file-shield"></i></div>
+                <div class="metric-mini-value">{{ insights.stats.total_rules }}</div>
+                <div class="metric-mini-label">Total Rules</div>
+            </div>
+            <div class="metric-mini">
+                <div class="metric-mini-icon" style="color: var(--accent-green);"><i class="fas fa-bullseye"></i></div>
+                <div class="metric-mini-value" style="color: var(--accent-green);">{{ insights.stats.coverage_percent }}%</div>
+                <div class="metric-mini-label">Coverage</div>
+            </div>
+            <div class="metric-mini">
+                <div class="metric-mini-icon" style="color: var(--accent-yellow);"><i class="fas fa-scale-unbalanced"></i></div>
+                <div class="metric-mini-value" style="color: var(--accent-yellow);">{{ insights.stats.concentration_ratio }}x</div>
+                <div class="metric-mini-label">Imbalance Ratio</div>
+            </div>
+            <div class="metric-mini">
+                <div class="metric-mini-icon" style="color: var(--accent-red);"><i class="fas fa-fire"></i></div>
+                <div class="metric-mini-value" style="color: var(--accent-red);">{{ insights.stats.priority_uncovered|length }}</div>
+                <div class="metric-mini-label">Priority Blind Spots</div>
+            </div>
+        </div>
+
+        <!-- STRENGTHS -->
+        <div class="insight-section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title strengths"><i class="fas fa-trophy"></i> Top 3 Detection Strengths</div>
+                    <div class="section-subtitle">Where your detection library performs strongest</div>
+                </div>
+            </div>
+            <div class="insight-grid">
+                {% for strength in insights.strengths %}
+                <div class="insight-card strength">
+                    <div class="insight-card-header">
+                        <div class="insight-tactic-name">
+                            <i class="fas fa-shield-halved" style="color: var(--accent-green);"></i>
+                            {{ strength.tactic }}
+                        </div>
+                        <span class="insight-badge strength">{{ strength.count }} rules</span>
+                    </div>
+                    <div class="insight-text">{{ strength.insight }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- BLIND SPOTS -->
+        <div class="insight-section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title blindspots"><i class="fas fa-triangle-exclamation"></i> Top 3 Blind Spots</div>
+                    <div class="section-subtitle">Detection gaps that expose your organization to risk</div>
+                </div>
+            </div>
+            <div class="insight-grid">
+                {% for blind in insights.blindspots %}
+                <div class="insight-card blindspot">
+                    <div class="insight-card-header">
+                        <div class="insight-tactic-name">
+                            <i class="fas fa-radiation" style="color: var(--accent-red);"></i>
+                            {{ blind.tactic }}
+                        </div>
+                        <span class="insight-badge blindspot">Only {{ blind.count }} rules</span>
+                    </div>
+                    <div class="insight-text">{{ blind.insight }}</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- SUGGESTED RULES -->
+        <div class="insight-section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title suggestions"><i class="fas fa-lightbulb"></i> AI-Suggested Next 5 Rules</div>
+                    <div class="section-subtitle">Specific Sigma rules the AI recommends writing next to close critical gaps</div>
+                </div>
+            </div>
+            {% for rule in insights.suggested_rules %}
+            <div class="suggested-rule">
+                <div class="suggested-rule-header">
+                    <div class="suggested-rule-tech">{{ rule.technique_id }}</div>
+                    <div class="suggested-rule-title">{{ rule.title }}</div>
+                </div>
+                <div class="suggested-rule-desc">{{ rule.description }}</div>
+                <div class="suggested-rule-approach">
+                    <strong><i class="fas fa-crosshairs"></i> Detection Approach:</strong> {{ rule.approach }}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <div class="footer-meta">
+            <i class="fas fa-brain"></i>
+            {% if insights.ai_powered %}
+                Insights generated by Groq Llama 3.3 70B on {{ insights.generated_at }}
+            {% else %}
+                Insights generated using template engine on {{ insights.generated_at }}
+            {% endif %}
+        </div>
+
+        {% endif %}
+
+    </main>
+</div>
+
+</body>
+</html>
