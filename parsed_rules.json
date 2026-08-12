@@ -1,0 +1,8468 @@
+[
+  {
+    "title": "7Zip Compressing Dump Files",
+    "level": "medium",
+    "technique_ids": [
+      "T1560.001"
+    ]
+  },
+  {
+    "title": "Compress Data and Lock With Password for Exfiltration With 7-ZIP",
+    "level": "medium",
+    "technique_ids": [
+      "T1560.001"
+    ]
+  },
+  {
+    "title": "Potential DLL Injection Via AccCheckConsole",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious AddinUtil.EXE CommandLine Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Uncommon Child Process Of AddinUtil.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Uncommon AddinUtil.EXE CommandLine Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "AddinUtil.EXE Execution From Uncommon Directory",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential Adplus.EXE Abuse",
+    "level": "high",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "AgentExecutor PowerShell Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious AgentExecutor PowerShell Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Windows AMSI Related Registry Tampering Via CommandLine",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Uncommon Child Process Of Appvlp.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious ArcSOC.exe Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1059",
+      "T1203"
+    ]
+  },
+  {
+    "title": "AspNetCompiler Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Suspicious Child Process of AspNetCompiler",
+    "level": "high",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious ASP.NET Compilation Via AspNetCompiler",
+    "level": "high",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Uncommon  Assistive Technology Applications Execution Via AtBroker.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Hiding Files with Attrib.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.001"
+    ]
+  },
+  {
+    "title": "Set Suspicious Files as System Files Using Attrib.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1564.001"
+    ]
+  },
+  {
+    "title": "Interactive AT Job",
+    "level": "high",
+    "technique_ids": [
+      "T1053.002"
+    ]
+  },
+  {
+    "title": "Audit Policy Tampering Via NT Resource Kit Auditpol",
+    "level": "high",
+    "technique_ids": [
+      "T1685.001"
+    ]
+  },
+  {
+    "title": "Audit Policy Tampering Via Auditpol",
+    "level": "high",
+    "technique_ids": [
+      "T1685.001"
+    ]
+  },
+  {
+    "title": "Windows EventLog Autologger Session Registry Modification Via CommandLine",
+    "level": "high",
+    "technique_ids": [
+      "T1685.001"
+    ]
+  },
+  {
+    "title": "Suspicious Autorun Registry Modified via WMI",
+    "level": "high",
+    "technique_ids": [
+      "T1547.001",
+      "T1047"
+    ]
+  },
+  {
+    "title": "Suspicious BitLocker Access Agent Update Utility Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1218",
+      "T1021.003"
+    ]
+  },
+  {
+    "title": "Indirect Inline Command Execution Via Bash.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Indirect Command Execution From Script File Via Bash.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Boot Configuration Tampering Via Bcdedit.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1490"
+    ]
+  },
+  {
+    "title": "Potential Ransomware or Unauthorized MBR Tampering Via Bcdedit.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1070",
+      "T1542.003"
+    ]
+  },
+  {
+    "title": "Data Export From MSSQL Table Via BCP.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1048"
+    ]
+  },
+  {
+    "title": "Suspicious Child Process Of BgInfo.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1059.005",
+      "T1218",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Uncommon Child Process Of BgInfo.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.005",
+      "T1218",
+      "T1202"
+    ]
+  },
+  {
+    "title": "BitLockerTogo.EXE Execution",
+    "level": "low",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "File Download Via Bitsadmin",
+    "level": "medium",
+    "technique_ids": [
+      "T1197",
+      "T1036.003",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Suspicious Download From Direct IP Via Bitsadmin",
+    "level": "high",
+    "technique_ids": [
+      "T1197",
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "Suspicious Download From File-Sharing Website Via Bitsadmin",
+    "level": "high",
+    "technique_ids": [
+      "T1197",
+      "T1036.003",
+      "T1105"
+    ]
+  },
+  {
+    "title": "File With Suspicious Extension Downloaded Via Bitsadmin",
+    "level": "high",
+    "technique_ids": [
+      "T1197",
+      "T1036.003",
+      "T1105"
+    ]
+  },
+  {
+    "title": "File Download Via Bitsadmin To A Suspicious Target Folder",
+    "level": "high",
+    "technique_ids": [
+      "T1197",
+      "T1036.003",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Monitoring For Persistence Via BITS",
+    "level": "medium",
+    "technique_ids": [
+      "T1197"
+    ]
+  },
+  {
+    "title": "Potential Data Stealing Via Chromium Headless Debugging",
+    "level": "high",
+    "technique_ids": [
+      "T1185",
+      "T1564.003"
+    ]
+  },
+  {
+    "title": "Browser Execution In Headless Mode",
+    "level": "low",
+    "technique_ids": [
+      "T1105",
+      "T1564.003"
+    ]
+  },
+  {
+    "title": "File Download with Headless Browser",
+    "level": "high",
+    "technique_ids": [
+      "T1105",
+      "T1564.003"
+    ]
+  },
+  {
+    "title": "Chromium Browser Instance Executed With Custom Extension",
+    "level": "medium",
+    "technique_ids": [
+      "T1176.001"
+    ]
+  },
+  {
+    "title": "Chromium Browser Headless Execution To Mockbin Like Site",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Chromium Browser Instance Executed With Custom Extension",
+    "level": "high",
+    "technique_ids": [
+      "T1176.001"
+    ]
+  },
+  {
+    "title": "File Download From Browser Process Via Inline URL",
+    "level": "medium",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Browser Started with Remote Debugging",
+    "level": "medium",
+    "technique_ids": [
+      "T1185"
+    ]
+  },
+  {
+    "title": "Tor Client/Browser Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1090.003"
+    ]
+  },
+  {
+    "title": "Suspicious Calculator Usage",
+    "level": "high",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Potential Binary Proxy Execution Via Cdb.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1106",
+      "T1218",
+      "T1127"
+    ]
+  },
+  {
+    "title": "New Root Certificate Installed Via CertMgr.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1553.004"
+    ]
+  },
+  {
+    "title": "File Download via CertOC.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "File Download From IP Based URL Via CertOC.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "DLL Loaded via CertOC.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious DLL Loaded via CertOC.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious CertReq Command to Download",
+    "level": "high",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "New Root Certificate Installed Via Certutil.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1553.004"
+    ]
+  },
+  {
+    "title": "File Decoded From Base64/Hex Via Certutil.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1027"
+    ]
+  },
+  {
+    "title": "Suspicious Download Via Certutil.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1027",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Suspicious File Downloaded From Direct IP Via Certutil.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Suspicious File Downloaded From File-Sharing Website Via Certutil.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1105"
+    ]
+  },
+  {
+    "title": "File Encoded To Base64 Via Certutil.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1027"
+    ]
+  },
+  {
+    "title": "Suspicious File Encoded To Base64 Via Certutil.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1027"
+    ]
+  },
+  {
+    "title": "File In Suspicious Location Encoded To Base64 Via Certutil.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1027"
+    ]
+  },
+  {
+    "title": "Certificate Exported Via Certutil.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1027"
+    ]
+  },
+  {
+    "title": "Potential NTLM Coercion Via Certutil.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Console CodePage Lookup Via CHCP",
+    "level": "medium",
+    "technique_ids": [
+      "T1614.001"
+    ]
+  },
+  {
+    "title": "Suspicious CodePage Switch Via CHCP",
+    "level": "medium",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Deleted Data Overwritten Via Cipher.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1485"
+    ]
+  },
+  {
+    "title": "Process Access via TrolleyExpress Exclusion",
+    "level": "high",
+    "technique_ids": [
+      "T1218.011",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Data Copied To Clipboard Via Clip.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1115"
+    ]
+  },
+  {
+    "title": "Cloudflared Portable Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1090.001"
+    ]
+  },
+  {
+    "title": "Cloudflared Quick Tunnel Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1090.001"
+    ]
+  },
+  {
+    "title": "Cloudflared Tunnel Connections Cleanup",
+    "level": "medium",
+    "technique_ids": [
+      "T1102",
+      "T1090",
+      "T1572"
+    ]
+  },
+  {
+    "title": "Cloudflared Tunnel Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1102",
+      "T1090",
+      "T1572"
+    ]
+  },
+  {
+    "title": "New Generic Credentials Added Via Cmdkey.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1003.005"
+    ]
+  },
+  {
+    "title": "Potential Reconnaissance For Cached Credentials Via Cmdkey.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1003.005"
+    ]
+  },
+  {
+    "title": "Potential Arbitrary File Download Via Cmdl32.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Change Default File Association Via Assoc",
+    "level": "low",
+    "technique_ids": [
+      "T1546.001"
+    ]
+  },
+  {
+    "title": "Change Default File Association To Executable Via Assoc",
+    "level": "high",
+    "technique_ids": [
+      "T1546.001"
+    ]
+  },
+  {
+    "title": "Copy .DMP/.DUMP Files From Remote Share Via Cmd.EXE",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Curl Download And Execute Combination",
+    "level": "high",
+    "technique_ids": [
+      "T1218",
+      "T1105"
+    ]
+  },
+  {
+    "title": "File Deletion Via Del",
+    "level": "low",
+    "technique_ids": [
+      "T1070.004"
+    ]
+  },
+  {
+    "title": "Greedy File Deletion Using Del",
+    "level": "medium",
+    "technique_ids": [
+      "T1070.004"
+    ]
+  },
+  {
+    "title": "File And SubFolder Enumeration Via Dir Command",
+    "level": "low",
+    "technique_ids": [
+      "T1217"
+    ]
+  },
+  {
+    "title": "Potential Dosfuscation Activity",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Command Line Execution with Suspicious URL and AppData Strings",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.003",
+      "T1059.001",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Cmd Launched with Hidden Start Flags to Suspicious Targets",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.003"
+    ]
+  },
+  {
+    "title": "Potential Privilege Escalation Using Symlink Between Osk and Cmd",
+    "level": "high",
+    "technique_ids": [
+      "T1546.008"
+    ]
+  },
+  {
+    "title": "VolumeShadowCopy Symlink Creation Via Mklink",
+    "level": "high",
+    "technique_ids": [
+      "T1003.002",
+      "T1003.003"
+    ]
+  },
+  {
+    "title": "Suspicious File Execution From Internet Hosted WebDav Share",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Cmd.EXE Missing Space Characters Execution Anomaly",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "NtdllPipe Like Activity Execution",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Potential CommandLine Path Traversal Via Cmd.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1059.003"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Ping/Copy Command Combination",
+    "level": "medium",
+    "technique_ids": [
+      "T1070.004"
+    ]
+  },
+  {
+    "title": "Suspicious Ping/Del Command Combination",
+    "level": "high",
+    "technique_ids": [
+      "T1070.004"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious CMD Shell Output Redirect",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Directory Removal Via Rmdir",
+    "level": "low",
+    "technique_ids": [
+      "T1070.004"
+    ]
+  },
+  {
+    "title": "Copy From VolumeShadowCopy Via Cmd.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1490"
+    ]
+  },
+  {
+    "title": "Read Contents From Stdin Via Cmd.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.003"
+    ]
+  },
+  {
+    "title": "Persistence Via Sticky Key Backdoor",
+    "level": "critical",
+    "technique_ids": [
+      "T1546.008"
+    ]
+  },
+  {
+    "title": "Sticky Key Like Backdoor Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1546.008"
+    ]
+  },
+  {
+    "title": "Potential Download/Upload Activity Using Type Command",
+    "level": "medium",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Unusual Parent Process For Cmd.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "CMSTP Execution Process Creation",
+    "level": "high",
+    "technique_ids": [
+      "T1218.003"
+    ]
+  },
+  {
+    "title": "OpenEDR Spawning Command Shell",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.003",
+      "T1021.004",
+      "T1219"
+    ]
+  },
+  {
+    "title": "Arbitrary File Download Via ConfigSecurityPolicy.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1567"
+    ]
+  },
+  {
+    "title": "Powershell Executed From Headless ConHost Process",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001",
+      "T1059.003",
+      "T1564.003"
+    ]
+  },
+  {
+    "title": "Suspicious High IntegrityLevel Conhost Legacy Option",
+    "level": "informational",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Conhost.exe CommandLine Path Traversal",
+    "level": "high",
+    "technique_ids": [
+      "T1059.003"
+    ]
+  },
+  {
+    "title": "Uncommon Child Process Of Conhost.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Child Processes Spawned by ConHost",
+    "level": "high",
+    "technique_ids": [
+      "T1202",
+      "T1218"
+    ]
+  },
+  {
+    "title": "Conhost Spawned By Uncommon Parent Process",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Control Panel Items",
+    "level": "high",
+    "technique_ids": [
+      "T1218.002",
+      "T1546"
+    ]
+  },
+  {
+    "title": "CreateDump Process Dump",
+    "level": "high",
+    "technique_ids": [
+      "T1036",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "New DMSA Service Account Created in Specific OUs",
+    "level": "medium",
+    "technique_ids": [
+      "T1078.002",
+      "T1098"
+    ]
+  },
+  {
+    "title": "Windows Credential Guard Registry Tampering Via CommandLine",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Dynamic .NET Compilation Via Csc.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1027.004"
+    ]
+  },
+  {
+    "title": "Csc.EXE Execution Form Potentially Suspicious Parent",
+    "level": "high",
+    "technique_ids": [
+      "T1059.005",
+      "T1059.007",
+      "T1218.005",
+      "T1027.004"
+    ]
+  },
+  {
+    "title": "Suspicious Csi.exe Usage",
+    "level": "medium",
+    "technique_ids": [
+      "T1072",
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious Use of CSharp Interactive Console",
+    "level": "high",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Active Directory Structure Export Via Csvde.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1087.002"
+    ]
+  },
+  {
+    "title": "Potential Cookies Session Hijacking",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Curl Web Request With Potential Custom User-Agent",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "File Download From IP URL Via Curl.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious File Download From IP Via Curl.EXE",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious File Download From File Sharing Domain Via Curl.EXE",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Insecure Transfer Via Curl.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Insecure Proxy/DOH Transfer Via Curl.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Local File Read Using Curl.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "NTLM Hash Leak Via Curl NTLM Authentication",
+    "level": "high",
+    "technique_ids": [
+      "T1187"
+    ]
+  },
+  {
+    "title": "Suspicious Curl.EXE Download",
+    "level": "high",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Curl File Upload To File Sharing Websites",
+    "level": "high",
+    "technique_ids": [
+      "T1567.002"
+    ]
+  },
+  {
+    "title": "Suspicious CustomShellHost Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1216"
+    ]
+  },
+  {
+    "title": "ManageEngine Endpoint Central Dctask64.EXE Potential Abuse",
+    "level": "high",
+    "technique_ids": [
+      "T1055.001"
+    ]
+  },
+  {
+    "title": "Uncommon Child Process Of Defaultpack.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "PowerShell Defender Threat Severity Default Action Set to 'Allow' or 'NoAction'",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Windows Defender Context Menu Removed",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Remote File Download Via Desktopimgdownldr Utility",
+    "level": "medium",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Suspicious Desktopimgdownldr Command",
+    "level": "high",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Devcon Execution Disabling VMware VMCI Device",
+    "level": "high",
+    "technique_ids": [
+      "T1543.003",
+      "T1685"
+    ]
+  },
+  {
+    "title": "Potential DLL Sideloading Via DeviceEnroller.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1574.001"
+    ]
+  },
+  {
+    "title": "DeviceCredentialDeployment Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Arbitrary MSI Download Via Devinit.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Child Process Of ClickOnce Application",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "DirLister Execution",
+    "level": "low",
+    "technique_ids": [
+      "T1083"
+    ]
+  },
+  {
+    "title": "System Information Discovery via Registry Queries",
+    "level": "low",
+    "technique_ids": [
+      "T1082"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Child Process Of DiskShadow.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Diskshadow Script Mode - Uncommon Script Extension Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Diskshadow Script Mode - Execution From Potential Suspicious Location",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "PowerShell Web Access Feature Enabled Via DISM",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "Dism Remove Online Package",
+    "level": "medium",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Dllhost.EXE Execution Anomaly",
+    "level": "high",
+    "technique_ids": [
+      "T1055"
+    ]
+  },
+  {
+    "title": "DLL Sideloading by VMware Xfer Utility",
+    "level": "high",
+    "technique_ids": [
+      "T1574.001"
+    ]
+  },
+  {
+    "title": "Potential Discovery Activity Via Dnscmd.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "New DNS ServerLevelPluginDll Installed Via Dnscmd.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1574.001",
+      "T1112"
+    ]
+  },
+  {
+    "title": "DNS Exfiltration and Tunneling Tools Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1048.001",
+      "T1071.004",
+      "T1132.001"
+    ]
+  },
+  {
+    "title": "Unusual Child Process of dns.exe",
+    "level": "high",
+    "technique_ids": [
+      "T1133"
+    ]
+  },
+  {
+    "title": "Potential Application Whitelisting Bypass via Dnx.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218",
+      "T1027.004"
+    ]
+  },
+  {
+    "title": "Process Memory Dump Via Dotnet-Dump",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Arbitrary DLL or Csproj Code Execution Via Dotnet.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Binary Proxy Execution Via Dotnet-Trace.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential Recon Activity Using DriverQuery.EXE",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "DriverQuery.EXE Execution",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Potentially Over Permissive Permissions Granted Using Dsacls.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential Password Spraying Attempt Using Dsacls.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Domain Trust Discovery Via Dsquery",
+    "level": "medium",
+    "technique_ids": [
+      "T1482"
+    ]
+  },
+  {
+    "title": "Suspicious Kernel Dump Using Dtrace",
+    "level": "high",
+    "technique_ids": [
+      "T1082"
+    ]
+  },
+  {
+    "title": "Potential Windows Defender AV Bypass Via Dump64.EXE Rename",
+    "level": "high",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "DumpMinitool Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1036",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Suspicious DumpMinitool Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1036",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "New Capture Session Launched Via DXCap.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Esentutl Gather Credentials",
+    "level": "medium",
+    "technique_ids": [
+      "T1003",
+      "T1003.003"
+    ]
+  },
+  {
+    "title": "Copying Sensitive Files with Credential Data",
+    "level": "high",
+    "technique_ids": [
+      "T1003.002",
+      "T1003.003"
+    ]
+  },
+  {
+    "title": "Esentutl Steals Browser Information",
+    "level": "medium",
+    "technique_ids": [
+      "T1005"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Event Viewer Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "Security Event Logging Disabled via MiniNt Registry Key - Process",
+    "level": "high",
+    "technique_ids": [
+      "T1685.001",
+      "T1112"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Cabinet File Expansion",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Explorer Process Tree Break",
+    "level": "medium",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "File Explorer Folder Opened Using Explorer Folder Shortcut Via Shell",
+    "level": "high",
+    "technique_ids": [
+      "T1135"
+    ]
+  },
+  {
+    "title": "Explorer NOUACCHECK Flag",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "Remote File Download Via Findstr.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218",
+      "T1564.004",
+      "T1552.001",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Findstr GPP Passwords",
+    "level": "high",
+    "technique_ids": [
+      "T1552.006"
+    ]
+  },
+  {
+    "title": "Findstr Launching .lnk File",
+    "level": "medium",
+    "technique_ids": [
+      "T1036",
+      "T1202",
+      "T1027.003"
+    ]
+  },
+  {
+    "title": "LSASS Process Reconnaissance Via Findstr.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1552.006"
+    ]
+  },
+  {
+    "title": "Permission Misconfiguration Reconnaissance Via Findstr.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1552.006"
+    ]
+  },
+  {
+    "title": "Recon Command Output Piped To Findstr.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1057"
+    ]
+  },
+  {
+    "title": "Security Tools Keyword Lookup Via Findstr.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1518.001"
+    ]
+  },
+  {
+    "title": "Insensitive Subfolder Search Via Findstr.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1218",
+      "T1564.004",
+      "T1552.001",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Sysmon Discovery Via Default Driver Altitude Using Findstr.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1518.001"
+    ]
+  },
+  {
+    "title": "Finger.EXE Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Filter Driver Unloaded Via Fltmc.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1070",
+      "T1685",
+      "T1685.001"
+    ]
+  },
+  {
+    "title": "Sysmon Driver Unloaded Via Fltmc.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1070",
+      "T1685",
+      "T1685.001"
+    ]
+  },
+  {
+    "title": "Forfiles.EXE Child Process Masquerading",
+    "level": "high",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Forfiles Command Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Uncommon FileSystem Load Attempt By Format.com",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Use of FSharp Interpreters",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Fsutil Drive Enumeration",
+    "level": "low",
+    "technique_ids": [
+      "T1120"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious NTFS Symlink Behavior Modification",
+    "level": "medium",
+    "technique_ids": [
+      "T1059",
+      "T1222.001"
+    ]
+  },
+  {
+    "title": "Fsutil Suspicious Invocation",
+    "level": "high",
+    "technique_ids": [
+      "T1070",
+      "T1485"
+    ]
+  },
+  {
+    "title": "Potential Arbitrary Command Execution Via FTP.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1059",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Arbitrary File Download Via GfxDownloadWrapper.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Github Self-Hosted Runner Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1102.002",
+      "T1071"
+    ]
+  },
+  {
+    "title": "Suspicious Git Clone",
+    "level": "medium",
+    "technique_ids": [
+      "T1593.003"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious GoogleUpdate Child Process",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "File Decryption Using Gpg4win",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "File Encryption Using Gpg4win",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Portable Gpg.EXE Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1486"
+    ]
+  },
+  {
+    "title": "File Encryption/Decryption Via Gpg4win From Suspicious Locations",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Gpresult Display Group Policy Information",
+    "level": "medium",
+    "technique_ids": [
+      "T1615"
+    ]
+  },
+  {
+    "title": "Arbitrary Binary Execution Using GUP Utility",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "File Download Using Notepad++ GUP Utility",
+    "level": "high",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Suspicious GUP Usage",
+    "level": "high",
+    "technique_ids": [
+      "T1574.001"
+    ]
+  },
+  {
+    "title": "Suspicious Child Process of Notepad++ Updater - GUP.Exe",
+    "level": "high",
+    "technique_ids": [
+      "T1195.002",
+      "T1557"
+    ]
+  },
+  {
+    "title": "HH.EXE Execution",
+    "level": "low",
+    "technique_ids": [
+      "T1218.001"
+    ]
+  },
+  {
+    "title": "Remote CHM File Download/Execution Via HH.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218.001"
+    ]
+  },
+  {
+    "title": "HTML Help HH.EXE Suspicious Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1047",
+      "T1059.001",
+      "T1059.003",
+      "T1059.005",
+      "T1059.007",
+      "T1218",
+      "T1218.001",
+      "T1218.010",
+      "T1218.011",
+      "T1566",
+      "T1566.001"
+    ]
+  },
+  {
+    "title": "Suspicious HH.EXE Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1047",
+      "T1059.001",
+      "T1059.003",
+      "T1059.005",
+      "T1059.007",
+      "T1218",
+      "T1218.001",
+      "T1218.010",
+      "T1218.011",
+      "T1566",
+      "T1566.001"
+    ]
+  },
+  {
+    "title": "HackTool - ADCSPwn Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1557.001"
+    ]
+  },
+  {
+    "title": "HackTool - Bloodhound/Sharphound Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1087.001",
+      "T1087.002",
+      "T1482",
+      "T1069.001",
+      "T1069.002",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "HackTool - F-Secure C3 Load by Rundll32",
+    "level": "critical",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "HackTool - Certify Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1649"
+    ]
+  },
+  {
+    "title": "HackTool - Certipy Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1649"
+    ]
+  },
+  {
+    "title": "Operator Bloopers Cobalt Strike Commands",
+    "level": "high",
+    "technique_ids": [
+      "T1059.003"
+    ]
+  },
+  {
+    "title": "Operator Bloopers Cobalt Strike Modules",
+    "level": "high",
+    "technique_ids": [
+      "T1059.003"
+    ]
+  },
+  {
+    "title": "CobaltStrike Load by Rundll32",
+    "level": "high",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Potential CobaltStrike Process Patterns",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "HackTool - CoercedPotato Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1055"
+    ]
+  },
+  {
+    "title": "HackTool - Covenant PowerShell Launcher",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001",
+      "T1564.003"
+    ]
+  },
+  {
+    "title": "HackTool - CrackMapExec Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1047",
+      "T1053",
+      "T1059.003",
+      "T1059.001",
+      "T1110",
+      "T1201"
+    ]
+  },
+  {
+    "title": "HackTool - CrackMapExec Execution Patterns",
+    "level": "high",
+    "technique_ids": [
+      "T1047",
+      "T1053",
+      "T1059.003",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "HackTool - CrackMapExec Process Patterns",
+    "level": "high",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "HackTool - CrackMapExec PowerShell Obfuscation",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001",
+      "T1027.005"
+    ]
+  },
+  {
+    "title": "HackTool - CreateMiniDump Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "HackTool - DInjector PowerShell Cradle Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1055"
+    ]
+  },
+  {
+    "title": "HackTool - Doppelanger LSASS Dumper Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "HackTool - Dumpert Process Dumper Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "HackTool - EDRSilencer Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Hacktool - EDR-Freeze Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "HackTool - Empire PowerShell Launch Parameters",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "HackTool - Empire PowerShell UAC Bypass",
+    "level": "critical",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "HackTool - WinRM Access Via Evil-WinRM",
+    "level": "medium",
+    "technique_ids": [
+      "T1021.006"
+    ]
+  },
+  {
+    "title": "Hacktool Execution - Imphash",
+    "level": "critical",
+    "technique_ids": [
+      "T1588.002",
+      "T1003"
+    ]
+  },
+  {
+    "title": "Hacktool Execution - PE Metadata",
+    "level": "high",
+    "technique_ids": [
+      "T1588.002",
+      "T1003"
+    ]
+  },
+  {
+    "title": "HackTool - GMER Rootkit Detector and Remover Execution",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "HackTool - HandleKatz LSASS Dumper Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "HackTool - Hashcat Password Cracker Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1110.002"
+    ]
+  },
+  {
+    "title": "HackTool - HollowReaper Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1055.012"
+    ]
+  },
+  {
+    "title": "HackTool - Htran/NATBypass Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1090"
+    ]
+  },
+  {
+    "title": "HackTool - Hydra Password Bruteforce Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1110",
+      "T1110.001"
+    ]
+  },
+  {
+    "title": "HackTool - Potential Impacket Lateral Movement Activity",
+    "level": "high",
+    "technique_ids": [
+      "T1047",
+      "T1021.003"
+    ]
+  },
+  {
+    "title": "HackTool - Impacket Tools Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1557.001"
+    ]
+  },
+  {
+    "title": "HackTool - Impersonate Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1134.001",
+      "T1134.003"
+    ]
+  },
+  {
+    "title": "HackTool - Inveigh Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Invoke-Obfuscation CLIP+ Launcher",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Invoke-Obfuscation Obfuscated IEX Invocation",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Invoke-Obfuscation STDIN+ Launcher",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Invoke-Obfuscation VAR+ Launcher",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Invoke-Obfuscation COMPRESS OBFUSCATION",
+    "level": "medium",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Invoke-Obfuscation Via Stdin",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Invoke-Obfuscation Via Use Clip",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Invoke-Obfuscation Via Use MSHTA",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Invoke-Obfuscation VAR++ LAUNCHER OBFUSCATION",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "HackTool - Jlaive In-Memory Assembly Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.003"
+    ]
+  },
+  {
+    "title": "HackTool - Koadic Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1059.003",
+      "T1059.005",
+      "T1059.007"
+    ]
+  },
+  {
+    "title": "HackTool - KrbRelay Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1558.003"
+    ]
+  },
+  {
+    "title": "HackTool - KrbRelayUp Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1558.003",
+      "T1550.003"
+    ]
+  },
+  {
+    "title": "HackTool - RemoteKrbRelay Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1558.003"
+    ]
+  },
+  {
+    "title": "HackTool - LaZagne Execution",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "HackTool - LocalPotato Execution",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Potential Meterpreter/CobaltStrike Activity",
+    "level": "high",
+    "technique_ids": [
+      "T1134.001",
+      "T1134.002"
+    ]
+  },
+  {
+    "title": "HackTool - Mimikatz Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1003.001",
+      "T1003.002",
+      "T1003.004",
+      "T1003.005",
+      "T1003.006"
+    ]
+  },
+  {
+    "title": "HackTool - NetExec Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1018",
+      "T1021"
+    ]
+  },
+  {
+    "title": "HackTool - PCHunter Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1082",
+      "T1057",
+      "T1012",
+      "T1083",
+      "T1007"
+    ]
+  },
+  {
+    "title": "HackTool - Default PowerSploit/Empire Scheduled Task Creation",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "HackTool - PowerTool Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "HackTool - PurpleSharp Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1587"
+    ]
+  },
+  {
+    "title": "HackTool - Pypykatz Credentials Dumping Activity",
+    "level": "high",
+    "technique_ids": [
+      "T1003.002"
+    ]
+  },
+  {
+    "title": "HackTool - Quarks PwDump Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1003.002"
+    ]
+  },
+  {
+    "title": "HackTool - RedMimicry Winnti Playbook Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1106",
+      "T1059.003",
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Potential SMB Relay Attack Tool Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1557.001"
+    ]
+  },
+  {
+    "title": "HackTool - Rubeus Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1003",
+      "T1558.003",
+      "T1550.003"
+    ]
+  },
+  {
+    "title": "HackTool - SafetyKatz Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "HackTool - SecurityXploded Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1555"
+    ]
+  },
+  {
+    "title": "HackTool - PPID Spoofing SelectMyParent Tool Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1134.004"
+    ]
+  },
+  {
+    "title": "HackTool - SharPersist Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1053"
+    ]
+  },
+  {
+    "title": "HackTool - SharpEvtMute Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1685.001"
+    ]
+  },
+  {
+    "title": "HackTool - SharpLdapWhoami Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1033"
+    ]
+  },
+  {
+    "title": "HackTool - SharpMove Tool Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1021.002"
+    ]
+  },
+  {
+    "title": "HKTL - SharpSuccessor Privilege Escalation Tool Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1068"
+    ]
+  },
+  {
+    "title": "HackTool - SharpUp PrivEsc Tool Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1615",
+      "T1569.002",
+      "T1574.005"
+    ]
+  },
+  {
+    "title": "HackTool - SharpView Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1049",
+      "T1069.002",
+      "T1482",
+      "T1135",
+      "T1033"
+    ]
+  },
+  {
+    "title": "HackTool - SharpWSUS/WSUSpendu Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1210"
+    ]
+  },
+  {
+    "title": "HackTool - SharpChisel Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1090.001"
+    ]
+  },
+  {
+    "title": "HackTool - SharpDPAPI Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1134.001",
+      "T1134.003"
+    ]
+  },
+  {
+    "title": "HackTool - SharpImpersonation Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1134.001",
+      "T1134.003"
+    ]
+  },
+  {
+    "title": "HackTool - SharpLDAPmonitor Execution",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "HackTool - SILENTTRINITY Stager Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1071"
+    ]
+  },
+  {
+    "title": "HackTool - Sliver C2 Implant Activity Pattern",
+    "level": "critical",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "HackTool - SOAPHound Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1087"
+    ]
+  },
+  {
+    "title": "HackTool - Stracciatella Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1059",
+      "T1685"
+    ]
+  },
+  {
+    "title": "HackTool - SysmonEOP Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1068"
+    ]
+  },
+  {
+    "title": "HackTool - TruffleSnout Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1482"
+    ]
+  },
+  {
+    "title": "HackTool - UACMe Akagi Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "HackTool - Windows Credential Editor (WCE) Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "HackTool - winPEAS Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1082",
+      "T1087",
+      "T1046"
+    ]
+  },
+  {
+    "title": "HackTool - WinPwn Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1046",
+      "T1082",
+      "T1106",
+      "T1518",
+      "T1548.002",
+      "T1552.001",
+      "T1555",
+      "T1555.003"
+    ]
+  },
+  {
+    "title": "HackTool - Wmiexec Default Powershell Command",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "HackTool - WSASS Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "HackTool - XORDump Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1036",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Suspicious ZipExec Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Suspicious Execution of Hostname",
+    "level": "low",
+    "technique_ids": [
+      "T1082"
+    ]
+  },
+  {
+    "title": "Hypervisor-protected Code Integrity (HVCI) Related Registry Tampering Via CommandLine",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Suspicious HWP Sub Processes",
+    "level": "high",
+    "technique_ids": [
+      "T1566.001",
+      "T1203",
+      "T1059.003"
+    ]
+  },
+  {
+    "title": "Potential Fake Instance Of Hxtsr.EXE Executed",
+    "level": "medium",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Use Icacls to Hide File to Everyone",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.001"
+    ]
+  },
+  {
+    "title": "File Download And Execution Via IEExec.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Self Extracting Package Creation Via Iexpress.EXE From Potentially Suspicious Location",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Disable Windows IIS HTTP Logging",
+    "level": "high",
+    "technique_ids": [
+      "T1685.001"
+    ]
+  },
+  {
+    "title": "Microsoft IIS Service Account Password Dumped",
+    "level": "high",
+    "technique_ids": [
+      "T1003"
+    ]
+  },
+  {
+    "title": "IIS Native-Code Module Command Line Installation",
+    "level": "medium",
+    "technique_ids": [
+      "T1505.003"
+    ]
+  },
+  {
+    "title": "Suspicious IIS URL GlobalRules Rewrite Via AppCmd",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Microsoft IIS Connection Strings Decryption",
+    "level": "high",
+    "technique_ids": [
+      "T1003"
+    ]
+  },
+  {
+    "title": "IIS WebServer Log Deletion via CommandLine Utilities",
+    "level": "medium",
+    "technique_ids": [
+      "T1070"
+    ]
+  },
+  {
+    "title": "Suspicious IIS Module Registration",
+    "level": "high",
+    "technique_ids": [
+      "T1505.004"
+    ]
+  },
+  {
+    "title": "C# IL Code Compilation Via Ilasm.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "ImagingDevices Unusual Parent/Child Processes",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Arbitrary File Download Via IMEWDBLD.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "InfDefaultInstall.exe .inf Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "File Download Via InstallUtil.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious Execution of InstallUtil Without Log",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Shells Spawn by Java Utility Keytool",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Child Process Of Manage Engine ServiceDesk",
+    "level": "high",
+    "technique_ids": [
+      "T1102"
+    ]
+  },
+  {
+    "title": "Java Running with Remote Debugging",
+    "level": "medium",
+    "technique_ids": [
+      "T1203"
+    ]
+  },
+  {
+    "title": "Suspicious Processes Spawned by Java.EXE",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Shell Process Spawned by Java.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious SysAidServer Child",
+    "level": "medium",
+    "technique_ids": [
+      "T1210"
+    ]
+  },
+  {
+    "title": "JScript Compiler Execution",
+    "level": "low",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Kavremover Dropped Binary LOLBIN Usage",
+    "level": "high",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Windows Kernel Debugger Execution",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Attempts of Kerberos Coercion Via DNS SPN Spoofing",
+    "level": "high",
+    "technique_ids": [
+      "T1557.001",
+      "T1187"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Child Process of KeyScrambler.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1203",
+      "T1574.001"
+    ]
+  },
+  {
+    "title": "Computer Password Change Via Ksetup.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Logged-On User Password Change Via Ksetup.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Active Directory Structure Export Via Ldifde.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Import LDAP Data Interchange Format File Via Ldifde.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Uncommon Link.EXE Parent Process",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Rebuild Performance Counter Values Via Lodctr.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Windows Trace ETW Session Tamper Via Logman.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1685",
+      "T1685.005"
+    ]
+  },
+  {
+    "title": "LOLBAS Data Exfiltration by DataSvcUtil.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1567"
+    ]
+  },
+  {
+    "title": "Devtoolslauncher.exe Executes Specified Binary",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious Diantz Alternate Data Stream Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.004"
+    ]
+  },
+  {
+    "title": "Suspicious Diantz Download and Compress Into a CAB File",
+    "level": "medium",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Suspicious Extrac32 Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Suspicious Extrac32 Alternate Data Stream Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.004"
+    ]
+  },
+  {
+    "title": "Potential Reconnaissance Activity Via GatherNetworkInfo.VBS",
+    "level": "medium",
+    "technique_ids": [
+      "T1615",
+      "T1059.005"
+    ]
+  },
+  {
+    "title": "Gpscript Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Ie4uinit Lolbin Use From Invalid Path",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Launch-VsDevShell.PS1 Proxy Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1216.001"
+    ]
+  },
+  {
+    "title": "Potential Manage-bde.wsf Abuse To Proxy Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1216"
+    ]
+  },
+  {
+    "title": "Mavinject Inject DLL Into Running Process",
+    "level": "high",
+    "technique_ids": [
+      "T1055.001",
+      "T1218.013"
+    ]
+  },
+  {
+    "title": "MpiExec Lolbin",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Execute Files with Msdeploy.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Use of OpenConsole",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "OpenWith.exe Executes Specified Binary",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Use of Pcalua For Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Indirect Command Execution By Program Compatibility Wizard",
+    "level": "low",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Execute Pcwrun.EXE To Leverage Follina",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Code Execution via Pcwutl.dll",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Execute Code with Pester.bat as Parent",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001",
+      "T1216"
+    ]
+  },
+  {
+    "title": "Execute Code with Pester.bat",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001",
+      "T1216"
+    ]
+  },
+  {
+    "title": "PrintBrm ZIP Creation of Extraction",
+    "level": "high",
+    "technique_ids": [
+      "T1105",
+      "T1564.004"
+    ]
+  },
+  {
+    "title": "Pubprn.vbs Proxy Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1216.001"
+    ]
+  },
+  {
+    "title": "DLL Execution via Rasautou.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "REGISTER_APP.VBS Proxy Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Use of Remote.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Replace.exe Usage",
+    "level": "medium",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Lolbin Runexehelper Use As Proxy",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious Runscripthelper.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1059",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Use of Scriptrunner.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Using SettingSyncHost.exe as LOLBin",
+    "level": "high",
+    "technique_ids": [
+      "T1574.008"
+    ]
+  },
+  {
+    "title": "Use Of The SFTP.EXE Binary As A LOLBIN",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious Driver Install by pnputil.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1547"
+    ]
+  },
+  {
+    "title": "Suspicious GrpConv Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1547"
+    ]
+  },
+  {
+    "title": "Dumping Process via Sqldumper.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "SyncAppvPublishingServer Execute Arbitrary PowerShell Code",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "SyncAppvPublishingServer VBS Execute Arbitrary PowerShell Code",
+    "level": "medium",
+    "technique_ids": [
+      "T1218",
+      "T1216"
+    ]
+  },
+  {
+    "title": "Potential DLL Injection Or Execution Using Tracker.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1055.001"
+    ]
+  },
+  {
+    "title": "Use of TTDInject.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Time Travel Debugging Utility Usage",
+    "level": "high",
+    "technique_ids": [
+      "T1218",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Lolbin Unregmp2.exe Use As Proxy",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "UtilityFunctions.ps1 Proxy Dll",
+    "level": "medium",
+    "technique_ids": [
+      "T1216"
+    ]
+  },
+  {
+    "title": "Use of VisualUiaVerifyNative.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Visual Basic Command Line Compiler Usage",
+    "level": "high",
+    "technique_ids": [
+      "T1027.004"
+    ]
+  },
+  {
+    "title": "Use of VSIISExeLauncher.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Use of Wfc.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Potential Register_App.Vbs LOLScript Abuse",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential Credential Dumping Via LSASS Process Clone",
+    "level": "critical",
+    "technique_ids": [
+      "T1003",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "LSA PPL Protection Setting Modification via CommandLine",
+    "level": "medium",
+    "technique_ids": [
+      "T1689"
+    ]
+  },
+  {
+    "title": "Potential Mftrace.EXE Abuse",
+    "level": "medium",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Windows Default Domain GPO Modification via GPME",
+    "level": "medium",
+    "technique_ids": [
+      "T1484.001"
+    ]
+  },
+  {
+    "title": "MMC20 Lateral Movement",
+    "level": "high",
+    "technique_ids": [
+      "T1021.003"
+    ]
+  },
+  {
+    "title": "MMC Executing Files with Reversed Extensions Using RTLO Abuse",
+    "level": "high",
+    "technique_ids": [
+      "T1204.002",
+      "T1218.014",
+      "T1036.002"
+    ]
+  },
+  {
+    "title": "MMC Spawning Windows Shell",
+    "level": "high",
+    "technique_ids": [
+      "T1021.003"
+    ]
+  },
+  {
+    "title": "CodePage Modification Via MODE.COM To Russian Language",
+    "level": "medium",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Potential Suspicious Mofcomp Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential Mpclient.DLL Sideloading Via Defender Binaries",
+    "level": "high",
+    "technique_ids": [
+      "T1574.001"
+    ]
+  },
+  {
+    "title": "File Download Via Windows Defender MpCmpRun.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Windows Defender Definition Files Removed",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Suspicious Msbuild Execution By Uncommon Parent Process",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "MSDT Execution Via Answer File",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential Arbitrary Command Execution Using Msdt.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Suspicious Cabinet File Execution Via Msdt.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Suspicious MSDT Parent Process",
+    "level": "high",
+    "technique_ids": [
+      "T1036",
+      "T1218"
+    ]
+  },
+  {
+    "title": "Arbitrary File Download Via MSEDGE_PROXY.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Remotely Hosted HTA File Executed Via Mshta.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218.005"
+    ]
+  },
+  {
+    "title": "Wscript Shell Run In CommandLine",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Suspicious JavaScript Execution Via Mshta.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218.005"
+    ]
+  },
+  {
+    "title": "Potential LethalHTA Technique Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1218.005"
+    ]
+  },
+  {
+    "title": "Suspicious MSHTA Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1218.005"
+    ]
+  },
+  {
+    "title": "MSHTA Execution with Suspicious File Extensions",
+    "level": "high",
+    "technique_ids": [
+      "T1140",
+      "T1218.005",
+      "T1059.007"
+    ]
+  },
+  {
+    "title": "Suspicious Mshta.EXE Execution Patterns",
+    "level": "high",
+    "technique_ids": [
+      "T1106"
+    ]
+  },
+  {
+    "title": "DllUnregisterServer Function Call Via Msiexec.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.007"
+    ]
+  },
+  {
+    "title": "Suspicious MsiExec Embedding Parent",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.007"
+    ]
+  },
+  {
+    "title": "Suspicious Msiexec Execute Arbitrary DLL",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.007"
+    ]
+  },
+  {
+    "title": "Msiexec Quiet Installation",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.007"
+    ]
+  },
+  {
+    "title": "Suspicious Msiexec Quiet Install From Remote Location",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.007"
+    ]
+  },
+  {
+    "title": "Potential MsiExec Masquerading",
+    "level": "high",
+    "technique_ids": [
+      "T1036.005"
+    ]
+  },
+  {
+    "title": "MsiExec Web Install",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.007",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Windows MSIX Package Support Framework AI_STUBS Execution",
+    "level": "low",
+    "technique_ids": [
+      "T1218",
+      "T1553.005",
+      "T1204.002"
+    ]
+  },
+  {
+    "title": "Arbitrary File Download Via MSOHTMED.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Arbitrary File Download Via MSPUB.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential Process Injection Via Msra.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1055"
+    ]
+  },
+  {
+    "title": "Detection of PowerShell Execution via Sqlps.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001",
+      "T1127"
+    ]
+  },
+  {
+    "title": "SQL Client Tools PowerShell Session Detection",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001",
+      "T1127"
+    ]
+  },
+  {
+    "title": "Suspicious Child Process Of SQL Server",
+    "level": "high",
+    "technique_ids": [
+      "T1505.003",
+      "T1190"
+    ]
+  },
+  {
+    "title": "Suspicious Child Process Of Veeam Dabatase",
+    "level": "critical",
+    "technique_ids": []
+  },
+  {
+    "title": "Potential MSTSC Shadowing Activity",
+    "level": "high",
+    "technique_ids": [
+      "T1563.002"
+    ]
+  },
+  {
+    "title": "New Remote Desktop Connection Initiated Via Mstsc.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1021.001"
+    ]
+  },
+  {
+    "title": "Mstsc.EXE Execution With Local RDP File",
+    "level": "low",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Suspicious Mstsc.EXE Execution With Local RDP File",
+    "level": "high",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Mstsc.EXE Execution From Uncommon Parent",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Msxsl.EXE Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1220"
+    ]
+  },
+  {
+    "title": "Remote XSL Execution Via Msxsl.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1220"
+    ]
+  },
+  {
+    "title": "New Firewall Rule Added Via Netsh.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1686.003"
+    ]
+  },
+  {
+    "title": "Suspicious Program Location Whitelisted In Firewall Via Netsh.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1686.003"
+    ]
+  },
+  {
+    "title": "RDP Connection Allowed Via Netsh.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1686.003"
+    ]
+  },
+  {
+    "title": "Firewall Rule Deleted Via Netsh.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1686.003"
+    ]
+  },
+  {
+    "title": "Firewall Disabled via Netsh.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1686.003"
+    ]
+  },
+  {
+    "title": "Netsh Allow Group Policy on Microsoft Defender Firewall",
+    "level": "medium",
+    "technique_ids": [
+      "T1686.003"
+    ]
+  },
+  {
+    "title": "Firewall Configuration Discovery Via Netsh.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1016"
+    ]
+  },
+  {
+    "title": "Firewall Rule Update Via Netsh.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Potential Persistence Via Netsh Helper DLL",
+    "level": "medium",
+    "technique_ids": [
+      "T1546.007"
+    ]
+  },
+  {
+    "title": "New Network Trace Capture Started Via Netsh.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1040"
+    ]
+  },
+  {
+    "title": "New Port Forwarding Rule Added Via Netsh.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1090"
+    ]
+  },
+  {
+    "title": "RDP Port Forwarding Rule Added Via Netsh.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1090"
+    ]
+  },
+  {
+    "title": "Harvesting Of Wifi Credentials Via Netsh.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1040"
+    ]
+  },
+  {
+    "title": "Suspicious Group And Account Reconnaissance Activity Using Net.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1087.001",
+      "T1087.002"
+    ]
+  },
+  {
+    "title": "Unmount Share Via Net.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1070.005"
+    ]
+  },
+  {
+    "title": "Start Windows Service Via Net.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1569.002"
+    ]
+  },
+  {
+    "title": "Stop Windows Service Via Net.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1489"
+    ]
+  },
+  {
+    "title": "New User Created Via Net.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1136.001"
+    ]
+  },
+  {
+    "title": "New User Created Via Net.EXE With Never Expire Option",
+    "level": "high",
+    "technique_ids": [
+      "T1136.001"
+    ]
+  },
+  {
+    "title": "Suspicious Manipulation Of Default Accounts Via Net.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1560.001"
+    ]
+  },
+  {
+    "title": "Windows Admin Share Mount Via Net.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1021.002"
+    ]
+  },
+  {
+    "title": "Windows Internet Hosted WebDav Share Mount Via Net.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1021.002"
+    ]
+  },
+  {
+    "title": "Windows Share Mount Via Net.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1021.002"
+    ]
+  },
+  {
+    "title": "System Network Connections Discovery Via Net.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1049"
+    ]
+  },
+  {
+    "title": "Password Provided In Command Line Of Net.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1021.002",
+      "T1078"
+    ]
+  },
+  {
+    "title": "Share And Session Enumeration Using Net.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1018"
+    ]
+  },
+  {
+    "title": "Nltest.EXE Execution",
+    "level": "low",
+    "technique_ids": [
+      "T1016",
+      "T1018",
+      "T1482"
+    ]
+  },
+  {
+    "title": "Potential Recon Activity Via Nltest.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1016",
+      "T1482"
+    ]
+  },
+  {
+    "title": "Potential Arbitrary Code Execution Via Node.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1127"
+    ]
+  },
+  {
+    "title": "Node Process Executions",
+    "level": "medium",
+    "technique_ids": [
+      "T1127",
+      "T1059.007"
+    ]
+  },
+  {
+    "title": "New Agent Skills Installation Attempt Via Node.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.007"
+    ]
+  },
+  {
+    "title": "Notepad Password Files Discovery",
+    "level": "low",
+    "technique_ids": [
+      "T1083"
+    ]
+  },
+  {
+    "title": "Network Reconnaissance Activity",
+    "level": "high",
+    "technique_ids": [
+      "T1087",
+      "T1082"
+    ]
+  },
+  {
+    "title": "Nslookup PowerShell Download Cradle - ProcessCreation",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Usage Of Active Directory Diagnostic Tool (ntdsutil.exe)",
+    "level": "medium",
+    "technique_ids": [
+      "T1003.003"
+    ]
+  },
+  {
+    "title": "Invocation of Active Directory Diagnostic Tool (ntdsutil.exe)",
+    "level": "medium",
+    "technique_ids": [
+      "T1003.003"
+    ]
+  },
+  {
+    "title": "Driver/DLL Installation Via Odbcconf.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.008"
+    ]
+  },
+  {
+    "title": "Suspicious Driver/DLL Installation Via Odbcconf.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218.008"
+    ]
+  },
+  {
+    "title": "Odbcconf.EXE Suspicious DLL Location",
+    "level": "high",
+    "technique_ids": [
+      "T1218.008"
+    ]
+  },
+  {
+    "title": "New DLL Registered Via Odbcconf.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.008"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious DLL Registered Via Odbcconf.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218.008"
+    ]
+  },
+  {
+    "title": "Response File Execution Via Odbcconf.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.008"
+    ]
+  },
+  {
+    "title": "Suspicious Response File Execution Via Odbcconf.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218.008"
+    ]
+  },
+  {
+    "title": "Uncommon Child Process Spawned By Odbcconf.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.008"
+    ]
+  },
+  {
+    "title": "Potential Arbitrary File Download Using Office Application",
+    "level": "high",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Potential Excel.EXE DCOM Lateral Movement Via ActivateMicrosoftApp",
+    "level": "high",
+    "technique_ids": [
+      "T1021.003"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Office Document Executed From Trusted Location",
+    "level": "high",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "OneNote.EXE Execution of Malicious Embedded Scripts",
+    "level": "high",
+    "technique_ids": [
+      "T1218.001"
+    ]
+  },
+  {
+    "title": "Suspicious Microsoft OneNote Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1566",
+      "T1566.001"
+    ]
+  },
+  {
+    "title": "Outlook EnableUnsafeClientMailRules Setting Enabled",
+    "level": "high",
+    "technique_ids": [
+      "T1059",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Suspicious Execution From Outlook Temporary Folder",
+    "level": "high",
+    "technique_ids": [
+      "T1566.001"
+    ]
+  },
+  {
+    "title": "Suspicious Outlook Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1204.002"
+    ]
+  },
+  {
+    "title": "Suspicious Remote Child Process From Outlook",
+    "level": "high",
+    "technique_ids": [
+      "T1059",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Suspicious Binary In User Directory Spawned From Office Application",
+    "level": "high",
+    "technique_ids": [
+      "T1204.002"
+    ]
+  },
+  {
+    "title": "Suspicious Microsoft Office Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1047",
+      "T1204.002",
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "Potential Arbitrary DLL Load Using Winword",
+    "level": "medium",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Potential Mpclient.DLL Sideloading Via OfflineScannerShell.EXE Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "PDQ Deploy Remote Adminstartion Tool Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1072"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Execution Of PDQDeployRunner",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Perl Inline Command Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Php Inline Command Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Ping Hex IP",
+    "level": "high",
+    "technique_ids": [
+      "T1140",
+      "T1027"
+    ]
+  },
+  {
+    "title": "PktMon.EXE Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1040"
+    ]
+  },
+  {
+    "title": "Suspicious Plink Port Forwarding",
+    "level": "high",
+    "technique_ids": [
+      "T1572",
+      "T1021.001"
+    ]
+  },
+  {
+    "title": "Potential RDP Tunneling Via Plink",
+    "level": "high",
+    "technique_ids": [
+      "T1572"
+    ]
+  },
+  {
+    "title": "Suspicious Powercfg Execution To Change Lock Screen Timeout",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "AADInternals PowerShell Cmdlets Execution - ProccessCreation",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Potential Active Directory Enumeration Using AD Module - ProcCreation",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Add Windows Capability Via PowerShell Cmdlet",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Potential AMSI Bypass Via .NET Reflection",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Potential AMSI Bypass Using NULL Bits",
+    "level": "medium",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Audio Capture via PowerShell",
+    "level": "medium",
+    "technique_ids": [
+      "T1123"
+    ]
+  },
+  {
+    "title": "Suspicious Encoded PowerShell Command Line",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Suspicious PowerShell Encoded Command Patterns",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Suspicious Obfuscated PowerShell Code",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "PowerShell Base64 Encoded FromBase64String Cmdlet",
+    "level": "high",
+    "technique_ids": [
+      "T1140",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Malicious Base64 Encoded PowerShell Keywords in Command Lines",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "PowerShell Base64 Encoded IEX Cmdlet",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "PowerShell Base64 Encoded Invoke Keyword",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001",
+      "T1027"
+    ]
+  },
+  {
+    "title": "Powershell Base64 Encoded MpPreference Cmdlet",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "PowerShell Base64 Encoded Reflective Assembly Load",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001",
+      "T1027",
+      "T1620"
+    ]
+  },
+  {
+    "title": "Suspicious Encoded And Obfuscated Reflection Assembly Load Function Call",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001",
+      "T1027"
+    ]
+  },
+  {
+    "title": "PowerShell Base64 Encoded WMI Classes",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001",
+      "T1027"
+    ]
+  },
+  {
+    "title": "Potential Process Execution Proxy Via CL_Invocation.ps1",
+    "level": "medium",
+    "technique_ids": [
+      "T1216"
+    ]
+  },
+  {
+    "title": "Assembly Loading Via CL_LoadAssembly.ps1",
+    "level": "medium",
+    "technique_ids": [
+      "T1216"
+    ]
+  },
+  {
+    "title": "Potential Script Proxy Execution Via CL_Mutexverifiers.ps1",
+    "level": "medium",
+    "technique_ids": [
+      "T1216"
+    ]
+  },
+  {
+    "title": "ConvertTo-SecureString Cmdlet Usage Via CommandLine",
+    "level": "medium",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Potential PowerShell Obfuscation Via Reversed Commands",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Potential PowerShell Command Line Obfuscation",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Obfuscated PowerShell MSI Install via WindowsInstaller COM",
+    "level": "high",
+    "technique_ids": [
+      "T1027.010",
+      "T1218.007",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "PowerShell MSI Install via WindowsInstaller COM From Remote Location",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001",
+      "T1218",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Computer Discovery And Export Via Get-ADComputer Cmdlet",
+    "level": "medium",
+    "technique_ids": [
+      "T1033"
+    ]
+  },
+  {
+    "title": "Potential PowerShell Console History Access Attempt via History File",
+    "level": "medium",
+    "technique_ids": [
+      "T1552.001"
+    ]
+  },
+  {
+    "title": "New Service Creation Using PowerShell",
+    "level": "low",
+    "technique_ids": [
+      "T1543.003"
+    ]
+  },
+  {
+    "title": "Gzip Archive Decode Via PowerShell",
+    "level": "medium",
+    "technique_ids": [
+      "T1132.001"
+    ]
+  },
+  {
+    "title": "PowerShell Execution With Potential Decryption Capabilities",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Powershell Defender Disable Scan Feature",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Powershell Defender Exclusion",
+    "level": "medium",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Disable Windows Defender AV Security Monitoring",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Windows Firewall Disabled via PowerShell",
+    "level": "medium",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Disabled IE Security Features",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Potential PowerShell Downgrade Attack",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Potential COM Objects Download Cradles Usage - Process Creation",
+    "level": "medium",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Obfuscated PowerShell OneLiner Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001",
+      "T1685"
+    ]
+  },
+  {
+    "title": "Potential DLL File Download Via PowerShell Invoke-WebRequest",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001",
+      "T1105"
+    ]
+  },
+  {
+    "title": "PowerShell Download and Execution Cradles",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "PowerShell Download Pattern",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious File Download From File Sharing Domain Via PowerShell.EXE",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "DSInternals Suspicious PowerShell Cmdlets",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Email Exifiltration Via Powershell",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Potential Suspicious Windows Feature Enabled - ProcCreation",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Execution of Powershell with Base64",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Potential Encoded PowerShell Patterns In CommandLine",
+    "level": "low",
+    "technique_ids": [
+      "T1027",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Powershell Inline Execution From A File",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Certificate Exported Via PowerShell",
+    "level": "medium",
+    "technique_ids": [
+      "T1552.004",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Base64 Encoded PowerShell Command Detected",
+    "level": "high",
+    "technique_ids": [
+      "T1027",
+      "T1140",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Suspicious FromBase64String Usage On Gzip Archive - Process Creation",
+    "level": "medium",
+    "technique_ids": [
+      "T1132.001"
+    ]
+  },
+  {
+    "title": "PowerShell Get-Process LSASS",
+    "level": "high",
+    "technique_ids": [
+      "T1552.004"
+    ]
+  },
+  {
+    "title": "PowerShell Get-Clipboard Cmdlet Via CLI",
+    "level": "medium",
+    "technique_ids": [
+      "T1115"
+    ]
+  },
+  {
+    "title": "Suspicious Reconnaissance Activity Using Get-LocalGroupMember Cmdlet",
+    "level": "medium",
+    "technique_ids": [
+      "T1087.001"
+    ]
+  },
+  {
+    "title": "Abuse of Service Permissions to Hide Services Via Set-Service",
+    "level": "high",
+    "technique_ids": [
+      "T1574.011"
+    ]
+  },
+  {
+    "title": "Suspicious PowerShell IEX Execution Patterns",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Root Certificate Installed From Susp Locations",
+    "level": "high",
+    "technique_ids": [
+      "T1553.004"
+    ]
+  },
+  {
+    "title": "Import PowerShell Modules From Suspicious Directories - ProcCreation",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Unsigned AppX Installation Attempt Using Add-AppxPackage",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious PowerShell Invocations - Specific - ProcessCreation",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Invoke-WebRequest Execution With DirectIP",
+    "level": "medium",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Suspicious Invoke-WebRequest Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "Suspicious Kerberos Ticket Request via CLI",
+    "level": "high",
+    "technique_ids": [
+      "T1558.003"
+    ]
+  },
+  {
+    "title": "Suspicious PowerShell Mailbox Export to Share",
+    "level": "critical",
+    "technique_ids": []
+  },
+  {
+    "title": "Malicious PowerShell Commandlets - ProcessCreation",
+    "level": "high",
+    "technique_ids": [
+      "T1482",
+      "T1087",
+      "T1087.001",
+      "T1087.002",
+      "T1069.001",
+      "T1069.002",
+      "T1069",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "MSExchange Transport Agent Installation",
+    "level": "medium",
+    "technique_ids": [
+      "T1505.002"
+    ]
+  },
+  {
+    "title": "Non Interactive PowerShell Process Spawned",
+    "level": "low",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Potential PowerShell Obfuscation Via WCHAR/CHAR",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001",
+      "T1027"
+    ]
+  },
+  {
+    "title": "Execution of Powershell Script in Public Folder",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "RemoteFXvGPUDisablement Abuse Via AtomicTestHarnesses",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Tamper Windows Defender Remove-MpPreference",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Potential Powershell ReverseShell Connection",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Run PowerShell Script from ADS",
+    "level": "high",
+    "technique_ids": [
+      "T1564.004"
+    ]
+  },
+  {
+    "title": "Run PowerShell Script from Redirected Input Stream",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "PowerShell SAM Copy",
+    "level": "high",
+    "technique_ids": [
+      "T1003.002"
+    ]
+  },
+  {
+    "title": "Suspicious PowerShell Invocation From Script Engines",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Powershell Script Execution From Temp Folder",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Suspicious Service DACL Modification Via Set-Service Cmdlet",
+    "level": "high",
+    "technique_ids": [
+      "T1543.003"
+    ]
+  },
+  {
+    "title": "PowerShell Script Change Permission Via Set-Acl",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "PowerShell Set-Acl On Windows Folder",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Change PowerShell Policies to an Insecure Level",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Service StartupType Change Via PowerShell Set-Service",
+    "level": "medium",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Deletion of Volume Shadow Copies via WMI with PowerShell",
+    "level": "high",
+    "technique_ids": [
+      "T1490"
+    ]
+  },
+  {
+    "title": "Exchange PowerShell Snap-Ins Usage",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001",
+      "T1114"
+    ]
+  },
+  {
+    "title": "Stop Windows Service Via PowerShell Stop-Service",
+    "level": "low",
+    "technique_ids": [
+      "T1489"
+    ]
+  },
+  {
+    "title": "Suspicious PowerShell Download and Execute Pattern",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Suspicious PowerShell Parameter Substring",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Suspicious PowerShell Parent Process",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "PowerShell Script Run in AppData",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Powershell Token Obfuscation - Process Creation",
+    "level": "high",
+    "technique_ids": [
+      "T1027.009"
+    ]
+  },
+  {
+    "title": "Suspicious Uninstall of Windows Defender Feature via PowerShell",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "User Discovery And Export Via Get-ADUser Cmdlet",
+    "level": "medium",
+    "technique_ids": [
+      "T1033"
+    ]
+  },
+  {
+    "title": "Net WebClient Casing Anomalies",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Suspicious X509Enrollment - Process Creation",
+    "level": "medium",
+    "technique_ids": [
+      "T1553.004"
+    ]
+  },
+  {
+    "title": "Suspicious XOR Encoded PowerShell Command",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001",
+      "T1140",
+      "T1027"
+    ]
+  },
+  {
+    "title": "Folder Compress To Potentially Suspicious Output Via Compress-Archive Cmdlet",
+    "level": "medium",
+    "technique_ids": [
+      "T1074.001"
+    ]
+  },
+  {
+    "title": "Arbitrary File Download Via PresentationHost.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "XBAP Execution From Uncommon Locations Via PresentationHost.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Visual Studio NodejsTools PressAnyKey Arbitrary Binary Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Sensitive File Dump Via Print.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1003.003",
+      "T1003.002",
+      "T1218"
+    ]
+  },
+  {
+    "title": "Abusing Print Executable",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "File Download Using ProtocolHandler.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential Provlaunch.EXE Binary Proxy Execution Abuse",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious Provlaunch.EXE Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Screen Capture Activity Via Psr.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1113"
+    ]
+  },
+  {
+    "title": "PUA - 3Proxy Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1572"
+    ]
+  },
+  {
+    "title": "PUA - Suspicious ActiveDirectory Enumeration Via AdFind.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1087.002"
+    ]
+  },
+  {
+    "title": "PUA - AdFind.EXE Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1087.002"
+    ]
+  },
+  {
+    "title": "PUA - AdFind Suspicious Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1018",
+      "T1087.002",
+      "T1482",
+      "T1069.002"
+    ]
+  },
+  {
+    "title": "PUA - AdvancedRun Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.003",
+      "T1134.002",
+      "T1059.003"
+    ]
+  },
+  {
+    "title": "PUA - AdvancedRun Suspicious Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1134.002"
+    ]
+  },
+  {
+    "title": "PUA - Advanced IP Scanner Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1046",
+      "T1135"
+    ]
+  },
+  {
+    "title": "PUA - Advanced Port Scanner Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1046",
+      "T1135"
+    ]
+  },
+  {
+    "title": "PUA - Chisel Tunneling Tool Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1090.001"
+    ]
+  },
+  {
+    "title": "PUA - CleanWipe Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "PUA - Crassus Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1590.001"
+    ]
+  },
+  {
+    "title": "PUA - CsExec Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1587.001",
+      "T1569.002"
+    ]
+  },
+  {
+    "title": "PUA - DefenderCheck Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1027.005"
+    ]
+  },
+  {
+    "title": "PUA - DIT Snapshot Viewer",
+    "level": "high",
+    "technique_ids": [
+      "T1003.003"
+    ]
+  },
+  {
+    "title": "PUA - Fast Reverse Proxy (FRP) Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1090"
+    ]
+  },
+  {
+    "title": "PUA- IOX Tunneling Tool Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1090"
+    ]
+  },
+  {
+    "title": "PUA - Kernel Driver Utility (KDU) Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1543.003"
+    ]
+  },
+  {
+    "title": "PUA - Memory Dump Mount Via MemProcFS",
+    "level": "high",
+    "technique_ids": [
+      "T1003",
+      "T1003.001",
+      "T1003.004",
+      "T1003.002"
+    ]
+  },
+  {
+    "title": "PUA - Mouse Lock Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1056.002"
+    ]
+  },
+  {
+    "title": "PUA - Netcat Suspicious Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1095"
+    ]
+  },
+  {
+    "title": "PUA - SoftPerfect Netscan Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1046"
+    ]
+  },
+  {
+    "title": "PUA - Ngrok Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1572"
+    ]
+  },
+  {
+    "title": "PUA - Nimgrab Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1105"
+    ]
+  },
+  {
+    "title": "PUA - NimScan Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1046"
+    ]
+  },
+  {
+    "title": "PUA - NirCmd Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1569.002"
+    ]
+  },
+  {
+    "title": "PUA - NirCmd Execution As LOCAL SYSTEM",
+    "level": "high",
+    "technique_ids": [
+      "T1569.002"
+    ]
+  },
+  {
+    "title": "PUA - Nmap/Zenmap Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1046"
+    ]
+  },
+  {
+    "title": "PUA - NPS Tunneling Tool Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1090"
+    ]
+  },
+  {
+    "title": "PUA - NSudo Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1569.002"
+    ]
+  },
+  {
+    "title": "PUA - PingCastle Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1595"
+    ]
+  },
+  {
+    "title": "PUA - PingCastle Execution From Potentially Suspicious Parent",
+    "level": "high",
+    "technique_ids": [
+      "T1595"
+    ]
+  },
+  {
+    "title": "PUA - Process Hacker Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1622",
+      "T1564",
+      "T1543"
+    ]
+  },
+  {
+    "title": "PUA - Radmin Viewer Utility Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1072"
+    ]
+  },
+  {
+    "title": "PUA - Potential PE Metadata Tamper Using Rcedit",
+    "level": "medium",
+    "technique_ids": [
+      "T1036.003",
+      "T1036",
+      "T1027.005",
+      "T1027"
+    ]
+  },
+  {
+    "title": "PUA - Rclone Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1567.002"
+    ]
+  },
+  {
+    "title": "PUA - Restic Backup Tool Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1048",
+      "T1567.002"
+    ]
+  },
+  {
+    "title": "PUA - RunXCmd Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1569.002"
+    ]
+  },
+  {
+    "title": "PUA - Seatbelt Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1526",
+      "T1087",
+      "T1083"
+    ]
+  },
+  {
+    "title": "PUA - System Informer Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1082",
+      "T1564",
+      "T1543"
+    ]
+  },
+  {
+    "title": "PUA - TruffleHog Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1083",
+      "T1552.001"
+    ]
+  },
+  {
+    "title": "PUA - WebBrowserPassView Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1555.003"
+    ]
+  },
+  {
+    "title": "PUA - Wsudo Suspicious Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "PUA - Adidnsdump Execution",
+    "level": "low",
+    "technique_ids": [
+      "T1018"
+    ]
+  },
+  {
+    "title": "Python One-Liners with Base64 Decoding",
+    "level": "high",
+    "technique_ids": [
+      "T1059.006",
+      "T1027.010"
+    ]
+  },
+  {
+    "title": "Python Inline Command Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Python Spawning Pretty TTY on Windows",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Usage Of Qemu",
+    "level": "medium",
+    "technique_ids": [
+      "T1090",
+      "T1572"
+    ]
+  },
+  {
+    "title": "Query Usage To Exfil Data",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "QuickAssist Execution",
+    "level": "low",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Rar Usage with Password and Compression Level",
+    "level": "high",
+    "technique_ids": [
+      "T1560.001"
+    ]
+  },
+  {
+    "title": "Files Added To An Archive Using Rar.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1560.001"
+    ]
+  },
+  {
+    "title": "Suspicious Greedy Compression Using Rar.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Suspicious RASdial Activity",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "RDP Enable or Disable via Win32_TerminalServiceSetting WMI Class",
+    "level": "medium",
+    "technique_ids": [
+      "T1021.001",
+      "T1047"
+    ]
+  },
+  {
+    "title": "Process Memory Dump via RdrLeakDiag.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Windows Recovery Environment Disabled Via Reagentc",
+    "level": "medium",
+    "technique_ids": [
+      "T1490"
+    ]
+  },
+  {
+    "title": "RegAsm.EXE Execution Without CommandLine Flags or Files",
+    "level": "low",
+    "technique_ids": [
+      "T1218.009"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Execution Of Regasm/Regsvcs With Uncommon Extension",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.009"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Execution Of Regasm/Regsvcs From Uncommon Location",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.009"
+    ]
+  },
+  {
+    "title": "Exports Critical Registry Keys To a File",
+    "level": "high",
+    "technique_ids": [
+      "T1012"
+    ]
+  },
+  {
+    "title": "Exports Registry Key To a File",
+    "level": "low",
+    "technique_ids": [
+      "T1012"
+    ]
+  },
+  {
+    "title": "Imports Registry Key From a File",
+    "level": "medium",
+    "technique_ids": [
+      "T1112"
+    ]
+  },
+  {
+    "title": "Imports Registry Key From an ADS",
+    "level": "high",
+    "technique_ids": [
+      "T1112"
+    ]
+  },
+  {
+    "title": "Regedit as Trusted Installer",
+    "level": "high",
+    "technique_ids": [
+      "T1548"
+    ]
+  },
+  {
+    "title": "Suspicious Registry Modification From ADS Via Regini.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1112"
+    ]
+  },
+  {
+    "title": "Registry Modification Via Regini.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1112"
+    ]
+  },
+  {
+    "title": "DLL Execution Via Register-cimprovider.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1574"
+    ]
+  },
+  {
+    "title": "Enumeration for 3rd Party Creds From CLI",
+    "level": "medium",
+    "technique_ids": [
+      "T1552.002"
+    ]
+  },
+  {
+    "title": "Registry Export of Third-Party Credentials",
+    "level": "high",
+    "technique_ids": [
+      "T1552.002"
+    ]
+  },
+  {
+    "title": "IE ZoneMap Setting Downgraded To MyComputer Zone For HTTP Protocols Via CLI",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Debugger Registration Cmdline",
+    "level": "high",
+    "technique_ids": [
+      "T1546.008"
+    ]
+  },
+  {
+    "title": "Potential Persistence Via Logon Scripts - CommandLine",
+    "level": "high",
+    "technique_ids": [
+      "T1037.001"
+    ]
+  },
+  {
+    "title": "Potential Credential Dumping Attempt Using New NetworkProvider - CLI",
+    "level": "high",
+    "technique_ids": [
+      "T1003"
+    ]
+  },
+  {
+    "title": "Python Function Execution Security Warning Disabled In Excel",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Potential Privilege Escalation via Service Permissions Weakness",
+    "level": "high",
+    "technique_ids": [
+      "T1574.011"
+    ]
+  },
+  {
+    "title": "Potential Provisioning Registry Key Abuse For Binary Proxy Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential PowerShell Execution Policy Tampering - ProcCreation",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Hiding User Account Via SpecialAccounts Registry Key - CommandLine",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.002"
+    ]
+  },
+  {
+    "title": "Persistence Via TypedPaths - CommandLine",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Potential Regsvr32 Commandline Flag Anomaly",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Regsvr32 HTTP IP Pattern",
+    "level": "high",
+    "technique_ids": [
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Regsvr32 HTTP/FTP Pattern",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "Suspicious Regsvr32 Execution From Remote Share",
+    "level": "high",
+    "technique_ids": [
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Child Process Of Regsvr32",
+    "level": "high",
+    "technique_ids": [
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "Regsvr32 Execution From Potential Suspicious Location",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "Regsvr32 Execution From Highly Suspicious Location",
+    "level": "high",
+    "technique_ids": [
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "Regsvr32 DLL Execution With Suspicious File Extension",
+    "level": "high",
+    "technique_ids": [
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "Scripting/CommandLine Process Spawned Regsvr32",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "Regsvr32 DLL Execution With Uncommon Extension",
+    "level": "medium",
+    "technique_ids": [
+      "T1574"
+    ]
+  },
+  {
+    "title": "Potential Persistence Attempt Via Run Keys Using Reg.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1547.001"
+    ]
+  },
+  {
+    "title": "Add SafeBoot Keys Via Reg Utility",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Suspicious Reg Add BitLocker",
+    "level": "high",
+    "technique_ids": [
+      "T1486"
+    ]
+  },
+  {
+    "title": "Dropping Of Password Filter DLL",
+    "level": "medium",
+    "technique_ids": [
+      "T1556.002"
+    ]
+  },
+  {
+    "title": "Suspicious Windows Defender Folder Exclusion Added Via Reg.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "RunMRU Registry Key Deletion",
+    "level": "high",
+    "technique_ids": [
+      "T1070.003"
+    ]
+  },
+  {
+    "title": "SafeBoot Registry Key Deleted Via Reg.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Service Registry Key Deleted Via Reg.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Desktop Background Change Using Reg.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1112",
+      "T1491.001"
+    ]
+  },
+  {
+    "title": "Direct Autorun Keys Modification",
+    "level": "medium",
+    "technique_ids": [
+      "T1547.001"
+    ]
+  },
+  {
+    "title": "Disabling Windows Defender WMI Autologger Session via Reg.exe",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Security Service Disabled Via Reg.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Dumping of Sensitive Hives Via Reg.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1003.002",
+      "T1003.004",
+      "T1003.005"
+    ]
+  },
+  {
+    "title": "Windows Recall Feature Enabled Via Reg.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1113"
+    ]
+  },
+  {
+    "title": "Enumeration for Credentials in Registry",
+    "level": "medium",
+    "technique_ids": [
+      "T1552.002"
+    ]
+  },
+  {
+    "title": "Potential Suspicious Registry File Imported Via Reg.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1112"
+    ]
+  },
+  {
+    "title": "RestrictedAdminMode Registry Value Tampering - ProcCreation",
+    "level": "high",
+    "technique_ids": [
+      "T1112"
+    ]
+  },
+  {
+    "title": "Suspicious Query of MachineGUID",
+    "level": "low",
+    "technique_ids": [
+      "T1082"
+    ]
+  },
+  {
+    "title": "Modify Group Policy Settings",
+    "level": "medium",
+    "technique_ids": [
+      "T1484.001"
+    ]
+  },
+  {
+    "title": "Enable LM Hash Storage - ProcCreation",
+    "level": "high",
+    "technique_ids": [
+      "T1112"
+    ]
+  },
+  {
+    "title": "Potential Configuration And Service Reconnaissance Via Reg.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1012",
+      "T1007"
+    ]
+  },
+  {
+    "title": "Potential Tampering With RDP Related Registry Keys Via Reg.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1021.001",
+      "T1112"
+    ]
+  },
+  {
+    "title": "Suspicious ScreenSave Change by Reg.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1546.002"
+    ]
+  },
+  {
+    "title": "Changing Existing Service ImagePath Value Via Reg.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1574.011"
+    ]
+  },
+  {
+    "title": "Detected Windows Software Discovery",
+    "level": "medium",
+    "technique_ids": [
+      "T1518"
+    ]
+  },
+  {
+    "title": "Reg Add Suspicious Paths",
+    "level": "high",
+    "technique_ids": [
+      "T1112",
+      "T1685"
+    ]
+  },
+  {
+    "title": "System Language Discovery via Reg.Exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1614.001"
+    ]
+  },
+  {
+    "title": "System Restore Registry Modification via CommandLine",
+    "level": "high",
+    "technique_ids": [
+      "T1490"
+    ]
+  },
+  {
+    "title": "Disabled Volume Snapshots",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Suspicious Windows Defender Registry Key Tampering Via Reg.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Write Protect For Storage Disabled",
+    "level": "medium",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - AnyDesk Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - AnyDesk Piped Password Via CLI",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - AnyDesk Execution With Known Revoked Signing Certificate",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Remote Access Tool - AnyDesk Silent Installation",
+    "level": "high",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - Anydesk Execution From Suspicious Folder",
+    "level": "high",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - GoToAssist Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - LogMeIn Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - Potential MeshAgent Execution - Windows",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - MeshAgent Command Execution via MeshCentral",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - NetSupport Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - NetSupport Execution From Unusual Location",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Remote Access Tool - Renamed MeshAgent Execution - Windows",
+    "level": "high",
+    "technique_ids": [
+      "T1219.002",
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - RURAT Execution From Unusual Location",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Remote Access Tool - ScreenConnect Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - ScreenConnect Installation Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1133"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - ScreenConnect Remote Command Execution",
+    "level": "low",
+    "technique_ids": [
+      "T1059.003"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - ScreenConnect Potential Suspicious Remote Command Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - ScreenConnect Server Web Shell Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1190"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - Simple Help Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - TacticalRMM Agent Registration to Potentially Attacker-Controlled Server",
+    "level": "medium",
+    "technique_ids": [
+      "T1219",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - Team Viewer Session Started On Windows Host",
+    "level": "low",
+    "technique_ids": [
+      "T1133"
+    ]
+  },
+  {
+    "title": "Remote Access Tool - UltraViewer Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Discovery of a System Time",
+    "level": "low",
+    "technique_ids": [
+      "T1124"
+    ]
+  },
+  {
+    "title": "Renamed AdFind Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1018",
+      "T1087.002",
+      "T1482",
+      "T1069.002"
+    ]
+  },
+  {
+    "title": "Renamed AutoHotkey.EXE Execution",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Renamed AutoIt Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1027"
+    ]
+  },
+  {
+    "title": "Potential Defense Evasion Via Binary Rename",
+    "level": "medium",
+    "technique_ids": [
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "Potential Defense Evasion Via Rename Of Highly Relevant Binaries",
+    "level": "high",
+    "technique_ids": [
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "Renamed BOINC Client Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1553"
+    ]
+  },
+  {
+    "title": "Renamed BrowserCore.EXE Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1528",
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "Renamed Cloudflared.EXE Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1090.001"
+    ]
+  },
+  {
+    "title": "Renamed CreateDump Utility Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1036",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Renamed CURL.EXE Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1059",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Renamed ZOHO Dctask64 Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1036",
+      "T1055.001",
+      "T1202",
+      "T1218"
+    ]
+  },
+  {
+    "title": "Renamed FTP.EXE Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1059",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Renamed Gpg.EXE Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1486"
+    ]
+  },
+  {
+    "title": "Renamed Jusched.EXE Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "Renamed Mavinject.EXE Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1055.001",
+      "T1218.013"
+    ]
+  },
+  {
+    "title": "Renamed MegaSync Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Renamed Msdt.EXE Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "Renamed Microsoft Teams Execution",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Renamed NetSupport RAT Execution",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Renamed NirCmd.EXE Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1059",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Renamed Office Binary Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "Renamed PAExec Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Renamed PingCastle Binary Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1059",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Renamed Plink Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Visual Studio NodejsTools PressAnyKey Renamed Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential Renamed Rundll32 Execution",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Renamed Remote Utilities RAT (RURAT) Execution",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Renamed Schtasks Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1036.003",
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Renamed SysInternals DebugView Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1588.002"
+    ]
+  },
+  {
+    "title": "Renamed ProcDump Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "Renamed PsExec Service Execution",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Renamed Sysinternals Sdelete Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1485"
+    ]
+  },
+  {
+    "title": "Renamed Vmnat.exe Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1574.001"
+    ]
+  },
+  {
+    "title": "Renamed Whoami Execution",
+    "level": "critical",
+    "technique_ids": [
+      "T1033"
+    ]
+  },
+  {
+    "title": "Capture Credentials with Rpcping.exe",
+    "level": "medium",
+    "technique_ids": [
+      "T1003"
+    ]
+  },
+  {
+    "title": "Ruby Inline Command Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Potential Rundll32 Execution With DLL Stored In ADS",
+    "level": "high",
+    "technique_ids": [
+      "T1564.004"
+    ]
+  },
+  {
+    "title": "Suspicious Advpack Call Via Rundll32.EXE",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Rundll32 Invoking Inline VBScript",
+    "level": "high",
+    "technique_ids": [
+      "T1055"
+    ]
+  },
+  {
+    "title": "Rundll32 InstallScreenSaver Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Suspicious Key Manager Access",
+    "level": "high",
+    "technique_ids": [
+      "T1555.004"
+    ]
+  },
+  {
+    "title": "Mshtml.DLL RunHTMLApplication Suspicious Usage",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Rundll32 Execution Without CommandLine Parameters",
+    "level": "high",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Suspicious NTLM Authentication on the Printer Spooler Service",
+    "level": "high",
+    "technique_ids": [
+      "T1212"
+    ]
+  },
+  {
+    "title": "Potential Obfuscated Ordinal Call Via Rundll32",
+    "level": "medium",
+    "technique_ids": [
+      "T1027.010"
+    ]
+  },
+  {
+    "title": "Rundll32 Spawned Via Explorer.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Process Memory Dump Via Comsvcs.DLL",
+    "level": "high",
+    "technique_ids": [
+      "T1036",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Rundll32 Registered COM Objects",
+    "level": "high",
+    "technique_ids": [
+      "T1546.015"
+    ]
+  },
+  {
+    "title": "Suspicious Process Start Locations",
+    "level": "medium",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Suspicious Rundll32 Setupapi.dll Activity",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Shell32 DLL Execution in Suspicious Directory",
+    "level": "high",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Potential ShellDispatch.DLL Functionality Abuse",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "RunDLL32 Spawning Explorer",
+    "level": "high",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Rundll32 Activity",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Suspicious Control Panel DLL Load",
+    "level": "high",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Suspicious Rundll32 Execution With Image Extension",
+    "level": "high",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Suspicious Usage Of ShellExec_RunDLL",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious ShellExec_RunDLL Call Via Ordinal",
+    "level": "high",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "ShimCache Flush",
+    "level": "high",
+    "technique_ids": [
+      "T1112"
+    ]
+  },
+  {
+    "title": "Suspicious Rundll32 Activity Invoking Sys File",
+    "level": "high",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Rundll32.EXE Execution of UDL File",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.011",
+      "T1071"
+    ]
+  },
+  {
+    "title": "Rundll32 Execution With Uncommon DLL Extension",
+    "level": "medium",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Rundll32 UNC Path Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1021.002",
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Suspicious Workstation Locking via Rundll32",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "WebDav Client Execution Via Rundll32.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1048.003"
+    ]
+  },
+  {
+    "title": "Suspicious WebDav Client Execution Via Rundll32.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1048.003"
+    ]
+  },
+  {
+    "title": "Rundll32 Execution Without Parameters",
+    "level": "high",
+    "technique_ids": [
+      "T1021.002",
+      "T1570",
+      "T1569.002"
+    ]
+  },
+  {
+    "title": "Run Once Task Execution as Configured in Registry",
+    "level": "low",
+    "technique_ids": [
+      "T1112"
+    ]
+  },
+  {
+    "title": "Suspicious Schtasks Execution AppData Folder",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Suspicious Modification Of Scheduled Tasks",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Scheduled Task Creation Via Schtasks.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Suspicious Scheduled Task Creation Involving Temp Folder",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Scheduled Task Creation with Curl and PowerShell Execution Combo",
+    "level": "medium",
+    "technique_ids": [
+      "T1053.005",
+      "T1218",
+      "T1105"
+    ]
+  },
+  {
+    "title": "Delete Important Scheduled Task",
+    "level": "high",
+    "technique_ids": [
+      "T1489"
+    ]
+  },
+  {
+    "title": "Delete All Scheduled Tasks",
+    "level": "high",
+    "technique_ids": [
+      "T1489"
+    ]
+  },
+  {
+    "title": "Disable Important Scheduled Task",
+    "level": "high",
+    "technique_ids": [
+      "T1489"
+    ]
+  },
+  {
+    "title": "Schedule Task Creation From Env Variable Or Potentially Suspicious Path Via Schtasks.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Schtasks From Suspicious Folders",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Suspicious Scheduled Task Name As GUID",
+    "level": "medium",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Uncommon One Time Only Scheduled Task At 00:00",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Potential SSH Tunnel Persistence Install Using A Scheduled Task",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Potential Persistence Via Microsoft Compatibility Appraiser",
+    "level": "medium",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Potential Persistence Via Powershell Search Order Hijacking - Task",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Scheduled Task Executing Payload from Registry",
+    "level": "medium",
+    "technique_ids": [
+      "T1053.005",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Scheduled Task Executing Encoded Payload from Registry",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Suspicious Schtasks Schedule Types",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Suspicious Schtasks Schedule Type With High Privileges",
+    "level": "medium",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Suspicious Scheduled Task Creation via Masqueraded XML File",
+    "level": "medium",
+    "technique_ids": [
+      "T1036.005",
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Suspicious Command Patterns In Scheduled Task Creation",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Schtasks Creation Or Modification With SYSTEM Privileges",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005"
+    ]
+  },
+  {
+    "title": "Scheduled Task Creation Masquerading as System Processes",
+    "level": "high",
+    "technique_ids": [
+      "T1053.005",
+      "T1036.004",
+      "T1036.005"
+    ]
+  },
+  {
+    "title": "Script Event Consumer Spawning Process",
+    "level": "high",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Possible Privilege Escalation via Weak Service Permissions",
+    "level": "high",
+    "technique_ids": [
+      "T1574.011"
+    ]
+  },
+  {
+    "title": "New Service Creation Using Sc.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1543.003"
+    ]
+  },
+  {
+    "title": "Service StartupType Change Via Sc.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "New Kernel Driver Via SC.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1543.003"
+    ]
+  },
+  {
+    "title": "Interesting Service Enumeration Via Sc.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1003"
+    ]
+  },
+  {
+    "title": "Allow Service Access Using Security Descriptor Tampering Via Sc.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1543.003"
+    ]
+  },
+  {
+    "title": "Deny Service Access Using Security Descriptor Tampering Via Sc.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1543.003"
+    ]
+  },
+  {
+    "title": "Service DACL Abuse To Hide Services Via Sc.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1574.011"
+    ]
+  },
+  {
+    "title": "Service Security Descriptor Tampering Via Sc.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1574.011"
+    ]
+  },
+  {
+    "title": "Suspicious Service Path Modification",
+    "level": "high",
+    "technique_ids": [
+      "T1543.003"
+    ]
+  },
+  {
+    "title": "Potential Persistence Attempt Via Existing Service Tampering",
+    "level": "medium",
+    "technique_ids": [
+      "T1543.003",
+      "T1574.011"
+    ]
+  },
+  {
+    "title": "Stop Windows Service Via Sc.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1489"
+    ]
+  },
+  {
+    "title": "Potential Shim Database Persistence via Sdbinst.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1546.011"
+    ]
+  },
+  {
+    "title": "Uncommon Extension Shim Database Installation Via Sdbinst.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1546.011"
+    ]
+  },
+  {
+    "title": "Sdclt Child Processes",
+    "level": "medium",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "Sdiagnhost Calling Suspicious Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1036",
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential Suspicious Activity Using SeCEdit",
+    "level": "medium",
+    "technique_ids": [
+      "T1685.001",
+      "T1547.001",
+      "T1505.005",
+      "T1556.002",
+      "T1685",
+      "T1574.007",
+      "T1564.002",
+      "T1546.008",
+      "T1546.007",
+      "T1547.014",
+      "T1547.010",
+      "T1547.002",
+      "T1557",
+      "T1082"
+    ]
+  },
+  {
+    "title": "NodeJS Execution of JavaScript File",
+    "level": "low",
+    "technique_ids": [
+      "T1059.007"
+    ]
+  },
+  {
+    "title": "Suspicious Serv-U Process Pattern",
+    "level": "high",
+    "technique_ids": [
+      "T1555"
+    ]
+  },
+  {
+    "title": "Uncommon Child Process Of Setres.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Potential SPN Enumeration Via Setspn.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1558.003"
+    ]
+  },
+  {
+    "title": "Setup16.EXE Execution With Custom .Lst File",
+    "level": "medium",
+    "technique_ids": [
+      "T1574.005"
+    ]
+  },
+  {
+    "title": "Indirect Command Execution via SFTP ProxyCommand",
+    "level": "medium",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Suspicious Execution of Shutdown",
+    "level": "medium",
+    "technique_ids": [
+      "T1529"
+    ]
+  },
+  {
+    "title": "Suspicious Execution of Shutdown to Log Out",
+    "level": "medium",
+    "technique_ids": [
+      "T1529"
+    ]
+  },
+  {
+    "title": "Uncommon Sigverif.EXE Child Process",
+    "level": "medium",
+    "technique_ids": [
+      "T1216"
+    ]
+  },
+  {
+    "title": "Uncommon Child Processes Of SndVol.exe",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Audio Capture via SoundRecorder",
+    "level": "medium",
+    "technique_ids": [
+      "T1123"
+    ]
+  },
+  {
+    "title": "Suspicious Speech Runtime Binary Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1021.003",
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious Splwow64 Without Params",
+    "level": "high",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Suspicious Spool Service Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1203",
+      "T1068"
+    ]
+  },
+  {
+    "title": "Veeam Backup Database Suspicious Query",
+    "level": "medium",
+    "technique_ids": [
+      "T1005"
+    ]
+  },
+  {
+    "title": "VeeamBackup Database Credentials Dump Via Sqlcmd.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1005"
+    ]
+  },
+  {
+    "title": "SQLite Chromium Profile Data DB Access",
+    "level": "high",
+    "technique_ids": [
+      "T1539",
+      "T1555.003",
+      "T1005"
+    ]
+  },
+  {
+    "title": "SQLite Firefox Profile Data DB Access",
+    "level": "high",
+    "technique_ids": [
+      "T1539",
+      "T1005"
+    ]
+  },
+  {
+    "title": "Arbitrary File Download Via Squirrel.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Process Proxy Execution Via Squirrel.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Port Forwarding Activity Via SSH.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1572",
+      "T1021.001",
+      "T1021.004"
+    ]
+  },
+  {
+    "title": "Program Executed Using Proxy/Local Command Via SSH.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Potential RDP Tunneling Via SSH",
+    "level": "high",
+    "technique_ids": [
+      "T1572"
+    ]
+  },
+  {
+    "title": "Potential Amazon SSM Agent Hijacking",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Execution via stordiag.exe",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Start of NT Virtual DOS Machine",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Abused Debug Privilege by Arbitrary Parent Processes",
+    "level": "high",
+    "technique_ids": [
+      "T1548"
+    ]
+  },
+  {
+    "title": "User Added to Local Administrators Group",
+    "level": "medium",
+    "technique_ids": [
+      "T1098"
+    ]
+  },
+  {
+    "title": "User Added To Highly Privileged Group",
+    "level": "high",
+    "technique_ids": [
+      "T1098"
+    ]
+  },
+  {
+    "title": "User Added to Remote Desktop Users Group",
+    "level": "high",
+    "technique_ids": [
+      "T1133",
+      "T1136.001",
+      "T1021.001"
+    ]
+  },
+  {
+    "title": "Execute From Alternate Data Streams",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.004"
+    ]
+  },
+  {
+    "title": "Always Install Elevated Windows Installer",
+    "level": "medium",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Windows App Activity",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Arbitrary Shell Command Execution Via Settingcontent-Ms",
+    "level": "medium",
+    "technique_ids": [
+      "T1204",
+      "T1566.001"
+    ]
+  },
+  {
+    "title": "Phishing Pattern ISO in Archive",
+    "level": "high",
+    "technique_ids": [
+      "T1566"
+    ]
+  },
+  {
+    "title": "Automated Collection Command Prompt",
+    "level": "medium",
+    "technique_ids": [
+      "T1119",
+      "T1552.001"
+    ]
+  },
+  {
+    "title": "Bad Opsec Defaults Sacrificial Processes With Improper Arguments",
+    "level": "high",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Potential Suspicious Browser Launch From Document Reader Process",
+    "level": "medium",
+    "technique_ids": [
+      "T1204.002"
+    ]
+  },
+  {
+    "title": "Suspicious Child Process Created as System",
+    "level": "high",
+    "technique_ids": [
+      "T1134.002"
+    ]
+  },
+  {
+    "title": "Suspicious ClickFix/FileFix Execution Pattern",
+    "level": "high",
+    "technique_ids": [
+      "T1204.001",
+      "T1204.004"
+    ]
+  },
+  {
+    "title": "Suspicious Explorer Process with Whitespace Padding - ClickFix/FileFix",
+    "level": "high",
+    "technique_ids": [
+      "T1204.004",
+      "T1027.010"
+    ]
+  },
+  {
+    "title": "Potential Commandline Obfuscation Using Escape Characters",
+    "level": "medium",
+    "technique_ids": [
+      "T1140"
+    ]
+  },
+  {
+    "title": "Potential CommandLine Obfuscation Using Unicode Characters From Suspicious Image",
+    "level": "high",
+    "technique_ids": [
+      "T1027"
+    ]
+  },
+  {
+    "title": "Suspicious Usage of For Loop with Recursive Directory Search in CMD",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.003",
+      "T1027.010"
+    ]
+  },
+  {
+    "title": "Potential Command Line Path Traversal Evasion Attempt",
+    "level": "medium",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Potential Browser Data Stealing",
+    "level": "medium",
+    "technique_ids": [
+      "T1555.003"
+    ]
+  },
+  {
+    "title": "Copy From Or To Admin Share Or Sysvol Folder",
+    "level": "medium",
+    "technique_ids": [
+      "T1039",
+      "T1048",
+      "T1021.002"
+    ]
+  },
+  {
+    "title": "Suspicious Copy From or To System Directory",
+    "level": "medium",
+    "technique_ids": [
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "LOL-Binary Copied From System Directory",
+    "level": "high",
+    "technique_ids": [
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "Suspicious Cross-User Process Spawn",
+    "level": "medium",
+    "technique_ids": [
+      "T1055",
+      "T1134"
+    ]
+  },
+  {
+    "title": "Potential Crypto Mining Activity",
+    "level": "high",
+    "technique_ids": [
+      "T1496"
+    ]
+  },
+  {
+    "title": "Potential Data Exfiltration Activity Via CommandLine Tools",
+    "level": "high",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Raccine Uninstall",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Suspicious Double Extension File Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1566.001"
+    ]
+  },
+  {
+    "title": "Suspicious Parent Double Extension File Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1036.007"
+    ]
+  },
+  {
+    "title": "Suspicious Download from Office Domain",
+    "level": "high",
+    "technique_ids": [
+      "T1105",
+      "T1608"
+    ]
+  },
+  {
+    "title": "DumpStack.log Defender Evasion",
+    "level": "critical",
+    "technique_ids": []
+  },
+  {
+    "title": "Always Install Elevated MSI Spawned Cmd And Powershell",
+    "level": "medium",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "Suspicious Electron Application Child Processes",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Potentially Suspicious Electron Application CommandLine",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Elevated System Shell Spawned From Uncommon Parent Location",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Hidden Powershell in Link File Pattern",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Potential Defense Evasion Activity Via Emoji Usage In CommandLine - 1",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Potential Defense Evasion Activity Via Emoji Usage In CommandLine - 2",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Potential Defense Evasion Activity Via Emoji Usage In CommandLine - 3",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Potential Defense Evasion Activity Via Emoji Usage In CommandLine - 4",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "ETW Logging Tamper In .NET Processes Via CommandLine",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "ETW Trace Evasion Activity",
+    "level": "high",
+    "technique_ids": [
+      "T1070",
+      "T1685"
+    ]
+  },
+  {
+    "title": "Suspicious Eventlog Clearing or Configuration Change Activity",
+    "level": "high",
+    "technique_ids": [
+      "T1685.005",
+      "T1685.001"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious EventLog Recon Activity Using Log Query Utilities",
+    "level": "medium",
+    "technique_ids": [
+      "T1552",
+      "T1087"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Execution From Parent Process In Public Folder",
+    "level": "high",
+    "technique_ids": [
+      "T1564",
+      "T1059"
+    ]
+  },
+  {
+    "title": "Process Execution From A Potentially Suspicious Folder",
+    "level": "high",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Suspicious FileFix Execution Pattern",
+    "level": "high",
+    "technique_ids": [
+      "T1204.004"
+    ]
+  },
+  {
+    "title": "Suspicious File Characteristics Due to Missing Fields",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.006"
+    ]
+  },
+  {
+    "title": "Suspicious Reconnaissance Activity Via GatherNetworkInfo.VBS",
+    "level": "high",
+    "technique_ids": [
+      "T1615",
+      "T1059.005"
+    ]
+  },
+  {
+    "title": "Potential Hidden Directory Creation Via NTFS INDEX_ALLOCATION Stream - CLI",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.004"
+    ]
+  },
+  {
+    "title": "Writing Of Malicious Files To The Fonts Folder",
+    "level": "medium",
+    "technique_ids": [
+      "T1211",
+      "T1059"
+    ]
+  },
+  {
+    "title": "Potential Homoglyph Attack Using Lookalike Characters",
+    "level": "medium",
+    "technique_ids": [
+      "T1036",
+      "T1036.003"
+    ]
+  },
+  {
+    "title": "Execution Of Non-Existing File",
+    "level": "high",
+    "technique_ids": [
+      "T1055"
+    ]
+  },
+  {
+    "title": "Base64 MZ Header In CommandLine",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Potentially Suspicious Inline JavaScript Execution via NodeJS Binary",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.007"
+    ]
+  },
+  {
+    "title": "Potential WinAPI Calls Via CommandLine",
+    "level": "high",
+    "technique_ids": [
+      "T1106"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious JWT Token Search Via CLI",
+    "level": "medium",
+    "technique_ids": [
+      "T1528",
+      "T1552.001"
+    ]
+  },
+  {
+    "title": "Suspicious LNK Command-Line Padding with Whitespace Characters",
+    "level": "high",
+    "technique_ids": [
+      "T1204.002"
+    ]
+  },
+  {
+    "title": "Local Accounts Discovery",
+    "level": "low",
+    "technique_ids": [
+      "T1033",
+      "T1087.001"
+    ]
+  },
+  {
+    "title": "LOLBIN Execution From Abnormal Drive",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "LSASS Dump Keyword In CommandLine",
+    "level": "high",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Potential File Download Via MS-AppInstaller Protocol Handler",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious Network Command",
+    "level": "low",
+    "technique_ids": [
+      "T1016"
+    ]
+  },
+  {
+    "title": "Suspicious Scan Loop Network",
+    "level": "medium",
+    "technique_ids": [
+      "T1059",
+      "T1018"
+    ]
+  },
+  {
+    "title": "Potential Network Sniffing Activity Using Network Tools",
+    "level": "medium",
+    "technique_ids": [
+      "T1040"
+    ]
+  },
+  {
+    "title": "Execution of Suspicious File Type Extension",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Non-privileged Usage of Reg or Powershell",
+    "level": "high",
+    "technique_ids": [
+      "T1112"
+    ]
+  },
+  {
+    "title": "Process Launched Without Image Name",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Process Patterns NTDS.DIT Exfil",
+    "level": "high",
+    "technique_ids": [
+      "T1003.003"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Call To Win32_NTEventlogFile Class",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Use Short Name Path in Image",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.004"
+    ]
+  },
+  {
+    "title": "Use NTFS Short Name in Command Line",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.004"
+    ]
+  },
+  {
+    "title": "Use NTFS Short Name in Image",
+    "level": "medium",
+    "technique_ids": [
+      "T1564.004"
+    ]
+  },
+  {
+    "title": "Obfuscated IP Download Activity",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Obfuscated IP Via CLI",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Process Parents",
+    "level": "high",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Potential PowerShell Execution Via DLL",
+    "level": "high",
+    "technique_ids": [
+      "T1218.011"
+    ]
+  },
+  {
+    "title": "Private Keys Reconnaissance Via CommandLine Tools",
+    "level": "medium",
+    "technique_ids": [
+      "T1552.004"
+    ]
+  },
+  {
+    "title": "Suspicious RunAs-Like Flag Combination",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Privilege Escalation via Named Pipe Impersonation",
+    "level": "high",
+    "technique_ids": [
+      "T1021"
+    ]
+  },
+  {
+    "title": "Windows Processes Suspicious Parent Directory",
+    "level": "low",
+    "technique_ids": [
+      "T1036.003",
+      "T1036.005"
+    ]
+  },
+  {
+    "title": "Suspicious Program Names",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Recon Information for Export with Command Prompt",
+    "level": "medium",
+    "technique_ids": [
+      "T1119"
+    ]
+  },
+  {
+    "title": "Suspicious Process Execution From Fake Recycle.Bin Folder",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Redirection to Local Admin Share",
+    "level": "high",
+    "technique_ids": [
+      "T1048"
+    ]
+  },
+  {
+    "title": "Registry Modification of MS-settings Protocol Handler",
+    "level": "medium",
+    "technique_ids": [
+      "T1548.002",
+      "T1546.001",
+      "T1112"
+    ]
+  },
+  {
+    "title": "Potential Remote Desktop Tunneling",
+    "level": "medium",
+    "technique_ids": [
+      "T1021"
+    ]
+  },
+  {
+    "title": "Potential Defense Evasion Via Right-to-Left Override",
+    "level": "high",
+    "technique_ids": [
+      "T1036.002"
+    ]
+  },
+  {
+    "title": "Script Interpreter Execution From Suspicious Folder",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Script Interpreter Spawning Credential Scanner - Windows",
+    "level": "high",
+    "technique_ids": [
+      "T1552",
+      "T1005",
+      "T1059.007"
+    ]
+  },
+  {
+    "title": "Sensitive File Access Via Volume Shadow Copy Backup",
+    "level": "high",
+    "technique_ids": [
+      "T1490"
+    ]
+  },
+  {
+    "title": "Suspicious New Service Creation",
+    "level": "high",
+    "technique_ids": [
+      "T1543.003"
+    ]
+  },
+  {
+    "title": "Suspicious Service Binary Directory",
+    "level": "high",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Suspicious Windows Service Tampering",
+    "level": "high",
+    "technique_ids": [
+      "T1489",
+      "T1685"
+    ]
+  },
+  {
+    "title": "Shadow Copies Creation Using Operating Systems Utilities",
+    "level": "medium",
+    "technique_ids": [
+      "T1003",
+      "T1003.002",
+      "T1003.003"
+    ]
+  },
+  {
+    "title": "Shadow Copies Deletion Using Operating Systems Utilities",
+    "level": "high",
+    "technique_ids": [
+      "T1070",
+      "T1490"
+    ]
+  },
+  {
+    "title": "Windows Shell/Scripting Processes Spawning Suspicious Programs",
+    "level": "high",
+    "technique_ids": [
+      "T1059.005",
+      "T1059.001",
+      "T1218"
+    ]
+  },
+  {
+    "title": "Process Creation Using Sysnative Folder",
+    "level": "medium",
+    "technique_ids": [
+      "T1055"
+    ]
+  },
+  {
+    "title": "System File Execution Location Anomaly",
+    "level": "high",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Suspicious SYSTEM User Process Creation",
+    "level": "high",
+    "technique_ids": [
+      "T1134",
+      "T1003",
+      "T1027"
+    ]
+  },
+  {
+    "title": "Suspicious SYSVOL Domain Group Policy Access",
+    "level": "medium",
+    "technique_ids": [
+      "T1552.006"
+    ]
+  },
+  {
+    "title": "Tasks Folder Evasion",
+    "level": "high",
+    "technique_ids": [
+      "T1574.001"
+    ]
+  },
+  {
+    "title": "Suspicious Userinit Child Process",
+    "level": "medium",
+    "technique_ids": [
+      "T1055"
+    ]
+  },
+  {
+    "title": "Malicious Windows Script Components File Execution by TAEF Detection",
+    "level": "low",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Malicious PE Execution by Microsoft Visual Studio Debugger",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious Velociraptor Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1219"
+    ]
+  },
+  {
+    "title": "Weak or Abused Passwords In CLI",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Usage Of Web Request Commands And Cmdlets",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "WhoAmI as Parameter",
+    "level": "high",
+    "technique_ids": [
+      "T1033"
+    ]
+  },
+  {
+    "title": "Execution via WorkFolders.exe",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspect Svchost Activity",
+    "level": "high",
+    "technique_ids": [
+      "T1055"
+    ]
+  },
+  {
+    "title": "Suspicious Process Masquerading As SvcHost.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1036.005"
+    ]
+  },
+  {
+    "title": "Terminal Service Process Spawn",
+    "level": "high",
+    "technique_ids": [
+      "T1190",
+      "T1210"
+    ]
+  },
+  {
+    "title": "Uncommon Svchost Command Line Parameter",
+    "level": "high",
+    "technique_ids": [
+      "T1036.005",
+      "T1055",
+      "T1055.012"
+    ]
+  },
+  {
+    "title": "Uncommon Svchost Parent Process",
+    "level": "medium",
+    "technique_ids": [
+      "T1036.005"
+    ]
+  },
+  {
+    "title": "Permission Check Via Accesschk.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1069.001"
+    ]
+  },
+  {
+    "title": "Active Directory Database Snapshot Via ADExplorer",
+    "level": "medium",
+    "technique_ids": [
+      "T1087.002",
+      "T1069.002",
+      "T1482"
+    ]
+  },
+  {
+    "title": "Suspicious Active Directory Database Snapshot Via ADExplorer",
+    "level": "high",
+    "technique_ids": [
+      "T1087.002",
+      "T1069.002",
+      "T1482"
+    ]
+  },
+  {
+    "title": "Potential Execution of Sysinternals Tools",
+    "level": "low",
+    "technique_ids": [
+      "T1588.002"
+    ]
+  },
+  {
+    "title": "Potential Memory Dumping Activity Via LiveKD",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Kernel Memory Dump Via LiveKD",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Procdump Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1036",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Potential SysInternals ProcDump Evasion",
+    "level": "high",
+    "technique_ids": [
+      "T1036",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Potential LSASS Process Dump Via Procdump",
+    "level": "high",
+    "technique_ids": [
+      "T1036",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Psexec Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1569",
+      "T1021"
+    ]
+  },
+  {
+    "title": "PsExec/PAExec Escalation to LOCAL SYSTEM",
+    "level": "high",
+    "technique_ids": [
+      "T1587.001"
+    ]
+  },
+  {
+    "title": "Potential PsExec Remote Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1587.001"
+    ]
+  },
+  {
+    "title": "PsExec Service Execution",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "PsExec Service Child Process Execution as LOCAL SYSTEM",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Use of PsLogList",
+    "level": "medium",
+    "technique_ids": [
+      "T1087",
+      "T1087.001",
+      "T1087.002"
+    ]
+  },
+  {
+    "title": "Sysinternals PsService Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1543.003"
+    ]
+  },
+  {
+    "title": "Sysinternals PsSuspend Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1543.003"
+    ]
+  },
+  {
+    "title": "Sysinternals PsSuspend Suspicious Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Potential File Overwrite Via Sysinternals SDelete",
+    "level": "high",
+    "technique_ids": [
+      "T1485"
+    ]
+  },
+  {
+    "title": "Potential Privilege Escalation To LOCAL SYSTEM",
+    "level": "high",
+    "technique_ids": [
+      "T1587.001"
+    ]
+  },
+  {
+    "title": "Sysmon Configuration Update",
+    "level": "medium",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Uninstall Sysinternals Sysmon",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Potential Binary Impersonating Sysinternals Tools",
+    "level": "medium",
+    "technique_ids": [
+      "T1218",
+      "T1202",
+      "T1036.005"
+    ]
+  },
+  {
+    "title": "Sysprep on AppData Folder",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Suspicious Execution of Systeminfo",
+    "level": "low",
+    "technique_ids": [
+      "T1082"
+    ]
+  },
+  {
+    "title": "Windows Defender Disabled Via SystemSettingsAdminFlows.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Potential Signing Bypass Via Windows Developer Features",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Recursive Takeown",
+    "level": "medium",
+    "technique_ids": [
+      "T1222.001"
+    ]
+  },
+  {
+    "title": "Tap Installer Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1048"
+    ]
+  },
+  {
+    "title": "Compressed File Creation Via Tar.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1560",
+      "T1560.001"
+    ]
+  },
+  {
+    "title": "Compressed File Extraction Via Tar.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1560",
+      "T1560.001"
+    ]
+  },
+  {
+    "title": "Taskkill Symantec Endpoint Protection",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Loaded Module Enumeration Via Tasklist.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1003"
+    ]
+  },
+  {
+    "title": "Taskmgr as LOCAL_SYSTEM",
+    "level": "high",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "New Process Created Via Taskmgr.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Command Targeting Teams Sensitive Files",
+    "level": "medium",
+    "technique_ids": [
+      "T1528"
+    ]
+  },
+  {
+    "title": "New Virtual Smart Card Created Via TpmVscMgr.EXE",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious TSCON Start as SYSTEM",
+    "level": "high",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Suspicious RDP Redirect Using TSCON",
+    "level": "high",
+    "technique_ids": [
+      "T1563.002",
+      "T1021.001"
+    ]
+  },
+  {
+    "title": "Potential RDP Session Hijacking Activity",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "UAC Bypass Using ChangePK and SLUI",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass Using Disk Cleanup",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "Bypass UAC via CMSTP",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002",
+      "T1218.003"
+    ]
+  },
+  {
+    "title": "CMSTP UAC Bypass via COM Object Access",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002",
+      "T1218.003"
+    ]
+  },
+  {
+    "title": "UAC Bypass Tools Using ComputerDefaults",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass Using Consent and Comctl32 - Process",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass Using DismHost",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass Using Event Viewer RecentViews",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Bypass UAC via Fodhelper.exe",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass via Windows Firewall Snap-In Hijack",
+    "level": "medium",
+    "technique_ids": [
+      "T1548"
+    ]
+  },
+  {
+    "title": "UAC Bypass via ICMLuaUtil",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass Using IDiagnostic Profile",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass Using IEInstal - Process",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass Using MSConfig Token Modification - Process",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass Using NTFS Reparse Point - Process",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass Using PkgMgr and DISM",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "Potential UAC Bypass Via Sdclt.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "TrustedPath UAC Bypass Pattern",
+    "level": "critical",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass Abusing Winsat Path Parsing - Process",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass Using Windows Media Player - Process",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "Bypass UAC via WSReset.exe",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "UAC Bypass WSReset",
+    "level": "high",
+    "technique_ids": [
+      "T1548.002"
+    ]
+  },
+  {
+    "title": "Use of UltraVNC Remote Access Software",
+    "level": "medium",
+    "technique_ids": [
+      "T1219.002"
+    ]
+  },
+  {
+    "title": "Suspicious UltraVNC Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1021.005"
+    ]
+  },
+  {
+    "title": "Uninstall Crowdstrike Falcon Sensor",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Uncommon Userinit Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1037.001"
+    ]
+  },
+  {
+    "title": "User Shell Folders Registry Modification via CommandLine",
+    "level": "high",
+    "technique_ids": [
+      "T1547.001",
+      "T1112"
+    ]
+  },
+  {
+    "title": "Windows Credential Manager Access via VaultCmd",
+    "level": "medium",
+    "technique_ids": [
+      "T1555.004"
+    ]
+  },
+  {
+    "title": "Registry Modification Attempt Via VBScript",
+    "level": "medium",
+    "technique_ids": [
+      "T1112",
+      "T1059.005"
+    ]
+  },
+  {
+    "title": "Verclsid.exe Runs COM Object",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Virtualbox Driver Installation or Starting of VMs",
+    "level": "low",
+    "technique_ids": [
+      "T1564.006",
+      "T1564"
+    ]
+  },
+  {
+    "title": "Suspicious VBoxDrvInst.exe Parameters",
+    "level": "medium",
+    "technique_ids": [
+      "T1112"
+    ]
+  },
+  {
+    "title": "Potential Persistence Via VMwareToolBoxCmd.EXE VM State Change Script",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Suspicious Persistence Via VMwareToolBoxCmd.EXE VM State Change Script",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "VMToolsd Suspicious Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Child Process Of VsCode",
+    "level": "medium",
+    "technique_ids": [
+      "T1218",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Visual Studio Code Tunnel Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1071.001",
+      "T1219"
+    ]
+  },
+  {
+    "title": "Visual Studio Code Tunnel Shell Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1071.001"
+    ]
+  },
+  {
+    "title": "Renamed Visual Studio Code Tunnel Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1071.001",
+      "T1219"
+    ]
+  },
+  {
+    "title": "Visual Studio Code Tunnel Service Installation",
+    "level": "medium",
+    "technique_ids": [
+      "T1071.001"
+    ]
+  },
+  {
+    "title": "Potential Binary Proxy Execution Via VSDiagnostics.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Proxy Execution via Vshadow",
+    "level": "medium",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Suspicious Vsls-Agent Command With AgentExtensionPath Load",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Vulnerable Driver Blocklist Registry Tampering Via CommandLine",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "Use of W32tm as Timer",
+    "level": "high",
+    "technique_ids": [
+      "T1124"
+    ]
+  },
+  {
+    "title": "Wab Execution From Non Default Location",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Wab/Wabmig Unusual Parent Or Child Processes",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "All Backups Deleted Via Wbadmin.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1490"
+    ]
+  },
+  {
+    "title": "Windows Backup Deleted Via Wbadmin.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1490"
+    ]
+  },
+  {
+    "title": "Sensitive File Dump Via Wbadmin.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1003.003"
+    ]
+  },
+  {
+    "title": "File Recovery From Backup Via Wbadmin.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1490"
+    ]
+  },
+  {
+    "title": "Sensitive File Recovery From Backup Via Wbadmin.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1003.003"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious WebDAV LNK Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001",
+      "T1204"
+    ]
+  },
+  {
+    "title": "Chopper Webshell Process Pattern",
+    "level": "high",
+    "technique_ids": [
+      "T1505.003",
+      "T1018",
+      "T1033",
+      "T1087"
+    ]
+  },
+  {
+    "title": "Webshell Hacking Activity Patterns",
+    "level": "high",
+    "technique_ids": [
+      "T1505.003",
+      "T1018",
+      "T1033",
+      "T1087"
+    ]
+  },
+  {
+    "title": "Webshell Detection With Command Line Keywords",
+    "level": "high",
+    "technique_ids": [
+      "T1505.003",
+      "T1018",
+      "T1033",
+      "T1087"
+    ]
+  },
+  {
+    "title": "Suspicious Process By Web Server Process",
+    "level": "high",
+    "technique_ids": [
+      "T1505.003",
+      "T1190"
+    ]
+  },
+  {
+    "title": "Webshell Tool Reconnaissance Activity",
+    "level": "high",
+    "technique_ids": [
+      "T1505.003"
+    ]
+  },
+  {
+    "title": "PPL Tampering Via WerFaultSecure",
+    "level": "high",
+    "technique_ids": [
+      "T1685",
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Potential Credential Dumping Via WER",
+    "level": "high",
+    "technique_ids": [
+      "T1003.001"
+    ]
+  },
+  {
+    "title": "Potential ReflectDebugger Content Execution Via WerFault.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Suspicious Child Process Of Wermgr.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1055",
+      "T1036"
+    ]
+  },
+  {
+    "title": "Suspicious Execution Location Of Wermgr.EXE",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious File Download From IP Via Wget.EXE",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious File Download From File Sharing Domain Via Wget.EXE",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious File Download From IP Via Wget.EXE - Paths",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Suspicious Where Execution",
+    "level": "low",
+    "technique_ids": [
+      "T1217"
+    ]
+  },
+  {
+    "title": "Enumerate All Information With Whoami.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1033"
+    ]
+  },
+  {
+    "title": "Whoami.EXE Execution From Privileged Process",
+    "level": "high",
+    "technique_ids": [
+      "T1033"
+    ]
+  },
+  {
+    "title": "Group Membership Reconnaissance Via Whoami.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1033"
+    ]
+  },
+  {
+    "title": "Whoami.EXE Execution With Output Option",
+    "level": "medium",
+    "technique_ids": [
+      "T1033"
+    ]
+  },
+  {
+    "title": "Whoami.EXE Execution Anomaly",
+    "level": "medium",
+    "technique_ids": [
+      "T1033"
+    ]
+  },
+  {
+    "title": "Security Privileges Enumeration Via Whoami.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1033"
+    ]
+  },
+  {
+    "title": "Suspicious WindowsTerminal Child Processes",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Add New Download Source To Winget",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Add Insecure Download Source To Winget",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Add Potential Suspicious New Download Source To Winget",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Install New Package Via Winget Local Manifest",
+    "level": "medium",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "Winrar Compressing Dump Files",
+    "level": "medium",
+    "technique_ids": [
+      "T1560.001"
+    ]
+  },
+  {
+    "title": "Potentially Suspicious Child Process Of WinRAR.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1203"
+    ]
+  },
+  {
+    "title": "WinRAR Execution in Non-Standard Folder",
+    "level": "medium",
+    "technique_ids": [
+      "T1560.001"
+    ]
+  },
+  {
+    "title": "AWL Bypass with Winrm.vbs and Malicious WsmPty.xsl/WsmTxt.xsl",
+    "level": "medium",
+    "technique_ids": [
+      "T1216"
+    ]
+  },
+  {
+    "title": "Remote Code Execute via Winrm.vbs",
+    "level": "medium",
+    "technique_ids": [
+      "T1216"
+    ]
+  },
+  {
+    "title": "Remote PowerShell Session Host Process (WinRM)",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.001",
+      "T1021.006"
+    ]
+  },
+  {
+    "title": "Suspicious Processes Spawned by WinRM",
+    "level": "high",
+    "technique_ids": [
+      "T1190"
+    ]
+  },
+  {
+    "title": "Potential Lateral Movement via Windows Remote Shell",
+    "level": "medium",
+    "technique_ids": [
+      "T1021.006"
+    ]
+  },
+  {
+    "title": "Winrs Local Command Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1021.006",
+      "T1218"
+    ]
+  },
+  {
+    "title": "Compress Data and Lock With Password for Exfiltration With WINZIP",
+    "level": "medium",
+    "technique_ids": [
+      "T1560.001"
+    ]
+  },
+  {
+    "title": "Wlrmdr.EXE Uncommon Argument Or Child Process",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "NewActiveScriptEventConsumer Creation Attempt via Wmic.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1546.003"
+    ]
+  },
+  {
+    "title": "Potential Windows Defender Tampering Via Wmic.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1047",
+      "T1685"
+    ]
+  },
+  {
+    "title": "Process Creation Attempt via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Computer System Reconnaissance Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Hardware Model Reconnaissance Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Local Groups Reconnaissance Via Wmic.EXE",
+    "level": "low",
+    "technique_ids": [
+      "T1069.001"
+    ]
+  },
+  {
+    "title": "Windows Hotfix Updates Reconnaissance Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Potential Process Reconnaissance via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047",
+      "T1057"
+    ]
+  },
+  {
+    "title": "Potential Product Reconnaissance Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Potential Product Class Reconnaissance Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047",
+      "T1082"
+    ]
+  },
+  {
+    "title": "Service Reconnaissance Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Uncommon System Information Discovery Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1082"
+    ]
+  },
+  {
+    "title": "Potential Unquoted Service Path Reconnaissance Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "System Disk And Volume Reconnaissance Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047",
+      "T1082"
+    ]
+  },
+  {
+    "title": "WMIC Remote Command Execution",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Service Started/Stopped Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Service Startup Type Change Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047",
+      "T1685"
+    ]
+  },
+  {
+    "title": "Potential Remote SquiblyTwo Technique Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1047",
+      "T1220",
+      "T1059.005",
+      "T1059.007"
+    ]
+  },
+  {
+    "title": "Registry Enumeration via WMI Stdregprov",
+    "level": "medium",
+    "technique_ids": [
+      "T1047",
+      "T1012"
+    ]
+  },
+  {
+    "title": "Registry Manipulation via WMI Stdregprov",
+    "level": "medium",
+    "technique_ids": [
+      "T1047",
+      "T1112"
+    ]
+  },
+  {
+    "title": "Suspicious WMIC Execution Via Office Process",
+    "level": "high",
+    "technique_ids": [
+      "T1204.002",
+      "T1047",
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "Suspicious Process Created Via Wmic.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Application Termination Attempt via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Application Removed Via Wmic.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Potential Tampering With Security Products Via WMIC",
+    "level": "high",
+    "technique_ids": [
+      "T1685"
+    ]
+  },
+  {
+    "title": "XSL Script Execution Via WMIC.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1047",
+      "T1220",
+      "T1059.005",
+      "T1059.007"
+    ]
+  },
+  {
+    "title": "WmiPrvSE Spawned A Process",
+    "level": "medium",
+    "technique_ids": [
+      "T1047"
+    ]
+  },
+  {
+    "title": "Potential WMI Lateral Movement WmiPrvSE Spawned PowerShell",
+    "level": "medium",
+    "technique_ids": [
+      "T1047",
+      "T1059.001"
+    ]
+  },
+  {
+    "title": "Suspicious WmiPrvSE Child Process",
+    "level": "high",
+    "technique_ids": [
+      "T1047",
+      "T1204.002",
+      "T1218.010"
+    ]
+  },
+  {
+    "title": "WMI Backdoor Exchange Transport Agent",
+    "level": "critical",
+    "technique_ids": [
+      "T1546.003"
+    ]
+  },
+  {
+    "title": "Password Set to Never Expire via WMI",
+    "level": "medium",
+    "technique_ids": [
+      "T1047",
+      "T1098"
+    ]
+  },
+  {
+    "title": "WMI Persistence - Script Event Consumer",
+    "level": "medium",
+    "technique_ids": [
+      "T1546.003"
+    ]
+  },
+  {
+    "title": "UEFI Persistence Via Wpbbin - ProcessCreation",
+    "level": "high",
+    "technique_ids": [
+      "T1542.001"
+    ]
+  },
+  {
+    "title": "Potential Dropper Script Execution Via WScript/CScript/MSHTA",
+    "level": "medium",
+    "technique_ids": [
+      "T1059.005",
+      "T1059.007"
+    ]
+  },
+  {
+    "title": "Cscript/Wscript Potentially Suspicious Child Process",
+    "level": "medium",
+    "technique_ids": []
+  },
+  {
+    "title": "Cscript/Wscript Uncommon Script Extension Execution",
+    "level": "high",
+    "technique_ids": [
+      "T1059.005",
+      "T1059.007"
+    ]
+  },
+  {
+    "title": "WSL Child Process Anomaly",
+    "level": "medium",
+    "technique_ids": [
+      "T1218",
+      "T1202"
+    ]
+  },
+  {
+    "title": "Installation of WSL Kali-Linux",
+    "level": "high",
+    "technique_ids": [
+      "T1059"
+    ]
+  },
+  {
+    "title": "WSL Kali-Linux Usage",
+    "level": "high",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Windows Binary Executed From WSL",
+    "level": "medium",
+    "technique_ids": [
+      "T1202"
+    ]
+  },
+  {
+    "title": "Proxy Execution Via Wuauclt.EXE",
+    "level": "high",
+    "technique_ids": [
+      "T1218"
+    ]
+  },
+  {
+    "title": "Suspicious Windows Update Agent Empty Cmdline",
+    "level": "high",
+    "technique_ids": [
+      "T1036"
+    ]
+  },
+  {
+    "title": "Cab File Extraction Via Wusa.EXE From Potentially Suspicious Paths",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Wusa.EXE Executed By Parent Process Located In Suspicious Location",
+    "level": "high",
+    "technique_ids": []
+  },
+  {
+    "title": "Xwizard.EXE Execution From Non-Default Location",
+    "level": "high",
+    "technique_ids": [
+      "T1574.001"
+    ]
+  },
+  {
+    "title": "COM Object Execution via Xwizard.EXE",
+    "level": "medium",
+    "technique_ids": [
+      "T1218"
+    ]
+  }
+]

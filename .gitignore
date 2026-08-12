@@ -9,7 +9,7 @@ venv/
 env/
 .venv/
 
-# Environment
+# Environment (NEVER commit!)
 .env
 .env.local
 
@@ -22,11 +22,6 @@ env/
 .DS_Store
 Thumbs.db
 
-# Project outputs (regenerated)
-parsed_rules.json
-mapped_rules.json
-coverage_report.json
-
-
 # Sigma dataset (huge, not needed in git)
 sigma-master/
+sample_rules/
