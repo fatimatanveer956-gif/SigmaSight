@@ -1,0 +1,3354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SigmaSight — Coverage Intelligence Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+
+:root {
+    --bg-primary: #0a0e1a;
+    --bg-secondary: #0f1420;
+    --bg-card: #141b2d;
+    --bg-card-hover: #1a2238;
+    --border: #1f2937;
+    --border-glow: #2a3548;
+    --accent-cyan: #00d4ff;
+    --accent-green: #00ff88;
+    --accent-red: #ff3860;
+    --accent-yellow: #ffb800;
+    --accent-purple: #a855f7;
+    --accent-orange: #ff7b39;
+    --text-primary: #e8edf5;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --gradient-primary: linear-gradient(135deg, #00d4ff 0%, #a855f7 100%);
+    --gradient-danger: linear-gradient(135deg, #ff3860 0%, #ffb800 100%);
+    --gradient-success: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+    --gradient-warning: linear-gradient(135deg, #ffb800 0%, #ff7b39 100%);
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(circle at 20% 0%, rgba(0, 212, 255, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 100%, rgba(168, 85, 247, 0.08) 0%, transparent 50%);
+}
+
+.app-container { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
+
+.sidebar {
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; padding: 0 10px; }
+
+.logo-icon {
+    width: 42px; height: 42px;
+    background: var(--gradient-primary);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+.logo-text h1 {
+    font-size: 18px; font-weight: 700;
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo-text p {
+    font-size: 10px; color: var(--text-muted);
+    letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px;
+}
+
+.nav-section { margin-bottom: 25px; }
+
+.nav-title {
+    font-size: 11px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1.5px;
+    margin-bottom: 12px; padding: 0 10px;
+}
+
+.nav-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 14px; color: var(--text-secondary);
+    text-decoration: none; border-radius: 8px;
+    margin-bottom: 4px; transition: all 0.2s;
+    font-size: 13px; cursor: pointer;
+}
+
+.nav-item:hover { background: var(--bg-card); color: var(--accent-cyan); }
+
+.nav-item.active {
+    background: linear-gradient(90deg, rgba(0, 212, 255, 0.1) 0%, transparent 100%);
+    border-left: 3px solid var(--accent-cyan);
+    padding-left: 11px;
+    color: var(--accent-cyan);
+}
+
+.nav-item i { width: 18px; text-align: center; }
+
+.sidebar-footer {
+    margin-top: auto; padding: 15px;
+    background: var(--bg-card); border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.status-indicator {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;
+}
+
+.status-dot {
+    width: 8px; height: 8px;
+    background: var(--accent-green); border-radius: 50%;
+    box-shadow: 0 0 10px var(--accent-green);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+.tech-count { font-size: 11px; color: var(--text-muted); padding-top: 8px; border-top: 1px solid var(--border); }
+.tech-count strong { color: var(--accent-cyan); }
+
+.main-content { padding: 30px 40px; max-width: 1500px; }
+
+.page-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 30px; flex-wrap: wrap; gap: 15px;
+}
+
+.page-title h2 { font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+.page-title p { color: var(--text-secondary); font-size: 14px; }
+
+.header-badges { display: flex; gap: 10px; }
+
+.header-badge {
+    background: var(--bg-card); border: 1px solid var(--border);
+    padding: 8px 16px; border-radius: 20px;
+    font-size: 12px; color: var(--text-secondary);
+    display: flex; align-items: center; gap: 8px;
+}
+
+.header-badge i { color: var(--accent-cyan); }
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.metric-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.metric-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gradient-primary);
+}
+
+.metric-card.warn::before { background: var(--gradient-warning); }
+.metric-card.bad::before { background: var(--gradient-danger); }
+.metric-card.good::before { background: var(--gradient-success); }
+
+.metric-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-glow);
+    box-shadow: 0 8px 30px rgba(0, 212, 255, 0.1);
+}
+
+.metric-icon {
+    width: 44px; height: 44px;
+    background: rgba(0, 212, 255, 0.1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: var(--accent-cyan);
+    margin-bottom: 14px;
+}
+
+.metric-card.warn .metric-icon { background: rgba(255, 184, 0, 0.1); color: var(--accent-yellow); }
+.metric-card.bad .metric-icon { background: rgba(255, 56, 96, 0.1); color: var(--accent-red); }
+.metric-card.good .metric-icon { background: rgba(0, 255, 136, 0.1); color: var(--accent-green); }
+
+.metric-value { font-size: 28px; font-weight: 700; line-height: 1; margin-bottom: 6px; }
+.metric-card .metric-value { color: var(--accent-cyan); }
+.metric-card.warn .metric-value { color: var(--accent-yellow); }
+.metric-card.bad .metric-value { color: var(--accent-red); }
+.metric-card.good .metric-value { color: var(--accent-green); }
+
+.metric-label {
+    font-size: 11px; color: var(--text-muted);
+    text-transform: uppercase; letter-spacing: 1px;
+}
+
+.section {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 24px;
+}
+
+.section-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+}
+
+.section-title {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 15px; font-weight: 600;
+    color: var(--text-primary);
+    text-transform: uppercase; letter-spacing: 0.5px;
+}
+
+.section-title i { color: var(--accent-cyan); font-size: 18px; }
+
+.section-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+.tactic-row {
+    display: flex; align-items: center; gap: 16px;
+    padding: 10px 0;
+}
+
+.tactic-name {
+    width: 180px; flex-shrink: 0;
+    font-size: 13px; font-weight: 500;
+    display: flex; align-items: center; gap: 8px;
+}
+
+.tactic-name i { color: var(--text-muted); font-size: 11px; }
+
+.tactic-bar-track {
+    flex: 1;
+    background: var(--bg-primary);
+    border-radius: 6px;
+    overflow: hidden;
+    height: 22px;
+    border: 1px solid var(--border);
+    position: relative;
+}
+
+.tactic-bar-fill {
+    height: 100%;
+    background: var(--gradient-primary);
+    border-radius: 5px;
+    transition: width 1s ease-out;
+    display: flex; align-items: center;
+    padding: 0 10px;
+    font-size: 11px; font-weight: 600; color: white;
+}
+
+.tactic-bar-fill.low { background: var(--gradient-danger); }
+.tactic-bar-fill.medium { background: var(--gradient-warning); }
+.tactic-bar-fill.high { background: var(--gradient-success); }
+
+.tactic-count {
+    width: 90px; text-align: right;
+    color: var(--text-secondary); font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    flex-shrink: 0;
+}
+
+.tactic-count strong { color: var(--text-primary); }
+
+.critical-alert {
+    background: linear-gradient(135deg, rgba(255, 56, 96, 0.1) 0%, rgba(255, 184, 0, 0.05) 100%);
+    border: 1px solid rgba(255, 56, 96, 0.3);
+    border-left: 4px solid var(--accent-red);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.critical-alert-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+}
+
+.critical-alert-icon {
+    width: 36px; height: 36px;
+    background: rgba(255, 56, 96, 0.2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent-red); font-size: 16px;
+}
+
+.critical-alert-title { font-size: 15px; font-weight: 700; color: var(--accent-red); }
+.critical-alert-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 10px; }
+
+.critical-list { list-style: none; padding: 0; }
+.critical-list li {
+    padding: 8px 12px;
+    background: rgba(255, 56, 96, 0.05);
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 13px; color: var(--text-secondary);
+    display: flex; align-items: center; gap: 10px;
+}
+
+.critical-list li strong { color: var(--accent-red); font-family: 'JetBrains Mono', monospace; }
+
+.gap-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    border-left: 3px solid var(--accent-yellow);
+}
+
+.gap-item strong { color: var(--text-primary); }
+.gap-item span { color: var(--text-muted); font-size: 12px; }
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.data-table th {
+    background: var(--bg-primary);
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+.data-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+}
+
+.data-table tr:hover td { background: var(--bg-card-hover); }
+
+.tech-id-cell {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--accent-cyan);
+    font-weight: 600;
+}
+
+.rule-title-cell {
+    color: var(--text-primary);
+    font-weight: 500;
+    max-width: 400px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge.critical { background: rgba(255, 56, 96, 0.25); color: #ff7b72; }
+.badge.high { background: rgba(255, 56, 96, 0.15); color: var(--accent-red); }
+.badge.medium { background: rgba(255, 184, 0, 0.15); color: var(--accent-yellow); }
+.badge.low { background: rgba(0, 255, 136, 0.15); color: var(--accent-green); }
+.badge.informational { background: rgba(139, 148, 158, 0.15); color: var(--text-muted); }
+
+.priority-card {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 14px;
+    transition: all 0.2s;
+    border-left: 4px solid var(--accent-orange);
+}
+
+.priority-card:hover { border-color: var(--border-glow); transform: translateX(4px); }
+
+.priority-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 14px;
+}
+
+.priority-title { display: flex; align-items: center; gap: 12px; }
+
+.priority-rank {
+    background: var(--gradient-warning);
+    color: white;
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px;
+    flex-shrink: 0;
+}
+
+.priority-info h4 { font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 3px; }
+.priority-info p { font-size: 12px; color: var(--text-muted); }
+
+.priority-score-badge {
+    background: rgba(255, 123, 57, 0.15);
+    color: var(--accent-orange);
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-weight: 700; font-size: 12px;
+}
+
+.priority-details {
+    display: grid;
+    gap: 10px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+}
+
+.priority-detail {
+    display: flex; gap: 10px;
+    font-size: 12.5px; line-height: 1.6;
+}
+
+.priority-detail-label {
+    color: var(--accent-cyan);
+    font-weight: 600;
+    min-width: 130px;
+    flex-shrink: 0;
+}
+
+.priority-detail-content { color: var(--text-secondary); flex: 1; }
+
+.notice-card {
+    background: linear-gradient(135deg, var(--bg-card) 0%, rgba(168, 85, 247, 0.05) 100%);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+}
+
+.notice-info {
+    background: var(--bg-primary);
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    font-size: 13px; color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+.notice-info i { color: var(--accent-purple); margin-right: 8px; }
+
+.id-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.id-chip {
+    background: var(--bg-primary);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-secondary);
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px;
+}
+
+.id-chip.invalid { border-color: rgba(255, 56, 96, 0.3); }
+.id-chip strong { color: var(--accent-cyan); }
+.id-chip.invalid strong { color: var(--accent-red); }
+.id-chip .count {
+    background: rgba(0, 212, 255, 0.15);
+    color: var(--accent-cyan);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.dashboard-footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+@media (max-width: 968px) {
+    .app-container { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main-content { padding: 20px; }
+    .tactic-name { width: 130px; font-size: 12px; }
+    .tactic-count { width: 70px; font-size: 12px; }
+}
+/* ===== ATT&CK HEATMAP ===== */
+.heatmap-wrapper {
+    overflow-x: auto;
+    padding-bottom: 12px;
+    margin-top: 10px;
+}
+
+.heatmap-legend {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    background: var(--bg-primary);
+    border-radius: 10px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+}
+
+.legend-swatch.green { background: rgba(0, 255, 136, 0.5); border-color: var(--accent-green); }
+.legend-swatch.yellow { background: rgba(255, 184, 0, 0.5); border-color: var(--accent-yellow); }
+.legend-swatch.red { background: rgba(255, 56, 96, 0.4); border-color: var(--accent-red); }
+.legend-swatch.priority {
+    background: linear-gradient(45deg, rgba(255, 56, 96, 0.6), rgba(168, 85, 247, 0.6));
+    border-color: var(--accent-purple);
+}
+
+.heatmap-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.heatmap-stat {
+    background: var(--bg-primary);
+    padding: 14px;
+    border-radius: 10px;
+    border-left: 3px solid var(--accent-cyan);
+    text-align: center;
+}
+
+.heatmap-stat.green { border-left-color: var(--accent-green); }
+.heatmap-stat.yellow { border-left-color: var(--accent-yellow); }
+.heatmap-stat.red { border-left-color: var(--accent-red); }
+.heatmap-stat.priority { border-left-color: var(--accent-purple); }
+
+.heatmap-stat-value {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+}
+
+.heatmap-stat-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.heatmap-grid {
+    display: grid;
+    grid-template-columns: repeat(14, minmax(140px, 1fr));
+    gap: 8px;
+    min-width: 1400px;
+}
+
+.heatmap-column {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.heatmap-column-header {
+    background: var(--bg-primary);
+    padding: 10px 8px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid var(--accent-cyan);
+    margin-bottom: 4px;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.heatmap-column-header .tech-total {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.heatmap-cell {
+    padding: 8px 10px;
+    border-radius: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    border: 1px solid transparent;
+    min-height: 42px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.heatmap-cell:hover {
+    transform: scale(1.05);
+    z-index: 10;
+    box-shadow: 0 4px 20px rgba(0, 212, 255, 0.4);
+}
+
+.heatmap-cell.green {
+    background: rgba(0, 255, 136, 0.15);
+    border-color: rgba(0, 255, 136, 0.4);
+    color: var(--accent-green);
+}
+
+.heatmap-cell.yellow {
+    background: rgba(255, 184, 0, 0.15);
+    border-color: rgba(255, 184, 0, 0.4);
+    color: var(--accent-yellow);
+}
+
+.heatmap-cell.red {
+    background: rgba(255, 56, 96, 0.12);
+    border-color: rgba(255, 56, 96, 0.3);
+    color: var(--accent-red);
+}
+
+.heatmap-cell.priority {
+    box-shadow: inset 0 0 0 2px var(--accent-purple);
+}
+
+.heatmap-cell-name {
+    font-size: 9.5px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.3;
+    text-transform: none;
+    letter-spacing: 0;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.heatmap-cell-count {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+.heatmap-cell-priority-icon {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    font-size: 10px;
+    color: var(--accent-purple);
+}
+
+/* Tooltip */
+.heatmap-cell::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    border: 1px solid var(--border);
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+}
+
+.heatmap-cell:hover::after { opacity: 1; }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-icon"><i class="fas fa-shield-halved"></i></div>
+            <div class="logo-text">
+                <h1>SigmaSight</h1>
+                <p>Detection Intel</p>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Analysis</div>
+            <a class="nav-item" href="/"><i class="fas fa-microscope"></i> Rule Analyzer</a>
+            <a class="nav-item active"><i class="fas fa-chart-line"></i> Coverage Dashboard</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Intelligence</div>
+            <a class="nav-item"><i class="fas fa-brain"></i> AI Insights</a>
+            <a class="nav-item"><i class="fas fa-file-export"></i> Reports</a>
+        </div>
+
+        <div class="nav-section">
+            <div class="nav-title">Resources</div>
+            <a class="nav-item" href="https://attack.mitre.org" target="_blank"><i class="fas fa-external-link-alt"></i> MITRE ATT&CK</a>
+            <a class="nav-item" href="https://github.com/SigmaHQ/sigma" target="_blank"><i class="fab fa-github"></i> SigmaHQ</a>
+        </div>
+
+        <div class="sidebar-footer">
+            <div class="status-indicator">
+                <div class="status-dot"></div>
+                <span>Analysis Complete</span>
+            </div>
+            <div class="tech-count">
+                <strong>233</strong> techniques loaded
+            </div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <div class="page-header">
+            <div class="page-title">
+                <h2>Coverage Intelligence Dashboard</h2>
+                <p>Organization-wide detection coverage analysis against MITRE ATT&CK</p>
+            </div>
+            <div class="header-badges">
+                <div class="header-badge">
+                    <i class="fas fa-file-code"></i>
+                    <span>1183 Rules Analyzed</span>
+                </div>
+                <div class="header-badge">
+                    <i class="fas fa-circle-check" style="color: var(--accent-green);"></i>
+                    <span>99.6% Coverage</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-icon"><i class="fas fa-file-shield"></i></div>
+                <div class="metric-value">1183</div>
+                <div class="metric-label">Total Rules Parsed</div>
+            </div>
+            <div class="metric-card good">
+                <div class="metric-icon"><i class="fas fa-bullseye"></i></div>
+                <div class="metric-value">232 / 233</div>
+                <div class="metric-label">ATT&CK Techniques Mapped</div>
+            </div>
+            <div class="metric-card bad">
+                <div class="metric-icon"><i class="fas fa-triangle-exclamation"></i></div>
+                <div class="metric-value">1</div>
+                <div class="metric-label">Uncovered Techniques</div>
+            </div>
+            <div class="metric-card good">
+                <div class="metric-icon"><i class="fas fa-percent"></i></div>
+                <div class="metric-value">99.6%</div>
+                <div class="metric-label">Overall Coverage</div>
+            </div>
+            <div class="metric-card warn">
+                <div class="metric-icon"><i class="fas fa-circle-question"></i></div>
+                <div class="metric-value">11</div>
+                <div class="metric-label">Rules With Unmapped Tags</div>
+            </div>
+        </div>
+
+                <!-- ===== MITRE ATT&CK HEATMAP ===== -->
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title"><i class="fas fa-th"></i> MITRE ATT&CK Coverage Heatmap</div>
+                    <div class="section-subtitle">Visual matrix of 233 techniques across all 14 tactics • Hover for details</div>
+                </div>
+            </div>
+
+            <!-- Heatmap Stats -->
+            <div class="heatmap-stats">
+                <div class="heatmap-stat green">
+                    <div class="heatmap-stat-value">126</div>
+                    <div class="heatmap-stat-label">Well Covered</div>
+                </div>
+                <div class="heatmap-stat yellow">
+                    <div class="heatmap-stat-value">106</div>
+                    <div class="heatmap-stat-label">Weak Coverage</div>
+                </div>
+                <div class="heatmap-stat red">
+                    <div class="heatmap-stat-value">1</div>
+                    <div class="heatmap-stat-label">Zero Coverage</div>
+                </div>
+                <div class="heatmap-stat priority">
+                    <div class="heatmap-stat-value">0</div>
+                    <div class="heatmap-stat-label">Priority Blind Spots</div>
+                </div>
+                <div class="heatmap-stat">
+                    <div class="heatmap-stat-value">99.6%</div>
+                    <div class="heatmap-stat-label">Overall Coverage</div>
+                </div>
+            </div>
+
+            <!-- Legend -->
+            <div class="heatmap-legend">
+                <div class="legend-item">
+                    <div class="legend-swatch green"></div>
+                    <span>Well Covered (3+ rules)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-swatch yellow"></div>
+                    <span>Weak Coverage (1-2 rules)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-swatch red"></div>
+                    <span>Zero Coverage</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-swatch priority"></div>
+                    <span>🔥 High Real-World Priority</span>
+                </div>
+            </div>
+
+            <!-- Grid -->
+            <div class="heatmap-wrapper">
+                <div class="heatmap-grid">
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Reconnaissance
+                            <div class="tech-total">3 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1590.001 — Domain Properties • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1590.001
+                            <div class="heatmap-cell-name">Domain Properties</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1593.003 — Code Repositories • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1593.003
+                            <div class="heatmap-cell-name">Code Repositories</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1595 — Active Scanning • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1595
+                            <div class="heatmap-cell-name">Active Scanning</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Resource Development
+                            <div class="tech-total">5 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell red "
+                             data-tooltip="T1583 — Acquire Infrastructure • 0 rule(s)">
+                            
+                            <span class="heatmap-cell-count">0</span>
+                            T1583
+                            <div class="heatmap-cell-name">Acquire Infrastructure</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1587 — Develop Capabilities • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1587
+                            <div class="heatmap-cell-name">Develop Capabilities</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1608 — Stage Capabilities • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1608
+                            <div class="heatmap-cell-name">Stage Capabilities</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1587.001 — Malware • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1587.001
+                            <div class="heatmap-cell-name">Malware</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1588.002 — Tool • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1588.002
+                            <div class="heatmap-cell-name">Tool</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Initial Access
+                            <div class="tech-total">5 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1195.002 — Compromise Software Supply Chain • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1195.002
+                            <div class="heatmap-cell-name">Compromise Software Supply Chain</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1133 — External Remote Services • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1133
+                            <div class="heatmap-cell-name">External Remote Services</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1566 — Phishing • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1566
+                            <div class="heatmap-cell-name">Phishing</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1190 — Exploit Public-Facing Application • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1190
+                            <div class="heatmap-cell-name">Exploit Public-Facing Application</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green priority"
+                             data-tooltip="T1566.001 — Spearphishing Attachment • 7 rule(s)">
+                            <i class="fas fa-fire heatmap-cell-priority-icon"></i>
+                            <span class="heatmap-cell-count">7</span>
+                            T1566.001
+                            <div class="heatmap-cell-name">Spearphishing Attachment</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Execution
+                            <div class="tech-total">15 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1204.001 — Malicious Link • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1204.001
+                            <div class="heatmap-cell-name">Malicious Link</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1569 — System Services • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1569
+                            <div class="heatmap-cell-name">System Services</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1059.006 — Python • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1059.006
+                            <div class="heatmap-cell-name">Python</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1204 — User Execution • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1204
+                            <div class="heatmap-cell-name">User Execution</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1204.004 — Malicious Copy and Paste • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1204.004
+                            <div class="heatmap-cell-name">Malicious Copy and Paste</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1106 — Native API • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1106
+                            <div class="heatmap-cell-name">Native API</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1203 — Exploitation for Client Execution • 6 rule(s)">
+                            
+                            <span class="heatmap-cell-count">6</span>
+                            T1203
+                            <div class="heatmap-cell-name">Exploitation for Client Execution</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1569.002 — Service Execution • 8 rule(s)">
+                            
+                            <span class="heatmap-cell-count">8</span>
+                            T1569.002
+                            <div class="heatmap-cell-name">Service Execution</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1204.002 — Malicious File • 9 rule(s)">
+                            
+                            <span class="heatmap-cell-count">9</span>
+                            T1204.002
+                            <div class="heatmap-cell-name">Malicious File</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1059.005 — Visual Basic • 14 rule(s)">
+                            
+                            <span class="heatmap-cell-count">14</span>
+                            T1059.005
+                            <div class="heatmap-cell-name">Visual Basic</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1059.007 — JavaScript • 14 rule(s)">
+                            
+                            <span class="heatmap-cell-count">14</span>
+                            T1059.007
+                            <div class="heatmap-cell-name">JavaScript</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1059.003 — Windows Command Shell • 19 rule(s)">
+                            
+                            <span class="heatmap-cell-count">19</span>
+                            T1059.003
+                            <div class="heatmap-cell-name">Windows Command Shell</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1047 — Windows Management Instrumentation • 35 rule(s)">
+                            
+                            <span class="heatmap-cell-count">35</span>
+                            T1047
+                            <div class="heatmap-cell-name">Windows Management Instrumentation</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1059 — Command and Scripting Interpreter • 46 rule(s)">
+                            
+                            <span class="heatmap-cell-count">46</span>
+                            T1059
+                            <div class="heatmap-cell-name">Command and Scripting Interpreter</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green priority"
+                             data-tooltip="T1059.001 — PowerShell • 78 rule(s)">
+                            <i class="fas fa-fire heatmap-cell-priority-icon"></i>
+                            <span class="heatmap-cell-count">78</span>
+                            T1059.001
+                            <div class="heatmap-cell-name">PowerShell</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Persistence
+                            <div class="tech-total">33 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1053.002 — At • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1053.002
+                            <div class="heatmap-cell-name">At</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1078.002 — Domain Accounts • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1078.002
+                            <div class="heatmap-cell-name">Domain Accounts</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1505.002 — Transport Agent • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1505.002
+                            <div class="heatmap-cell-name">Transport Agent</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1505.004 — IIS Components • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1505.004
+                            <div class="heatmap-cell-name">IIS Components</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1505.005 — Terminal Services DLL • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1505.005
+                            <div class="heatmap-cell-name">Terminal Services DLL</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1542.001 — System Firmware • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1542.001
+                            <div class="heatmap-cell-name">System Firmware</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1542.003 — Bootkit • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1542.003
+                            <div class="heatmap-cell-name">Bootkit</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1546.002 — Screensaver • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1546.002
+                            <div class="heatmap-cell-name">Screensaver</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1546.015 — Component Object Model Hijacking • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1546.015
+                            <div class="heatmap-cell-name">Component Object Model Hijacking</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1547.002 — Authentication Package • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1547.002
+                            <div class="heatmap-cell-name">Authentication Package</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1547.010 — Port Monitors • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1547.010
+                            <div class="heatmap-cell-name">Port Monitors</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1547.014 — Active Setup • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1547.014
+                            <div class="heatmap-cell-name">Active Setup</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1574.007 — Path Interception by PATH Environment Variable • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1574.007
+                            <div class="heatmap-cell-name">Path Interception by PATH Environment Variable</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1574.008 — Path Interception by Search Order Hijacking • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1574.008
+                            <div class="heatmap-cell-name">Path Interception by Search Order Hijacking</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1037.001 — Logon Script (Windows) • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1037.001
+                            <div class="heatmap-cell-name">Logon Script (Windows)</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1176.001 — Browser Extensions • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1176.001
+                            <div class="heatmap-cell-name">Browser Extensions</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1543 — Create or Modify System Process • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1543
+                            <div class="heatmap-cell-name">Create or Modify System Process</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1546.007 — Netsh Helper DLL • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1546.007
+                            <div class="heatmap-cell-name">Netsh Helper DLL</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1546.011 — Application Shimming • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1546.011
+                            <div class="heatmap-cell-name">Application Shimming</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1547 — Boot or Logon Autostart Execution • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1547
+                            <div class="heatmap-cell-name">Boot or Logon Autostart Execution</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1574 — Hijack Execution Flow • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1574
+                            <div class="heatmap-cell-name">Hijack Execution Flow</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1053 — Scheduled Task/Job • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1053
+                            <div class="heatmap-cell-name">Scheduled Task/Job</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1136.001 — Local Account • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1136.001
+                            <div class="heatmap-cell-name">Local Account</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1546.001 — Change Default File Association • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1546.001
+                            <div class="heatmap-cell-name">Change Default File Association</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1546.003 — Windows Management Instrumentation Event Subscription • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1546.003
+                            <div class="heatmap-cell-name">Windows Management Instrumentation Event Subscription</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1098 — Account Manipulation • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1098
+                            <div class="heatmap-cell-name">Account Manipulation</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1546.008 — Accessibility Features • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1546.008
+                            <div class="heatmap-cell-name">Accessibility Features</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1547.001 — Registry Run Keys / Startup Folder • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1547.001
+                            <div class="heatmap-cell-name">Registry Run Keys / Startup Folder</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1505.003 — Web Shell • 7 rule(s)">
+                            
+                            <span class="heatmap-cell-count">7</span>
+                            T1505.003
+                            <div class="heatmap-cell-name">Web Shell</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1574.011 — Services Registry Permissions Weakness • 7 rule(s)">
+                            
+                            <span class="heatmap-cell-count">7</span>
+                            T1574.011
+                            <div class="heatmap-cell-name">Services Registry Permissions Weakness</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1574.001 — DLL Search Order Hijacking • 9 rule(s)">
+                            
+                            <span class="heatmap-cell-count">9</span>
+                            T1574.001
+                            <div class="heatmap-cell-name">DLL Search Order Hijacking</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1543.003 — Windows Service • 13 rule(s)">
+                            
+                            <span class="heatmap-cell-count">13</span>
+                            T1543.003
+                            <div class="heatmap-cell-name">Windows Service</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green priority"
+                             data-tooltip="T1053.005 — Scheduled Task • 22 rule(s)">
+                            <i class="fas fa-fire heatmap-cell-priority-icon"></i>
+                            <span class="heatmap-cell-count">22</span>
+                            T1053.005
+                            <div class="heatmap-cell-name">Scheduled Task</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Privilege Escalation
+                            <div class="tech-total">6 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1546 — Event Triggered Execution • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1546
+                            <div class="heatmap-cell-name">Event Triggered Execution</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1689 — Abuse Elevation Control Mechanism • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1689
+                            <div class="heatmap-cell-name">Abuse Elevation Control Mechanism</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1574.005 — Executable Installer File Permissions Weakness • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1574.005
+                            <div class="heatmap-cell-name">Executable Installer File Permissions Weakness</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1068 — Exploitation for Privilege Escalation • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1068
+                            <div class="heatmap-cell-name">Exploitation for Privilege Escalation</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1548 — Abuse Elevation Control Mechanism • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1548
+                            <div class="heatmap-cell-name">Abuse Elevation Control Mechanism</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1548.002 — Bypass User Account Control • 30 rule(s)">
+                            
+                            <span class="heatmap-cell-count">30</span>
+                            T1548.002
+                            <div class="heatmap-cell-name">Bypass User Account Control</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Defense Evasion
+                            <div class="tech-total">62 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow priority"
+                             data-tooltip="T1078 — Valid Accounts • 1 rule(s)">
+                            <i class="fas fa-fire heatmap-cell-priority-icon"></i>
+                            <span class="heatmap-cell-count">1</span>
+                            T1078
+                            <div class="heatmap-cell-name">Valid Accounts</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1027.003 — Steganography • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1027.003
+                            <div class="heatmap-cell-name">Steganography</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1027.009 — Embedded Payloads • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1027.009
+                            <div class="heatmap-cell-name">Embedded Payloads</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1036.004 — Masquerade Task or Service • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1036.004
+                            <div class="heatmap-cell-name">Masquerade Task or Service</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1036.007 — Double File Extension • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1036.007
+                            <div class="heatmap-cell-name">Double File Extension</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1070.003 — Clear Command History • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1070.003
+                            <div class="heatmap-cell-name">Clear Command History</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1070.005 — Network Share Connection Removal • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1070.005
+                            <div class="heatmap-cell-name">Network Share Connection Removal</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1134.004 — Parent PID Spoofing • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1134.004
+                            <div class="heatmap-cell-name">Parent PID Spoofing</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1211 — Exploitation for Defense Evasion • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1211
+                            <div class="heatmap-cell-name">Exploitation for Defense Evasion</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1218.002 — Control Panel • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1218.002
+                            <div class="heatmap-cell-name">Control Panel</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1218.014 — MMC • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1218.014
+                            <div class="heatmap-cell-name">MMC</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1553 — Subvert Trust Controls • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1553
+                            <div class="heatmap-cell-name">Subvert Trust Controls</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1553.005 — Mark-of-the-Web Bypass • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1553.005
+                            <div class="heatmap-cell-name">Mark-of-the-Web Bypass</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1564.006 — Run Virtual Instance • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1564.006
+                            <div class="heatmap-cell-name">Run Virtual Instance</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1620 — Reflective Code Loading • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1620
+                            <div class="heatmap-cell-name">Reflective Code Loading</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1622 — Debugger Evasion • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1622
+                            <div class="heatmap-cell-name">Debugger Evasion</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1036.002 — Right-to-Left Override • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1036.002
+                            <div class="heatmap-cell-name">Right-to-Left Override</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1055.012 — Process Hollowing • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1055.012
+                            <div class="heatmap-cell-name">Process Hollowing</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1134 — Access Token Manipulation • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1134
+                            <div class="heatmap-cell-name">Access Token Manipulation</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1216.001 — PubPrn • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1216.001
+                            <div class="heatmap-cell-name">PubPrn</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1218.013 — Mavinject • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1218.013
+                            <div class="heatmap-cell-name">Mavinject</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1222.001 — Windows File and Directory Permissions Modification • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1222.001
+                            <div class="heatmap-cell-name">Windows File and Directory Permissions Modification</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1484.001 — Group Policy Modification • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1484.001
+                            <div class="heatmap-cell-name">Group Policy Modification</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1550.003 — Pass the Ticket • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1550.003
+                            <div class="heatmap-cell-name">Pass the Ticket</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1564.002 — Hidden Users • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1564.002
+                            <div class="heatmap-cell-name">Hidden Users</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1027.005 — Indicator Removal from Tools • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1027.005
+                            <div class="heatmap-cell-name">Indicator Removal from Tools</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1134.003 — Make and Impersonate Token • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1134.003
+                            <div class="heatmap-cell-name">Make and Impersonate Token</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1218.003 — CMSTP • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1218.003
+                            <div class="heatmap-cell-name">CMSTP</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1218.009 — Regsvcs/Regasm • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1218.009
+                            <div class="heatmap-cell-name">Regsvcs/Regasm</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1564.001 — Hidden Files and Directories • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1564.001
+                            <div class="heatmap-cell-name">Hidden Files and Directories</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1027.004 — Compile After Delivery • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1027.004
+                            <div class="heatmap-cell-name">Compile After Delivery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1134.001 — Token Impersonation/Theft • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1134.001
+                            <div class="heatmap-cell-name">Token Impersonation/Theft</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1134.002 — Create Process with Token • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1134.002
+                            <div class="heatmap-cell-name">Create Process with Token</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1220 — XSL Script Processing • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1220
+                            <div class="heatmap-cell-name">XSL Script Processing</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1553.004 — Install Root Certificate • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1553.004
+                            <div class="heatmap-cell-name">Install Root Certificate</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1564 — Hide Artifacts • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1564
+                            <div class="heatmap-cell-name">Hide Artifacts</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green priority"
+                             data-tooltip="T1055.001 — Dynamic-link Library Injection • 5 rule(s)">
+                            <i class="fas fa-fire heatmap-cell-priority-icon"></i>
+                            <span class="heatmap-cell-count">5</span>
+                            T1055.001
+                            <div class="heatmap-cell-name">Dynamic-link Library Injection</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1027.010 — Command Obfuscation • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1027.010
+                            <div class="heatmap-cell-name">Command Obfuscation</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1070.004 — File Deletion • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1070.004
+                            <div class="heatmap-cell-name">File Deletion</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1218.001 — Compiled HTML File • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1218.001
+                            <div class="heatmap-cell-name">Compiled HTML File</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1140 — Deobfuscate/Decode Files or Information • 6 rule(s)">
+                            
+                            <span class="heatmap-cell-count">6</span>
+                            T1140
+                            <div class="heatmap-cell-name">Deobfuscate/Decode Files or Information</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1197 — BITS Jobs • 6 rule(s)">
+                            
+                            <span class="heatmap-cell-count">6</span>
+                            T1197
+                            <div class="heatmap-cell-name">BITS Jobs</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1218.005 — Mshta • 6 rule(s)">
+                            
+                            <span class="heatmap-cell-count">6</span>
+                            T1218.005
+                            <div class="heatmap-cell-name">Mshta</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1686.003 — Firewall Rule Modification • 6 rule(s)">
+                            
+                            <span class="heatmap-cell-count">6</span>
+                            T1686.003
+                            <div class="heatmap-cell-name">Firewall Rule Modification</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1070 — Indicator Removal • 7 rule(s)">
+                            
+                            <span class="heatmap-cell-count">7</span>
+                            T1070
+                            <div class="heatmap-cell-name">Indicator Removal</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1218.007 — Msiexec • 7 rule(s)">
+                            
+                            <span class="heatmap-cell-count">7</span>
+                            T1218.007
+                            <div class="heatmap-cell-name">Msiexec</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1564.003 — Hidden Window • 7 rule(s)">
+                            
+                            <span class="heatmap-cell-count">7</span>
+                            T1564.003
+                            <div class="heatmap-cell-name">Hidden Window</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1036.005 — Match Legitimate Name or Location • 8 rule(s)">
+                            
+                            <span class="heatmap-cell-count">8</span>
+                            T1036.005
+                            <div class="heatmap-cell-name">Match Legitimate Name or Location</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1218.008 — Odbcconf • 8 rule(s)">
+                            
+                            <span class="heatmap-cell-count">8</span>
+                            T1218.008
+                            <div class="heatmap-cell-name">Odbcconf</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1055 — Process Injection • 12 rule(s)">
+                            
+                            <span class="heatmap-cell-count">12</span>
+                            T1055
+                            <div class="heatmap-cell-name">Process Injection</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1216 — System Script Proxy Execution • 12 rule(s)">
+                            
+                            <span class="heatmap-cell-count">12</span>
+                            T1216
+                            <div class="heatmap-cell-name">System Script Proxy Execution</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1564.004 — NTFS File Attributes • 12 rule(s)">
+                            
+                            <span class="heatmap-cell-count">12</span>
+                            T1564.004
+                            <div class="heatmap-cell-name">NTFS File Attributes</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1218.010 — Regsvr32 • 14 rule(s)">
+                            
+                            <span class="heatmap-cell-count">14</span>
+                            T1218.010
+                            <div class="heatmap-cell-name">Regsvr32</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1127 — Trusted Developer Utilities Proxy Execution • 17 rule(s)">
+                            
+                            <span class="heatmap-cell-count">17</span>
+                            T1127
+                            <div class="heatmap-cell-name">Trusted Developer Utilities Proxy Execution</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1036.003 — Rename System Utilities • 19 rule(s)">
+                            
+                            <span class="heatmap-cell-count">19</span>
+                            T1036.003
+                            <div class="heatmap-cell-name">Rename System Utilities</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1112 — Modify Registry • 20 rule(s)">
+                            
+                            <span class="heatmap-cell-count">20</span>
+                            T1112
+                            <div class="heatmap-cell-name">Modify Registry</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green priority"
+                             data-tooltip="T1218.011 — Rundll32 • 21 rule(s)">
+                            <i class="fas fa-fire heatmap-cell-priority-icon"></i>
+                            <span class="heatmap-cell-count">21</span>
+                            T1218.011
+                            <div class="heatmap-cell-name">Rundll32</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1036 — Masquerading • 32 rule(s)">
+                            
+                            <span class="heatmap-cell-count">32</span>
+                            T1036
+                            <div class="heatmap-cell-name">Masquerading</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green priority"
+                             data-tooltip="T1027 — Obfuscated Files or Information • 33 rule(s)">
+                            <i class="fas fa-fire heatmap-cell-priority-icon"></i>
+                            <span class="heatmap-cell-count">33</span>
+                            T1027
+                            <div class="heatmap-cell-name">Obfuscated Files or Information</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1202 — Indirect Command Execution • 36 rule(s)">
+                            
+                            <span class="heatmap-cell-count">36</span>
+                            T1202
+                            <div class="heatmap-cell-name">Indirect Command Execution</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1685 — Hide Artifacts • 56 rule(s)">
+                            
+                            <span class="heatmap-cell-count">56</span>
+                            T1685
+                            <div class="heatmap-cell-name">Hide Artifacts</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1218 — System Binary Proxy Execution • 111 rule(s)">
+                            
+                            <span class="heatmap-cell-count">111</span>
+                            T1218
+                            <div class="heatmap-cell-name">System Binary Proxy Execution</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Credential Access
+                            <div class="tech-total">28 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1003.006 — DCSync • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1003.006
+                            <div class="heatmap-cell-name">DCSync</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1110.001 — Password Guessing • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1110.001
+                            <div class="heatmap-cell-name">Password Guessing</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1110.002 — Password Cracking • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1110.002
+                            <div class="heatmap-cell-name">Password Cracking</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1212 — Exploitation for Credential Access • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1212
+                            <div class="heatmap-cell-name">Exploitation for Credential Access</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1110 — Brute Force • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1110
+                            <div class="heatmap-cell-name">Brute Force</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1187 — Forced Authentication • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1187
+                            <div class="heatmap-cell-name">Forced Authentication</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1539 — Steal Web Session Cookie • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1539
+                            <div class="heatmap-cell-name">Steal Web Session Cookie</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1552 — Unsecured Credentials • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1552
+                            <div class="heatmap-cell-name">Unsecured Credentials</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1555.004 — Windows Credential Manager • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1555.004
+                            <div class="heatmap-cell-name">Windows Credential Manager</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1556.002 — Password Filter DLL • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1556.002
+                            <div class="heatmap-cell-name">Password Filter DLL</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1557 — Adversary-in-the-Middle • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1557
+                            <div class="heatmap-cell-name">Adversary-in-the-Middle</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1649 — Steal or Forge Authentication Certificates • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1649
+                            <div class="heatmap-cell-name">Steal or Forge Authentication Certificates</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1003.004 — LSA Secrets • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1003.004
+                            <div class="heatmap-cell-name">LSA Secrets</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1528 — Steal Application Access Token • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1528
+                            <div class="heatmap-cell-name">Steal Application Access Token</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1552.002 — Credentials in Registry • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1552.002
+                            <div class="heatmap-cell-name">Credentials in Registry</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1552.004 — Private Keys • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1552.004
+                            <div class="heatmap-cell-name">Private Keys</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1555 — Credentials from Password Stores • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1555
+                            <div class="heatmap-cell-name">Credentials from Password Stores</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1003.005 — Cached Domain Credentials • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1003.005
+                            <div class="heatmap-cell-name">Cached Domain Credentials</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1040 — Network Sniffing • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1040
+                            <div class="heatmap-cell-name">Network Sniffing</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1552.006 — Group Policy Preferences • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1552.006
+                            <div class="heatmap-cell-name">Group Policy Preferences</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1555.003 — Credentials from Web Browsers • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1555.003
+                            <div class="heatmap-cell-name">Credentials from Web Browsers</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1557.001 — LLMNR/NBT-NS Poisoning and SMB Relay • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1557.001
+                            <div class="heatmap-cell-name">LLMNR/NBT-NS Poisoning and SMB Relay</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1558.003 — Kerberoasting • 6 rule(s)">
+                            
+                            <span class="heatmap-cell-count">6</span>
+                            T1558.003
+                            <div class="heatmap-cell-name">Kerberoasting</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1552.001 — Credentials In Files • 7 rule(s)">
+                            
+                            <span class="heatmap-cell-count">7</span>
+                            T1552.001
+                            <div class="heatmap-cell-name">Credentials In Files</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1003.002 — Security Account Manager • 10 rule(s)">
+                            
+                            <span class="heatmap-cell-count">10</span>
+                            T1003.002
+                            <div class="heatmap-cell-name">Security Account Manager</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1003.003 — NTDS • 11 rule(s)">
+                            
+                            <span class="heatmap-cell-count">11</span>
+                            T1003.003
+                            <div class="heatmap-cell-name">NTDS</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1003 — OS Credential Dumping • 14 rule(s)">
+                            
+                            <span class="heatmap-cell-count">14</span>
+                            T1003
+                            <div class="heatmap-cell-name">OS Credential Dumping</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green priority"
+                             data-tooltip="T1003.001 — LSASS Memory • 30 rule(s)">
+                            <i class="fas fa-fire heatmap-cell-priority-icon"></i>
+                            <span class="heatmap-cell-count">30</span>
+                            T1003.001
+                            <div class="heatmap-cell-name">LSASS Memory</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Discovery
+                            <div class="tech-total">27 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1069 — Permission Groups Discovery • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1069
+                            <div class="heatmap-cell-name">Permission Groups Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1120 — Peripheral Device Discovery • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1120
+                            <div class="heatmap-cell-name">Peripheral Device Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1201 — Password Policy Discovery • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1201
+                            <div class="heatmap-cell-name">Password Policy Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1526 — Cloud Service Discovery • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1526
+                            <div class="heatmap-cell-name">Cloud Service Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1007 — System Service Discovery • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1007
+                            <div class="heatmap-cell-name">System Service Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1049 — System Network Connections Discovery • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1049
+                            <div class="heatmap-cell-name">System Network Connections Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1124 — System Time Discovery • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1124
+                            <div class="heatmap-cell-name">System Time Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1217 — Browser Information Discovery • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1217
+                            <div class="heatmap-cell-name">Browser Information Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1518 — Software Discovery • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1518
+                            <div class="heatmap-cell-name">Software Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1518.001 — Security Software Discovery • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1518.001
+                            <div class="heatmap-cell-name">Security Software Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1614.001 — System Language Discovery • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1614.001
+                            <div class="heatmap-cell-name">System Language Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1057 — Process Discovery • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1057
+                            <div class="heatmap-cell-name">Process Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1016 — System Network Configuration Discovery • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1016
+                            <div class="heatmap-cell-name">System Network Configuration Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1069.001 — Local Groups • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1069.001
+                            <div class="heatmap-cell-name">Local Groups</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1135 — Network Share Discovery • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1135
+                            <div class="heatmap-cell-name">Network Share Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1615 — Group Policy Discovery • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1615
+                            <div class="heatmap-cell-name">Group Policy Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1012 — Query Registry • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1012
+                            <div class="heatmap-cell-name">Query Registry</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1083 — File and Directory Discovery • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1083
+                            <div class="heatmap-cell-name">File and Directory Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1087.001 — Local Account • 6 rule(s)">
+                            
+                            <span class="heatmap-cell-count">6</span>
+                            T1087.001
+                            <div class="heatmap-cell-name">Local Account</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1046 — Network Service Discovery • 7 rule(s)">
+                            
+                            <span class="heatmap-cell-count">7</span>
+                            T1046
+                            <div class="heatmap-cell-name">Network Service Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1069.002 — Domain Groups • 7 rule(s)">
+                            
+                            <span class="heatmap-cell-count">7</span>
+                            T1069.002
+                            <div class="heatmap-cell-name">Domain Groups</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1018 — Remote System Discovery • 10 rule(s)">
+                            
+                            <span class="heatmap-cell-count">10</span>
+                            T1018
+                            <div class="heatmap-cell-name">Remote System Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1087 — Account Discovery • 10 rule(s)">
+                            
+                            <span class="heatmap-cell-count">10</span>
+                            T1087
+                            <div class="heatmap-cell-name">Account Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1087.002 — Domain Account • 11 rule(s)">
+                            
+                            <span class="heatmap-cell-count">11</span>
+                            T1087.002
+                            <div class="heatmap-cell-name">Domain Account</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1482 — Domain Trust Discovery • 11 rule(s)">
+                            
+                            <span class="heatmap-cell-count">11</span>
+                            T1482
+                            <div class="heatmap-cell-name">Domain Trust Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1082 — System Information Discovery • 14 rule(s)">
+                            
+                            <span class="heatmap-cell-count">14</span>
+                            T1082
+                            <div class="heatmap-cell-name">System Information Discovery</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1033 — System Owner/User Discovery • 16 rule(s)">
+                            
+                            <span class="heatmap-cell-count">16</span>
+                            T1033
+                            <div class="heatmap-cell-name">System Owner/User Discovery</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Lateral Movement
+                            <div class="tech-total">11 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1021.005 — VNC • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1021.005
+                            <div class="heatmap-cell-name">VNC</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1570 — Lateral Tool Transfer • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1570
+                            <div class="heatmap-cell-name">Lateral Tool Transfer</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1021.004 — SSH • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1021.004
+                            <div class="heatmap-cell-name">SSH</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1563.002 — RDP Hijacking • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1563.002
+                            <div class="heatmap-cell-name">RDP Hijacking</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1072 — Software Deployment Tools • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1072
+                            <div class="heatmap-cell-name">Software Deployment Tools</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1210 — Exploitation of Remote Services • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1210
+                            <div class="heatmap-cell-name">Exploitation of Remote Services</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1021 — Remote Services • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1021
+                            <div class="heatmap-cell-name">Remote Services</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1021.006 — Windows Remote Management • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1021.006
+                            <div class="heatmap-cell-name">Windows Remote Management</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1021.003 — Distributed Component Object Model • 6 rule(s)">
+                            
+                            <span class="heatmap-cell-count">6</span>
+                            T1021.003
+                            <div class="heatmap-cell-name">Distributed Component Object Model</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green priority"
+                             data-tooltip="T1021.001 — Remote Desktop Protocol • 7 rule(s)">
+                            <i class="fas fa-fire heatmap-cell-priority-icon"></i>
+                            <span class="heatmap-cell-count">7</span>
+                            T1021.001
+                            <div class="heatmap-cell-name">Remote Desktop Protocol</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1021.002 — SMB/Windows Admin Shares • 8 rule(s)">
+                            
+                            <span class="heatmap-cell-count">8</span>
+                            T1021.002
+                            <div class="heatmap-cell-name">SMB/Windows Admin Shares</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Collection
+                            <div class="tech-total">12 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1039 — Data from Network Shared Drive • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1039
+                            <div class="heatmap-cell-name">Data from Network Shared Drive</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1056.002 — GUI Input Capture • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1056.002
+                            <div class="heatmap-cell-name">GUI Input Capture</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1074.001 — Local Data Staging • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1074.001
+                            <div class="heatmap-cell-name">Local Data Staging</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1114 — Email Collection • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1114
+                            <div class="heatmap-cell-name">Email Collection</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1113 — Screen Capture • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1113
+                            <div class="heatmap-cell-name">Screen Capture</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1115 — Clipboard Data • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1115
+                            <div class="heatmap-cell-name">Clipboard Data</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1119 — Automated Collection • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1119
+                            <div class="heatmap-cell-name">Automated Collection</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1123 — Audio Capture • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1123
+                            <div class="heatmap-cell-name">Audio Capture</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1185 — Browser Session Hijacking • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1185
+                            <div class="heatmap-cell-name">Browser Session Hijacking</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1560 — Archive Collected Data • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1560
+                            <div class="heatmap-cell-name">Archive Collected Data</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1005 — Data from Local System • 6 rule(s)">
+                            
+                            <span class="heatmap-cell-count">6</span>
+                            T1005
+                            <div class="heatmap-cell-name">Data from Local System</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1560.001 — Archive via Utility • 10 rule(s)">
+                            
+                            <span class="heatmap-cell-count">10</span>
+                            T1560.001
+                            <div class="heatmap-cell-name">Archive via Utility</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Command and Control
+                            <div class="tech-total">14 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1071.004 — DNS • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1071.004
+                            <div class="heatmap-cell-name">DNS</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1090.003 — Multi-hop Proxy • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1090.003
+                            <div class="heatmap-cell-name">Multi-hop Proxy</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1095 — Non-Application Layer Protocol • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1095
+                            <div class="heatmap-cell-name">Non-Application Layer Protocol</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1102.002 — Bidirectional Communication • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1102.002
+                            <div class="heatmap-cell-name">Bidirectional Communication</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1071 — Application Layer Protocol • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1071
+                            <div class="heatmap-cell-name">Application Layer Protocol</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1102 — Web Service • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1102
+                            <div class="heatmap-cell-name">Web Service</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1132.001 — Standard Encoding • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1132.001
+                            <div class="heatmap-cell-name">Standard Encoding</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1071.001 — Web Protocols • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1071.001
+                            <div class="heatmap-cell-name">Web Protocols</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1090.001 — Internal Proxy • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1090.001
+                            <div class="heatmap-cell-name">Internal Proxy</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1219 — Remote Access Software • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1219
+                            <div class="heatmap-cell-name">Remote Access Software</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1090 — Proxy • 9 rule(s)">
+                            
+                            <span class="heatmap-cell-count">9</span>
+                            T1090
+                            <div class="heatmap-cell-name">Proxy</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1572 — Protocol Tunneling • 9 rule(s)">
+                            
+                            <span class="heatmap-cell-count">9</span>
+                            T1572
+                            <div class="heatmap-cell-name">Protocol Tunneling</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1219.002 — Remote Desktop Software • 20 rule(s)">
+                            
+                            <span class="heatmap-cell-count">20</span>
+                            T1219.002
+                            <div class="heatmap-cell-name">Remote Desktop Software</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green priority"
+                             data-tooltip="T1105 — Ingress Tool Transfer • 41 rule(s)">
+                            <i class="fas fa-fire heatmap-cell-priority-icon"></i>
+                            <span class="heatmap-cell-count">41</span>
+                            T1105
+                            <div class="heatmap-cell-name">Ingress Tool Transfer</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Exfiltration
+                            <div class="tech-total">5 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1048.001 — Exfiltration Over Symmetric Encrypted Non-C2 Protocol • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1048.001
+                            <div class="heatmap-cell-name">Exfiltration Over Symmetric Encrypted Non-C2 Protocol</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1048.003 — Exfiltration Over Unencrypted Non-C2 Protocol • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1048.003
+                            <div class="heatmap-cell-name">Exfiltration Over Unencrypted Non-C2 Protocol</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1567 — Exfiltration Over Web Service • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1567
+                            <div class="heatmap-cell-name">Exfiltration Over Web Service</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1567.002 — Exfiltration to Cloud Storage • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1567.002
+                            <div class="heatmap-cell-name">Exfiltration to Cloud Storage</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1048 — Exfiltration Over Alternative Protocol • 5 rule(s)">
+                            
+                            <span class="heatmap-cell-count">5</span>
+                            T1048
+                            <div class="heatmap-cell-name">Exfiltration Over Alternative Protocol</div>
+                        </div>
+                        
+                    </div>
+                    
+                    <div class="heatmap-column">
+                        <div class="heatmap-column-header">
+                            Impact
+                            <div class="tech-total">7 techniques</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1491.001 — Internal Defacement • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1491.001
+                            <div class="heatmap-cell-name">Internal Defacement</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1496 — Resource Hijacking • 1 rule(s)">
+                            
+                            <span class="heatmap-cell-count">1</span>
+                            T1496
+                            <div class="heatmap-cell-name">Resource Hijacking</div>
+                        </div>
+                        
+                        <div class="heatmap-cell yellow "
+                             data-tooltip="T1529 — System Shutdown/Reboot • 2 rule(s)">
+                            
+                            <span class="heatmap-cell-count">2</span>
+                            T1529
+                            <div class="heatmap-cell-name">System Shutdown/Reboot</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1486 — Data Encrypted for Impact • 3 rule(s)">
+                            
+                            <span class="heatmap-cell-count">3</span>
+                            T1486
+                            <div class="heatmap-cell-name">Data Encrypted for Impact</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1485 — Data Destruction • 4 rule(s)">
+                            
+                            <span class="heatmap-cell-count">4</span>
+                            T1485
+                            <div class="heatmap-cell-name">Data Destruction</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1489 — Service Stop • 7 rule(s)">
+                            
+                            <span class="heatmap-cell-count">7</span>
+                            T1489
+                            <div class="heatmap-cell-name">Service Stop</div>
+                        </div>
+                        
+                        <div class="heatmap-cell green "
+                             data-tooltip="T1490 — Inhibit System Recovery • 10 rule(s)">
+                            
+                            <span class="heatmap-cell-count">10</span>
+                            T1490
+                            <div class="heatmap-cell-name">Inhibit System Recovery</div>
+                        </div>
+                        
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title"><i class="fas fa-chart-bar"></i> Coverage by ATT&CK Tactic</div>
+                    <div class="section-subtitle">Distribution of rules across the 14 MITRE ATT&CK tactics</div>
+                </div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Reconnaissance</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill low" style="width: 0.8298755186721992%;">
+                        
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>4</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Resource Development</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill medium" style="width: 2.0746887966804977%;">
+                        
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>10</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Initial Access</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill medium" style="width: 3.7344398340248963%;">
+                        
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>18</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Execution</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill high" style="width: 43.56846473029046%;">
+                        210 rules
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>210</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Persistence</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill high" style="width: 21.369294605809127%;">
+                        103 rules
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>103</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Privilege Escalation</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill high" style="width: 8.29875518672199%;">
+                        
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>40</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Defense Evasion</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill high" style="width: 100.0%;">
+                        482 rules
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>482</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Credential Access</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill high" style="width: 22.61410788381743%;">
+                        109 rules
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>109</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Discovery</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill high" style="width: 18.25726141078838%;">
+                        88 rules
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>88</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Lateral Movement</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill high" style="width: 7.883817427385892%;">
+                        
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>38</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Collection</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill high" style="width: 6.224066390041494%;">
+                        
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>30</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Command and Control</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill high" style="width: 19.91701244813278%;">
+                        96 rules
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>96</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Exfiltration</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill medium" style="width: 2.4896265560165975%;">
+                        
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>12</strong> rules</div>
+            </div>
+            
+            <div class="tactic-row">
+                <div class="tactic-name"><i class="fas fa-tag"></i> Impact</div>
+                <div class="tactic-bar-track">
+                    
+                    
+                    <div class="tactic-bar-fill high" style="width: 5.809128630705394%;">
+                        
+                    </div>
+                </div>
+                <div class="tactic-count"><strong>28</strong> rules</div>
+            </div>
+            
+        </div>
+
+        
+
+        
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title"><i class="fas fa-exclamation-triangle"></i> Tactic Coverage Gaps</div>
+                    <div class="section-subtitle">Tactics with fewer than 5 supporting rules</div>
+                </div>
+            </div>
+            
+            <div class="gap-item">
+                <div><strong>Reconnaissance</strong></div>
+                <span>only 4 rule(s) covering this tactic</span>
+            </div>
+            
+        </div>
+        
+
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title"><i class="fas fa-eye-slash"></i> Techniques With Zero Coverage</div>
+                    <div class="section-subtitle">Showing first 20 of 1 uncovered techniques</div>
+                </div>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Technique ID</th>
+                        <th>Name</th>
+                        <th>Tactic</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td class="tech-id-cell">T1583</td>
+                        <td>Acquire Infrastructure</td>
+                        <td>Resource Development</td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title"><i class="fas fa-ranking-star"></i> Top Priority Fixes</div>
+                    <div class="section-subtitle">Ranked: uncovered (+50) · high real-world prevalence (+30) · weak tactic (+20)</div>
+                </div>
+            </div>
+            
+            <div class="priority-card">
+                <div class="priority-header">
+                    <div class="priority-title">
+                        <div class="priority-rank">#1</div>
+                        <div class="priority-info">
+                            <h4>T1583 — Acquire Infrastructure</h4>
+                            <p><i class="fas fa-tag"></i> Resource Development</p>
+                        </div>
+                    </div>
+                    <div class="priority-score-badge">Score: 50</div>
+                </div>
+                <div class="priority-details">
+                    <div class="priority-detail">
+                        <div class="priority-detail-label"><i class="fas fa-eye"></i> What it is:</div>
+                        <div class="priority-detail-content">Acquiring infrastructure refers to the process of obtaining resources such as servers, domains, or IP addresses to support malicious activities, often by purchasing or renting them from cloud service providers or domain registrars. This can include setting up command and control servers, hosting malware, or creating fake websites for phishing campaigns.</div>
+                    </div>
+                    <div class="priority-detail">
+                        <div class="priority-detail-label"><i class="fas fa-fire"></i> Why it matters:</div>
+                        <div class="priority-detail-content">Attackers can use acquired infrastructure to host malware, conduct phishing campaigns, or establish command and control channels, allowing them to maintain persistence and evade detection. If undetected, this can lead to a significant increase in the attacker's ability to carry out malicious activities, making it harder for the SOC team to track and respond to threats.</div>
+                    </div>
+                    <div class="priority-detail">
+                        <div class="priority-detail-label"><i class="fas fa-triangle-exclamation"></i> Detection gap:</div>
+                        <div class="priority-detail-content">The lack of detection coverage for this technique creates a blind spot for the SOC team, as they may not be able to identify when an attacker is setting up new infrastructure to support their malicious activities. This can make it difficult to detect and respond to attacks in a timely manner.</div>
+                    </div>
+                    <div class="priority-detail">
+                        <div class="priority-detail-label"><i class="fas fa-lightbulb"></i> Recommended:</div>
+                        <div class="priority-detail-content">To address this coverage gap, the SOC team should develop and implement detection rules and analytics focused on identifying suspicious infrastructure acquisition activities, such as unusual domain registration or cloud service usage patterns. The team should also consider integrating threat intelligence feeds and monitoring for known indicators of compromise associated with infrastructure acquisition to improve detection capabilities.</div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+        
+
+        
+        <div class="section notice-card">
+            <div class="section-header">
+                <div>
+                    <div class="section-title"><i class="fas fa-ban"></i> Invalid MITRE IDs Detected</div>
+                    <div class="section-subtitle">These technique IDs don't exist in the official MITRE ATT&CK framework</div>
+                </div>
+            </div>
+            <div class="notice-info">
+                <i class="fas fa-exclamation-triangle" style="color: var(--accent-red);"></i>
+                Found <strong style="color: var(--accent-red);">2</strong> invalid technique IDs across your rule set. These are likely typos or deprecated IDs that should be reviewed.
+            </div>
+            <div class="id-grid">
+                
+                <div class="id-chip invalid">
+                    <strong>T1685.001</strong>
+                    <span class="count" style="background: rgba(255,56,96,0.15); color: var(--accent-red);">10×</span>
+                </div>
+                
+                <div class="id-chip invalid">
+                    <strong>T1685.005</strong>
+                    <span class="count" style="background: rgba(255,56,96,0.15); color: var(--accent-red);">2×</span>
+                </div>
+                
+            </div>
+        </div>
+        
+
+        <div class="section">
+            <div class="section-header">
+                <div>
+                    <div class="section-title"><i class="fas fa-list"></i> Sample Rule Details</div>
+                    <div class="section-subtitle">First 30 rules from your dataset</div>
+                </div>
+            </div>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Rule Title</th>
+                        <th>Severity</th>
+                        <th>Techniques</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    <tr>
+                        <td class="rule-title-cell">7Zip Compressing Dump Files</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1560.001</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Compress Data and Lock With Password for Exfiltration With 7-ZIP</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1560.001</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Potential DLL Injection Via AccCheckConsole</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">—</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Suspicious AddinUtil.EXE CommandLine Execution</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1218</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Uncommon Child Process Of AddinUtil.EXE</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1218</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Uncommon AddinUtil.EXE CommandLine Execution</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1218</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">AddinUtil.EXE Execution From Uncommon Directory</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1218</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Potential Adplus.EXE Abuse</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1003.001</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">AgentExecutor PowerShell Execution</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1218</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Suspicious AgentExecutor PowerShell Execution</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1218</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Windows AMSI Related Registry Tampering Via CommandLine</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1685</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Uncommon Child Process Of Appvlp.EXE</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1218</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Suspicious ArcSOC.exe Child Process</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1059, T1203</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">AspNetCompiler Execution</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1127</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Suspicious Child Process of AspNetCompiler</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1127</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Potentially Suspicious ASP.NET Compilation Via AspNetCompiler</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1127</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Uncommon  Assistive Technology Applications Execution Via AtBroker.EXE</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1218</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Hiding Files with Attrib.exe</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1564.001</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Set Suspicious Files as System Files Using Attrib.EXE</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1564.001</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Interactive AT Job</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1053.002</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Audit Policy Tampering Via NT Resource Kit Auditpol</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1685.001</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Audit Policy Tampering Via Auditpol</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1685.001</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Windows EventLog Autologger Session Registry Modification Via CommandLine</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1685.001</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Suspicious Autorun Registry Modified via WMI</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1547.001, T1047</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Suspicious BitLocker Access Agent Update Utility Execution</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1218, T1021.003</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Indirect Inline Command Execution Via Bash.EXE</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1202</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Indirect Command Execution From Script File Via Bash.EXE</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1202</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Boot Configuration Tampering Via Bcdedit.EXE</td>
+                        <td><span class="badge high">high</span></td>
+                        <td class="tech-id-cell">T1490</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Potential Ransomware or Unauthorized MBR Tampering Via Bcdedit.EXE</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1070, T1542.003</td>
+                    </tr>
+                    
+                    <tr>
+                        <td class="rule-title-cell">Data Export From MSSQL Table Via BCP.EXE</td>
+                        <td><span class="badge medium">medium</span></td>
+                        <td class="tech-id-cell">T1048</td>
+                    </tr>
+                    
+                </tbody>
+            </table>
+        </div>
+
+        <div class="dashboard-footer">
+            <i class="fas fa-shield-halved" style="color: var(--accent-cyan);"></i>
+            Generated by <strong style="color: var(--accent-cyan);">SigmaSight</strong> — Detection Coverage Intelligence Platform
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>
